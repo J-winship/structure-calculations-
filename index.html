@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#0f2a3d">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta name="app-version" content="7">
+<meta name="app-version" content="8">
 <link rel="apple-touch-icon" id="ati">
 <link rel="manifest" id="mf">
 <style>
@@ -46,7 +46,8 @@ input:not([type=checkbox]):not([type=radio]):focus,select:focus{outline:none;bor
 .jobsize{margin:4px 0 16px;background:#173d57;border:2px solid #ffcc4d;border-radius:16px;padding:12px 12px 14px}
 .jobsize h2{margin:0 0 8px;color:#ffcc4d;font-size:1.12rem}
 .jobsize label{margin:8px 0 4px}
-.jobsize .pair label{margin-top:0}
+.jobsize .pair + .pair{margin-top:8px}
+.jobsize .pair label{margin-top:0;min-height:2.7em}
 .layout{margin-top:18px;background:#173d57;border:2px solid #3b6b8c;border-radius:16px;padding:14px}
 .layout h2{margin:0 0 8px}
 .svgs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 12px}
@@ -124,11 +125,15 @@ body.print-open #printOverlay{display:block}
 <h1>Concrete Structure Calc</h1>
 <p class="sub">Floor slab + 4 walls · box / vault</p>
 
-<section class="jobsize" id="jobSize" data-rev="7">
+<section class="jobsize" id="jobSize" data-rev="8">
   <h2>Job size</h2>
   <div class="pair">
     <div><label>Floor length <small>feet</small></label><input id="floorL" type="number" inputmode="decimal" step="any" min="0" value="0"></div>
     <div><label>Floor width <small>feet</small></label><input id="floorW" type="number" inputmode="decimal" step="any" min="0" value="0"></div>
+  </div>
+  <div class="pair">
+    <div><label>Wall length <small>inside · feet</small></label><input id="wallL" type="number" inputmode="decimal" step="any" min="0" value="0"></div>
+    <div><label>Wall width <small>inside · feet</small></label><input id="wallW" type="number" inputmode="decimal" step="any" min="0" value="0"></div>
   </div>
   <label>Wall height <small>feet</small></label>
   <input id="wallH" type="number" inputmode="decimal" step="any" min="0" value="0">
@@ -243,11 +248,7 @@ body.print-open #printOverlay{display:block}
 </div>
 
 <h2>Walls <span>four walls on the floor</span></h2>
-<div class="pair">
-  <div><label>Interior length <small>feet, N–S</small></label><input id="inL" type="number" inputmode="decimal" step="any" min="0" value="6"></div>
-  <div><label>Interior width <small>feet, E–W</small></label><input id="inW" type="number" inputmode="decimal" step="any" min="0" value="6"></div>
-</div>
-<p class="sub" style="margin:0 0 8px;font-size:.88rem">Wall height is in Job size at the top.</p>
+<p class="sub" style="margin:0 0 8px;font-size:.88rem">Length and width (inside) and height are in Job size at the top. Outside = inside + 2 × thickness.</p>
 <label>Wall thickness <small>inches</small></label>
 <input id="wallT" type="number" inputmode="decimal" step="any" min="0" value="6">
 <div class="note" id="outerNote"></div>
@@ -331,7 +332,7 @@ body.print-open #printOverlay{display:block}
 </details>
 
 <p class="f no-print" id="assumptions">
-  Walls sit on the floor; wall concrete is the walls only. Outside size = interior + 2 × wall thickness. Verticals are laid out along each wall's interior face length, with a bar at each end near the corners: verticals per wall = CEILING(interior length in inches ÷ spacing) + 1, figured separately for the two length walls and the two width walls. An optional override sets the same count on every wall. Actual spacing is the interior face divided by (count − 1). Horizontals are (courses per wall) × 4; corner bars are not deducted.
+  Walls sit on the floor; wall concrete is the walls only. Wall length and width in Job size are the inside dimensions. Outside size = inside + 2 × wall thickness. Verticals are laid out along each wall's interior face length, with a bar at each end near the corners: verticals per wall = CEILING(interior length in inches ÷ spacing) + 1, figured separately for the two length walls and the two width walls. An optional override sets the same count on every wall. Actual spacing is the interior face divided by (count − 1). Horizontals are (courses per wall) × 4; corner bars are not deducted.
   Floor bars per direction = CEILING((span − 2 × clearance) ÷ spacing) + 1. When both directions use the same bar length, leftover stick length is shared.
   Concrete order = (total yd³ × (1 + waste)) rounded up to the next ¼ yd³.
   Floor slab-edge forms are a butt-joint 2x6 box: two sides = slab length + 2 × lumber thickness (they overlap the ends), two sides = slab width. Auto stock mixes common even lengths (8–16 ft) with a cutting-stock search to use the least lumber; you can force a single length. A saw kerf is included between cuts on the same board. A 2×6 is 1½ × 5½ in. Wall form panels are reused with snap ties and are not bought unless you turn on “Buying new plywood.” Inside faces use interior dimensions; outside, two walls run outside length + 2 × plywood thickness and two run outside width. Snap ties start at the edge distance (default 8 in) from each wall’s interior form face ends, bottom, and top, then run at the spacing (default 16 in) across and up. The grid is continuous across 4×8 sheet seams; counts use the wall’s actual interior form length and height, not a whole-sheet assumption. Ties go through both faces and are counted once per position. Total ties = rows × columns on each wall, summed over four walls, plus optional spare. Tie size follows wall thickness (e.g. 6 in wall snap ties). Confirm spacing and tie size with the crew and the job specs.
@@ -364,7 +365,7 @@ const DEFAULTS = {
   boardSize: "2x6", lumberT: 1.5, formStockMode: "auto", stockList: "8,10,12,14,16", formH: 5.5, kerf: 0.125,
   formOverlapOverride: "", formButtOverride: "",
   space: 12, clear: 3,
-  inL: 6, inW: 6, wallT: 6, wallH: 0,
+  wallL: 0, wallW: 0, wallT: 6, wallH: 0,
   vertSpace: 12, vertOverride: "", vertExtra: 6, vertLen: "", horizN: 6, leg: 18, cover: 3, horizCut: "",
   stick: 20, rebKerf: 0, waste: 10,
   plyW: 4, plyL: 8, plyThick: 0.75, plyOrient: "vertical", buyPlywood: "",
@@ -975,13 +976,19 @@ function calculate(p){
   const formOverlapOverride = blank(p.formOverlapOverride) ? null : num(p.formOverlapOverride);
   const formButtOverride = blank(p.formButtOverride) ? null : num(p.formButtOverride);
   const space = num(p.space), clear = num(p.clear);
-  const inL = num(p.inL), inW = num(p.inW), wallT = num(p.wallT), wallH = Math.max(0, num(p.wallH));
-  const needsSize = !(floorL > 0 || floorW > 0 || wallH > 0);
+  const wallL = Math.max(0, num(p.wallL)), wallW = Math.max(0, num(p.wallW));
+  const wallT = Math.max(0, num(p.wallT)), wallH = Math.max(0, num(p.wallH));
+  // Inside plan. A zero length or width is no wall footprint (thickness alone
+  // must not invent a box). Outside = inside + 2 × thickness, same as before.
+  const wallsReady = wallL > 0 && wallW > 0;
+  const inL = wallsReady ? wallL : 0;
+  const inW = wallsReady ? wallW : 0;
+  const needsSize = !(floorL > 0 || floorW > 0 || wallL > 0 || wallW > 0 || wallH > 0);
   const vertSpace = num(p.vertSpace);
   const vertOverride = blank(p.vertOverride) ? null : Math.max(0, Math.round(num(p.vertOverride)));
   const vertExtra = blank(p.vertExtra) ? 6 : num(p.vertExtra);
   const vertLen = blank(p.vertLen) ? wallH * 12 + vertExtra : num(p.vertLen);
-  const horizN = Math.max(0, Math.round(num(p.horizN)));
+  const horizN = wallsReady ? Math.max(0, Math.round(num(p.horizN))) : 0;
   const leg = num(p.leg), cover = num(p.cover);
   const stickFt = num(p.stick), waste = num(p.waste);
   const rebKerf = blank(p.rebKerf) ? 0 : num(p.rebKerf);
@@ -996,8 +1003,8 @@ function calculate(p){
   const lb = BAR[barSize].lb, dia = BAR[barSize].d;
   const stickIn = stickFt * 12;
 
-  const outerL = inL + 2 * (wallT / 12);
-  const outerW = inW + 2 * (wallT / 12);
+  const outerL = wallsReady ? inL + 2 * (wallT / 12) : 0;
+  const outerW = wallsReady ? inW + 2 * (wallT / 12) : 0;
   const outerLin = outerL * 12, outerWin = outerW * 12;
 
   const floorCuFt = floorL * floorW * (floorT / 12);
@@ -1032,11 +1039,11 @@ function calculate(p){
 
   function vertsPerWall(interiorFt, spacing){
     const inn = interiorFt * 12;
-    if(!(spacing > 0) || !(inn >= 0)) return 0;
+    if(!(spacing > 0) || !(inn > 0)) return 0;
     return Math.ceil(inn / spacing) + 1;
   }
-  const nLwall = vertOverride == null ? vertsPerWall(inL, vertSpace) : vertOverride;
-  const nWwall = vertOverride == null ? vertsPerWall(inW, vertSpace) : vertOverride;
+  const nLwall = !wallsReady ? 0 : (vertOverride == null ? vertsPerWall(inL, vertSpace) : vertOverride);
+  const nWwall = !wallsReady ? 0 : (vertOverride == null ? vertsPerWall(inW, vertSpace) : vertOverride);
   const nV = 2 * nLwall + 2 * nWwall;
   const actualSpaceL = nLwall > 1 ? (inL * 12) / (nLwall - 1) : null;
   const actualSpaceW = nWwall > 1 ? (inW * 12) / (nWwall - 1) : null;
@@ -1045,11 +1052,11 @@ function calculate(p){
   const vertLf = nV * vertLen / 12;
 
   // Horizontals — geometry
-  const straightNS = outerWin - 2 * cover; // North/South run along width
-  const straightEW = outerLin - 2 * cover; // East/West run along length
-  const cutNS_g = straightNS + leg;
-  const cutEW_g = straightEW + leg;
-  const override = blank(p.horizCut) ? null : num(p.horizCut);
+  const straightNS = Math.max(0, outerWin - 2 * cover); // North/South run along width
+  const straightEW = Math.max(0, outerLin - 2 * cover); // East/West run along length
+  const cutNS_g = wallsReady ? straightNS + leg : 0;
+  const cutEW_g = wallsReady ? straightEW + leg : 0;
+  const override = blank(p.horizCut) ? null : Math.max(0, num(p.horizCut));
   const cutNS = override === null ? cutNS_g : override;
   const cutEW = override === null ? cutEW_g : override;
   const sameCut = Math.abs(cutNS - cutEW) < 1e-9;
@@ -1133,7 +1140,9 @@ function calculate(p){
 
   const formIn = (2 * inL + 2 * inW) * wallH;
   const formOut = (2 * outerL + 2 * outerW) * wallH;
-  const panels = panelLayout({inL, inW, wallH, wallT, plyThick, plyOrient, plyW, plyL});
+  const panels = panelLayout(wallsReady
+    ? {inL, inW, wallH, wallT, plyThick, plyOrient, plyW, plyL}
+    : {inL: 0, inW: 0, wallH: 0, wallT: 0, plyThick, plyOrient, plyW, plyL});
   const plyBuy = plywoodBuy(panels, kerf);
   const plyBuy0 = plywoodBuy(panels, 0);
   const plyArea = plyW * plyL;
@@ -1186,7 +1195,7 @@ function calculate(p){
   const grand = hasCost ? (cConc || 0) + (cReb || 0) + (cBrd || 0) + (cPly || 0) : null;
 
   return {
-    job: p.job || "", jobDate: p.jobDate || todayISO(), needsSize,
+    job: p.job || "", jobDate: p.jobDate || todayISO(), needsSize, wallsReady, wallL, wallW,
     floorCuFt, wallCuFt, totalCuFt, floorYd, wallYd, totalYd, withWaste, orderYd, waste,
     nL, nW, barLenL, barLenW, floorBars, ties, floorSticks, floorLf, floorDropL, floorPerL,
     nV, nLwall, nWwall, actualSpaceL, actualSpaceW, vertSpace, vertOverride, vertLen, vertExtra, vertSticks, vertPer, vertDrop, vertLf,
@@ -1267,8 +1276,11 @@ function save(){
   }catch(e){ return false; }
 }
 // One-time: phones that already saved 8/8/8 keep every other setting, but the
-// size fields start at 0 the first time this version loads. Later edits persist.
+// size fields start at 0 the first time that version loads. Later edits persist.
 const SIZE_RESET_KEY = "concrete-calc-size0-v1";
+// Wall length and width are new size fields. First load of this version zeros
+// only those two; floor size, height, thickness, prices, and the rest stay.
+const WALLPLAN_RESET_KEY = "concrete-calc-wallplan0-v1";
 function load(){
   try{
     let s = null;
@@ -1280,17 +1292,25 @@ function load(){
       }
     }
     let p = s ? migrateState(JSON.parse(s)) : Object.assign({}, DEFAULTS);
-    let pending = false;
+    let pending = false, pendingWall = false;
     try{ pending = localStorage.getItem(SIZE_RESET_KEY) !== "1"; }catch(e){ pending = false; }
+    try{ pendingWall = localStorage.getItem(WALLPLAN_RESET_KEY) !== "1"; }catch(e){ pendingWall = false; }
     if(pending){
       p.floorL = 0;
       p.floorW = 0;
       p.wallH = 0;
     }
+    if(pendingWall){
+      p.wallL = 0;
+      p.wallW = 0;
+    }
     writeForm(p);
     if($("jobDate")) $("jobDate").value = todayISO();
-    if(pending && save()){
-      try{ localStorage.setItem(SIZE_RESET_KEY, "1"); }catch(e){}
+    if((pending || pendingWall) && save()){
+      try{
+        if(pending) localStorage.setItem(SIZE_RESET_KEY, "1");
+        if(pendingWall) localStorage.setItem(WALLPLAN_RESET_KEY, "1");
+      }catch(e){}
     }
     return;
   }catch(e){}
@@ -1450,7 +1470,7 @@ function render(r){
   const sn = r.snap || {};
   const sameWall = sn.nColsL === sn.nColsW;
   const bendFigs = document.querySelector("#cutSheets .svgs");
-  if(bendFigs) bendFigs.style.display = "";
+  if(bendFigs) bendFigs.style.display = r.wallsReady ? "" : "none";
   safe("order", function(){
   $("ordYd").textContent = r.orderYd.toFixed(2).replace(/\.00$/, "");
   const lines = [];
@@ -1510,6 +1530,12 @@ function render(r){
   });
 
   safe("horizontals", function(){
+  if(!r.wallsReady){
+    $("svgOdd").innerHTML = "";
+    $("svgEven").innerHTML = "";
+    $("courseWrap").innerHTML = "";
+    return;
+  }
   $("svgOdd").innerHTML = svgPlan(r, "cw");
   $("svgEven").innerHTML = svgPlan(r, "ccw");
 
@@ -1546,6 +1572,13 @@ function render(r){
   });
 
   safe("placement", function(){
+  if(!r.wallsReady){
+    $("bendInst").textContent = "";
+    $("geomNote").textContent = "Enter wall length and width above.";
+    $("outerNote").textContent = "Enter wall length and width above.";
+    $("vertNote").textContent = "";
+    return;
+  }
   const cutTxt = r.sameCut
     ? (r.cutNS + " in (" + ftIn(r.cutNS) + ")")
     : ("N/S " + r.cutNS + " in, E/W " + r.cutEW + " in");
@@ -1585,10 +1618,17 @@ function render(r){
   });
   safe("panels", function(){
   if($("faceSvgs") && r.panels){
-    $("faceSvgs").innerHTML = r.panels.distinct.map(f => {
+    if(!r.wallsReady){
+      $("faceSvgs").innerHTML = "";
+      $("faceTable").innerHTML = "<div class=\"note\">Enter wall length and width above.</div>";
+      if($("plyBuyWrap")) $("plyBuyWrap").innerHTML = "";
+      return;
+    }
+    const drawFaces = r.wallH > 0;
+    $("faceSvgs").innerHTML = drawFaces ? r.panels.distinct.map(f => {
       const cap = (f.caption || f.name) + " · " + layoutLabel(f, r.panels.panelW) + " · ×" + f.qty;
       return `<figure><svg viewBox="0 0 220 160" aria-label="${cap}">${svgFace(f, r.panels.wallHin, r.panels.panelW)}</svg><figcaption>${cap}</figcaption></figure>`;
-    }).join("");
+    }).join("") : "";
     $("faceTable").innerHTML = `<table class="cuttable"><thead><tr><th>Face</th><th>Width</th><th>Layout</th><th>Qty</th></tr></thead><tbody>` +
       r.panels.distinct.map(f => {
         const lay = layoutLabel(f, r.panels.panelW);
@@ -1607,6 +1647,10 @@ function render(r){
   });
   safe("ties", function(){
   if($("tieWrap") && r.snap){
+    if(!r.wallsReady){
+      $("tieWrap").innerHTML = "<div class=\"note\">Enter wall length and width above.</div>";
+      return;
+    }
     const s = r.snap;
     const same = s.nColsL === s.nColsW;
     const formL = s.formL != null ? s.formL : s.clL;
@@ -1620,8 +1664,10 @@ function render(r){
     }
     htmlT += `<tr><td colspan="3"><b>Total</b> (${s.label}${s.spare ? ", +" + s.spare + "% spare" : ""})</td><td><b>${s.order}</b></td></tr></tbody></table>`;
     const figs = [];
-    figs.push(`<figure><svg viewBox="0 0 220 160" aria-label="Snap ties on length wall">${svgTies(s.rows, s.colsL, formL, r.wallHin)}</svg><figcaption>Length wall · ${s.nRows} × ${s.nColsL} = ${s.perL} ties</figcaption></figure>`);
-    if(!same) figs.push(`<figure><svg viewBox="0 0 220 160" aria-label="Snap ties on width wall">${svgTies(s.rows, s.colsW, formW, r.wallHin)}</svg><figcaption>Width wall · ${s.nRows} × ${s.nColsW} = ${s.perW} ties</figcaption></figure>`);
+    if(r.wallH > 0){
+      figs.push(`<figure><svg viewBox="0 0 220 160" aria-label="Snap ties on length wall">${svgTies(s.rows, s.colsL, formL, r.wallHin)}</svg><figcaption>Length wall · ${s.nRows} × ${s.nColsL} = ${s.perL} ties</figcaption></figure>`);
+      if(!same) figs.push(`<figure><svg viewBox="0 0 220 160" aria-label="Snap ties on width wall">${svgTies(s.rows, s.colsW, formW, r.wallHin)}</svg><figcaption>Width wall · ${s.nRows} × ${s.nColsW} = ${s.perW} ties</figcaption></figure>`);
+    }
     htmlT += `<div class="faces">${figs.join("")}</div>`;
     htmlT += `<div class="note">Rows at ${s.rows.join(", ")} in from the bottom. Columns at ${s.colsL.join(", ")} in along the ${round2(formL)} in inside form` +
       (same ? "" : (" and at " + s.colsW.join(", ") + " in along the " + round2(formW) + " in inside form")) +
@@ -2011,7 +2057,7 @@ bindBuyPlywood($("buyPlywoodTop"));
   x.strokeRect(44, 44, 104, 104); x.strokeRect(62, 62, 68, 68);
   const icon = c.toDataURL("image/png");
   $("ati").href = icon;
-  const start = location.href.split("?")[0] + "?v=7";
+  const start = location.href.split("?")[0] + "?v=8";
   const m = {name: "Concrete Calc", short_name: "Concrete Calc", start_url: start, display: "standalone", background_color: "#0f2a3d", theme_color: "#0f2a3d", icons: [{src: icon, sizes: "192x192", type: "image/png"}]};
   $("mf").href = "data:application/manifest+json," + encodeURIComponent(JSON.stringify(m));
 })();
