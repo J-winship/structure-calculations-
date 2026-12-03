@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#0f2a3d">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta name="app-version" content="6">
+<meta name="app-version" content="7">
 <link rel="apple-touch-icon" id="ati">
 <link rel="manifest" id="mf">
 <style>
@@ -43,6 +43,10 @@ input:not([type=checkbox]):not([type=radio]):focus,select:focus{outline:none;bor
 .warn{margin-top:12px;background:#ffcc4d;color:#3a2a00;border-radius:12px;padding:12px;font-weight:600;display:none;font-size:.95rem;line-height:1.4}
 .warn.on{display:block}
 .note{margin-top:8px;background:#173d57;border:1px solid #3b6b8c;border-radius:12px;padding:10px 12px;font-size:.9rem;line-height:1.4;opacity:.95}
+.jobsize{margin:4px 0 16px;background:#173d57;border:2px solid #ffcc4d;border-radius:16px;padding:12px 12px 14px}
+.jobsize h2{margin:0 0 8px;color:#ffcc4d;font-size:1.12rem}
+.jobsize label{margin:8px 0 4px}
+.jobsize .pair label{margin-top:0}
 .layout{margin-top:18px;background:#173d57;border:2px solid #3b6b8c;border-radius:16px;padding:14px}
 .layout h2{margin:0 0 8px}
 .svgs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 12px}
@@ -120,6 +124,16 @@ body.print-open #printOverlay{display:block}
 <h1>Concrete Structure Calc</h1>
 <p class="sub">Floor slab + 4 walls · box / vault</p>
 
+<section class="jobsize" id="jobSize" data-rev="7">
+  <h2>Job size</h2>
+  <div class="pair">
+    <div><label>Floor length <small>feet</small></label><input id="floorL" type="number" inputmode="decimal" step="any" min="0" value="0"></div>
+    <div><label>Floor width <small>feet</small></label><input id="floorW" type="number" inputmode="decimal" step="any" min="0" value="0"></div>
+  </div>
+  <label>Wall height <small>feet</small></label>
+  <input id="wallH" type="number" inputmode="decimal" step="any" min="0" value="0">
+</section>
+
 <div class="out" id="order">
   <h2>Order list</h2>
   <div class="big" id="ordYd">–</div>
@@ -191,10 +205,7 @@ body.print-open #printOverlay{display:block}
 </div>
 
 <h2>Floor slab</h2>
-<div class="pair">
-  <div><label>Length <small>feet</small></label><input id="floorL" type="number" inputmode="decimal" step="any" min="0" value="8"></div>
-  <div><label>Width <small>feet</small></label><input id="floorW" type="number" inputmode="decimal" step="any" min="0" value="8"></div>
-</div>
+<p class="sub" style="margin:0 0 8px;font-size:.88rem">Length and width are in Job size at the top.</p>
 <label>Thickness <small>inches</small></label>
 <input id="floorT" type="number" inputmode="decimal" step="any" min="0" value="6">
 
@@ -236,10 +247,9 @@ body.print-open #printOverlay{display:block}
   <div><label>Interior length <small>feet, N–S</small></label><input id="inL" type="number" inputmode="decimal" step="any" min="0" value="6"></div>
   <div><label>Interior width <small>feet, E–W</small></label><input id="inW" type="number" inputmode="decimal" step="any" min="0" value="6"></div>
 </div>
-<div class="pair">
-  <div><label>Wall thickness <small>inches</small></label><input id="wallT" type="number" inputmode="decimal" step="any" min="0" value="6"></div>
-  <div><label>Wall height <small>feet</small></label><input id="wallH" type="number" inputmode="decimal" step="any" min="0" value="8"></div>
-</div>
+<p class="sub" style="margin:0 0 8px;font-size:.88rem">Wall height is in Job size at the top.</p>
+<label>Wall thickness <small>inches</small></label>
+<input id="wallT" type="number" inputmode="decimal" step="any" min="0" value="6">
 <div class="note" id="outerNote"></div>
 
 <h2>Wall rebar</h2>
@@ -350,11 +360,11 @@ const BAR = {
 };
 const DEFAULTS = {
   job: "8 x 8", jobDate: "",
-  floorL: 8, floorW: 8, floorT: 6,
+  floorL: 0, floorW: 0, floorT: 6,
   boardSize: "2x6", lumberT: 1.5, formStockMode: "auto", stockList: "8,10,12,14,16", formH: 5.5, kerf: 0.125,
   formOverlapOverride: "", formButtOverride: "",
   space: 12, clear: 3,
-  inL: 6, inW: 6, wallT: 6, wallH: 8,
+  inL: 6, inW: 6, wallT: 6, wallH: 0,
   vertSpace: 12, vertOverride: "", vertExtra: 6, vertLen: "", horizN: 6, leg: 18, cover: 3, horizCut: "",
   stick: 20, rebKerf: 0, waste: 10,
   plyW: 4, plyL: 8, plyThick: 0.75, plyOrient: "vertical", buyPlywood: "",
@@ -732,6 +742,13 @@ function floorFormLayout(opts){
   const kerf = opts.kerf;
   const stocksFt = parseStockList(opts.stockList);
   const mode = String(opts.formStockMode == null || opts.formStockMode === "" ? "auto" : opts.formStockMode);
+  if(!(floorL > 0) || !(floorW > 0)){
+    return {
+      cutList: [], boards: [], boardsToBuy: 0, lumberLf: 0, planLines: [], warnings: [],
+      overlap: 0, butt: 0, kerf: kerf, mode: mode, stocksFt: stocksFt, selectedFt: 0, thick: thick,
+      offcuts: [], mix: ""
+    };
+  }
   const overlap = opts.overlapOverride == null ? floorL * 12 + 2 * thick : opts.overlapOverride;
   const butt = opts.buttOverride == null ? floorW * 12 : opts.buttOverride;
   const cutList = [
@@ -948,7 +965,7 @@ function snapTieLayout(opts){
 }
 
 function calculate(p){
-  const floorL = num(p.floorL), floorW = num(p.floorW), floorT = num(p.floorT);
+  const floorL = Math.max(0, num(p.floorL)), floorW = Math.max(0, num(p.floorW)), floorT = num(p.floorT);
   const boardSize = (p.boardSize || "2x6").trim() || "2x6";
   const lumberT = num(p.lumberT) || 1.5;
   const formStockMode = String(p.formStockMode == null || p.formStockMode === "" ? "auto" : p.formStockMode);
@@ -958,7 +975,8 @@ function calculate(p){
   const formOverlapOverride = blank(p.formOverlapOverride) ? null : num(p.formOverlapOverride);
   const formButtOverride = blank(p.formButtOverride) ? null : num(p.formButtOverride);
   const space = num(p.space), clear = num(p.clear);
-  const inL = num(p.inL), inW = num(p.inW), wallT = num(p.wallT), wallH = num(p.wallH);
+  const inL = num(p.inL), inW = num(p.inW), wallT = num(p.wallT), wallH = Math.max(0, num(p.wallH));
+  const needsSize = !(floorL > 0 || floorW > 0 || wallH > 0);
   const vertSpace = num(p.vertSpace);
   const vertOverride = blank(p.vertOverride) ? null : Math.max(0, Math.round(num(p.vertOverride)));
   const vertExtra = blank(p.vertExtra) ? 6 : num(p.vertExtra);
@@ -989,11 +1007,14 @@ function calculate(p){
   const withWaste = totalYd * (1 + waste / 100);
   const orderYd = ceilTo(withWaste, 0.25);
 
-  // Floor rebar
-  const barLenL = floorL * 12 - 2 * clear;
-  const barLenW = floorW * 12 - 2 * clear;
-  const nL = space > 0 ? Math.ceil((floorW * 12 - 2 * clear) / space) + 1 : 0;
-  const nW = space > 0 ? Math.ceil((floorL * 12 - 2 * clear) / space) + 1 : 0;
+  // Floor rebar. A side that is not longer than the end clearance has no bars
+  // (a 0 ft slab used to produce a negative cut). Positive slabs use the same count.
+  const barLenLraw = floorL * 12 - 2 * clear;
+  const barLenWraw = floorW * 12 - 2 * clear;
+  const barLenL = barLenLraw > 0 ? barLenLraw : 0;
+  const barLenW = barLenWraw > 0 ? barLenWraw : 0;
+  const nL = (space > 0 && barLenLraw > 0 && barLenWraw > 0) ? Math.ceil(barLenWraw / space) + 1 : 0;
+  const nW = (space > 0 && barLenLraw > 0 && barLenWraw > 0) ? Math.ceil(barLenLraw / space) + 1 : 0;
   const floorBars = nL + nW, ties = nL * nW;
   const fl = packGroup(nL, barLenL, stickIn, rebKerf);
   const fw = packGroup(nW, barLenW, stickIn, rebKerf);
@@ -1165,7 +1186,7 @@ function calculate(p){
   const grand = hasCost ? (cConc || 0) + (cReb || 0) + (cBrd || 0) + (cPly || 0) : null;
 
   return {
-    job: p.job || "", jobDate: p.jobDate || todayISO(),
+    job: p.job || "", jobDate: p.jobDate || todayISO(), needsSize,
     floorCuFt, wallCuFt, totalCuFt, floorYd, wallYd, totalYd, withWaste, orderYd, waste,
     nL, nW, barLenL, barLenW, floorBars, ties, floorSticks, floorLf, floorDropL, floorPerL,
     nV, nLwall, nWwall, actualSpaceL, actualSpaceW, vertSpace, vertOverride, vertLen, vertExtra, vertSticks, vertPer, vertDrop, vertLf,
@@ -1242,8 +1263,12 @@ function save(){
     const p = readForm();
     delete p.jobDate;
     localStorage.setItem(KEY, JSON.stringify(p));
-  }catch(e){}
+    return true;
+  }catch(e){ return false; }
 }
+// One-time: phones that already saved 8/8/8 keep every other setting, but the
+// size fields start at 0 the first time this version loads. Later edits persist.
+const SIZE_RESET_KEY = "concrete-calc-size0-v1";
 function load(){
   try{
     let s = null;
@@ -1254,12 +1279,20 @@ function load(){
         if(s) break;
       }
     }
-    if(s){
-      const parsed = JSON.parse(s);
-      writeForm(migrateState(parsed));
-      if($("jobDate")) $("jobDate").value = todayISO();
-      return;
+    let p = s ? migrateState(JSON.parse(s)) : Object.assign({}, DEFAULTS);
+    let pending = false;
+    try{ pending = localStorage.getItem(SIZE_RESET_KEY) !== "1"; }catch(e){ pending = false; }
+    if(pending){
+      p.floorL = 0;
+      p.floorW = 0;
+      p.wallH = 0;
     }
+    writeForm(p);
+    if($("jobDate")) $("jobDate").value = todayISO();
+    if(pending && save()){
+      try{ localStorage.setItem(SIZE_RESET_KEY, "1"); }catch(e){}
+    }
+    return;
   }catch(e){}
   writeForm(DEFAULTS);
   if($("jobDate")) $("jobDate").value = todayISO();
@@ -1382,9 +1415,42 @@ function render(r){
     try{ fn(); }
     catch(err){ if(typeof console !== "undefined" && console.error) console.error("Concrete Calc render: " + name, err); }
   }
+  if(r && r.needsSize){
+    safe("empty", function(){
+      $("ordYd").textContent = "0";
+      $("ordList").innerHTML = "<li>Enter floor and wall sizes above.</li>";
+      $("ordCost").style.display = "none";
+      $("warnBox").className = "warn";
+      $("warnBox").innerHTML = "";
+      $("svgOdd").innerHTML = "";
+      $("svgEven").innerHTML = "";
+      const bendFigs = document.querySelector("#cutSheets .svgs");
+      if(bendFigs) bendFigs.style.display = "none";
+      $("courseWrap").innerHTML = "";
+      $("cutPlan").textContent = "Enter floor and wall sizes above.";
+      if($("rebarTable")) $("rebarTable").innerHTML = "";
+      $("bendInst").textContent = "";
+      $("geomNote").textContent = "";
+      $("outerNote").textContent = "";
+      $("vertNote").textContent = "";
+      if($("floorCutWrap")) $("floorCutWrap").innerHTML = "";
+      if($("floorPlan")) $("floorPlan").textContent = "";
+      if($("floorFormNote")) $("floorFormNote").textContent = "";
+      if($("faceSvgs")) $("faceSvgs").innerHTML = "";
+      if($("faceTable")) $("faceTable").innerHTML = "";
+      if($("plyBuyWrap")) $("plyBuyWrap").innerHTML = "";
+      if($("tieWrap")) $("tieWrap").innerHTML = "";
+      if($("detail")) $("detail").innerHTML = "Enter floor and wall sizes above.";
+      render.copyText = "Enter floor and wall sizes above.";
+      render.cutText = "Enter floor and wall sizes above.";
+    });
+    return;
+  }
   const ff = r.floorForms || {};
   const sn = r.snap || {};
   const sameWall = sn.nColsL === sn.nColsW;
+  const bendFigs = document.querySelector("#cutSheets .svgs");
+  if(bendFigs) bendFigs.style.display = "";
   safe("order", function(){
   $("ordYd").textContent = r.orderYd.toFixed(2).replace(/\.00$/, "");
   const lines = [];
@@ -1704,6 +1770,10 @@ function printHeader(r, title){
     '<div class="pdims">' + esc(dims) + '</div>';
 }
 function buildPrintMaterials(r){
+  if(r.needsSize){
+    return printHeader(r, "Materials list") +
+      pline("<b>0 yd³</b> concrete to order", "Enter floor and wall sizes above.");
+  }
   const ff = r.floorForms || {};
   const sn = r.snap || {};
   let h = printHeader(r, "Materials list");
@@ -1758,6 +1828,10 @@ function buildPrintMaterials(r){
   return h;
 }
 function buildPrintCuts(r){
+  if(r.needsSize){
+    return printHeader(r, "Cut list") +
+      pline("No cuts yet.", "Enter floor and wall sizes above.");
+  }
   const ff = r.floorForms || {};
   let h = printHeader(r, "Cut list");
   h += "<h2>Rebar cut patterns</h2>";
@@ -1834,6 +1908,10 @@ function buildPrintCuts(r){
   return h;
 }
 function buildPrintOffice(r){
+  if(r.needsSize){
+    return printHeader(r, "Office materials list") +
+      pline("<b>0 yd³</b> concrete to order", "Enter floor and wall sizes above.");
+  }
   const ff = r.floorForms || {};
   const sn = r.snap || {};
   let h = printHeader(r, "Office materials list");
@@ -1933,7 +2011,7 @@ bindBuyPlywood($("buyPlywoodTop"));
   x.strokeRect(44, 44, 104, 104); x.strokeRect(62, 62, 68, 68);
   const icon = c.toDataURL("image/png");
   $("ati").href = icon;
-  const start = location.href.split("?")[0] + "?v=6";
+  const start = location.href.split("?")[0] + "?v=7";
   const m = {name: "Concrete Calc", short_name: "Concrete Calc", start_url: start, display: "standalone", background_color: "#0f2a3d", theme_color: "#0f2a3d", icons: [{src: icon, sizes: "192x192", type: "image/png"}]};
   $("mf").href = "data:application/manifest+json," + encodeURIComponent(JSON.stringify(m));
 })();
