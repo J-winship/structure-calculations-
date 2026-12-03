@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#0f2a3d">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta name="app-version" content="8">
+<meta name="app-version" content="9">
 <link rel="apple-touch-icon" id="ati">
 <link rel="manifest" id="mf">
 <style>
@@ -125,7 +125,7 @@ body.print-open #printOverlay{display:block}
 <h1>Concrete Structure Calc</h1>
 <p class="sub">Floor slab + 4 walls · box / vault</p>
 
-<section class="jobsize" id="jobSize" data-rev="8">
+<section class="jobsize" id="jobSize" data-rev="9">
   <h2>Job size</h2>
   <div class="pair">
     <div><label>Floor length <small>feet</small></label><input id="floorL" type="number" inputmode="decimal" step="any" min="0" value="0"></div>
@@ -249,8 +249,10 @@ body.print-open #printOverlay{display:block}
 
 <h2>Walls <span>four walls on the floor</span></h2>
 <p class="sub" style="margin:0 0 8px;font-size:.88rem">Length and width (inside) and height are in Job size at the top. Outside = inside + 2 × thickness.</p>
-<label>Wall thickness <small>inches</small></label>
-<input id="wallT" type="number" inputmode="decimal" step="any" min="0" value="6">
+<div class="pair">
+  <div><label>Wall thickness <small>inches</small></label><input id="wallT" type="number" inputmode="decimal" step="any" min="0" value="6"></div>
+  <div><label>Wall lift height <small>feet · joints between pours</small></label><input id="liftH" type="number" inputmode="decimal" step="any" min="0" value="4"></div>
+</div>
 <div class="note" id="outerNote"></div>
 
 <h2>Wall rebar</h2>
@@ -325,6 +327,18 @@ body.print-open #printOverlay{display:block}
   <div><label>Per plywood sheet <small>used only if buying new plywood</small></label><input id="pPly" type="number" inputmode="decimal" step="any" min="0" placeholder="—"></div>
 </div>
 
+<h2>Consumables <span>estimate</span></h2>
+<div class="pair">
+  <div><label>Consumables $/sq ft of form contact <small>form oil, tie wire, dobies, spray foam</small></label><input id="consRate" type="number" inputmode="decimal" step="any" min="0" value="0.14"></div>
+  <div><label>Screws, 2 lb box per job ($) <small>Estimate until the Tacoma Screw price is entered. 21.96 = two 1 lb boxes at Home Depot.</small></label><input id="screwBox" type="number" inputmode="decimal" step="any" min="0" value="21.96"></div>
+</div>
+<div class="pair">
+  <div><label>Bonding agent coverage <small>sq ft per gallon</small></label><input id="bondCov" type="number" inputmode="decimal" step="any" min="0" value="80"></div>
+  <div><label>Bonding agent container <small>gallons</small></label><input id="bondGal" type="number" inputmode="decimal" step="any" min="0" value="3.5"></div>
+</div>
+<label>Bonding agent price <small>$ per container</small></label>
+<input id="bondPrice" type="number" inputmode="decimal" step="any" min="0" value="365">
+
 </div>
 <details class="no-print">
   <summary>Full material breakdown</summary>
@@ -371,7 +385,8 @@ const DEFAULTS = {
   plyW: 4, plyL: 8, plyThick: 0.75, plyOrient: "vertical", buyPlywood: "",
   tieEdge: 8, tieSpace: 16, tieSpare: 0,
   barSize: "#4",
-  pYd: "", pStick: "", pBoard: "", pPly: ""
+  pYd: "", pStick: "", pBoard: "", pPly: "",
+  consRate: 0.14, screwBox: 21.96, bondCov: 80, bondGal: 3.5, bondPrice: 365, liftH: 4
 };
 
 function num(v){ const n = parseFloat(v); return Number.isFinite(n) ? n : 0; }
@@ -1191,8 +1206,50 @@ function calculate(p){
   const cReb = pStick == null ? null : pStick * (totalSticks || 0);
   const cBrd = pBoard == null ? null : pBoard * boardsToBuy;
   const cPly = (!buyPlywood || pPly == null) ? null : pPly * plyN;
+
+  function nonNeg(v, d){
+    if(blank(v)) return d;
+    return Math.max(0, num(v));
+  }
+  const consRate = nonNeg(p.consRate, 0.14);
+  const screwBox = nonNeg(p.screwBox, 21.96);
+  const bondCov = nonNeg(p.bondCov, 80);
+  const bondGal = nonNeg(p.bondGal, 3.5);
+  const bondPrice = nonNeg(p.bondPrice, 365);
+  const liftH = nonNeg(p.liftH, 4);
+  const faceIn = formIn > 0 ? formIn : 0;
+  const faceOut = formOut > 0 ? formOut : 0;
+  const edgeContact = (floorL > 0 && floorW > 0 && floorT > 0) ? 2 * (floorL + floorW) * (floorT / 12) : 0;
+  const contact = faceIn + faceOut + edgeContact;
+  const rateCost = contact * consRate;
+  const slabTop = (floorL > 0 && floorW > 0) ? floorL * floorW : 0;
+  const tFt = wallT / 12;
+  const jointPeri = (wallsReady && tFt > 0) ? 2 * (inL + tFt) + 2 * (inW + tFt) : 0;
+  const jointArea = jointPeri * (tFt > 0 ? tFt : 0);
+  let lifts = 0, nJoints = 0;
+  if(wallsReady && wallH > 0 && liftH > 0){
+    lifts = Math.ceil(wallH / liftH - 1e-12);
+    nJoints = Math.max(0, lifts - 1);
+  }
+  const bondArea = slabTop + nJoints * jointArea;
+  const gal = bondCov > 0 ? bondArea / bondCov : 0;
+  const perGal = bondGal > 0 ? bondPrice / bondGal : 0;
+  const bondCost = gal * perGal;
+  const bondUnits = (gal > 0 && bondGal > 0) ? Math.ceil(gal / bondGal - 1e-12) : 0;
+  const screwCost = contact > 0 ? screwBox : 0;
+  const consTotal = rateCost + bondCost + screwCost;
+  const perContact = contact > 0 ? consTotal / contact : 0;
+  const perSlab = slabTop > 0 ? consTotal / slabTop : 0;
+  const cons = {
+    faceIn, faceOut, edgeContact, contact, consRate, rateCost,
+    slabTop, lifts, nJoints, jointArea, jointPeri, bondArea,
+    gal, perGal, bondCost, bondUnits, bondPrice, bondGal, bondCov, liftH,
+    screwCost, screwBox, consTotal, perContact, perSlab
+  };
+
   const hasCost = cConc != null || cReb != null || cBrd != null || cPly != null;
-  const grand = hasCost ? (cConc || 0) + (cReb || 0) + (cBrd || 0) + (cPly || 0) : null;
+  const cCons = consTotal;
+  const grand = hasCost ? (cConc || 0) + (cReb || 0) + (cBrd || 0) + (cPly || 0) + cCons : null;
 
   return {
     job: p.job || "", jobDate: p.jobDate || todayISO(), needsSize, wallsReady, wallL, wallW,
@@ -1209,7 +1266,8 @@ function calculate(p){
     outerL, outerW, inL, inW, wallT, wallH, wallHin,
     pieces, mixed, sepSticks, sepLines, cutLines, bestIsMixed, altNote,
     courses, cw, ccw,
-    hasCost, grand, cConc, cReb, cBrd, cPly, pYd, pStick, pBoard, pPly
+    hasCost, grand, cConc, cReb, cBrd, cPly, cCons, pYd, pStick, pBoard, pPly,
+    cons
   };
 }
 /*CALC_END*/
@@ -1430,6 +1488,44 @@ function svgTies(rows, cols, clLen, wallHin){
   return s;
 }
 
+function sqft(n){
+  if(!Number.isFinite(n) || n < 0) n = 0;
+  const r = Math.round(n * 100) / 100;
+  return String(r);
+}
+function consOrderItem(r){
+  const c = r.cons || {};
+  const bits = [];
+  bits.push(sqft(c.contact) + " sq ft form contact × " + money(c.consRate || 0) + " = " + money(c.rateCost || 0));
+  bits.push("Bonding agent " + sqft(c.bondArea) + " sq ft, " + (Number.isFinite(c.gal) ? c.gal : 0).toFixed(2) + " gal, " + money(c.bondCost || 0));
+  if((c.contact || 0) > 0) bits.push("Screws " + money(c.screwCost || 0) + " est.");
+  if((c.contact || 0) > 0) bits.push(money(c.perContact || 0) + "/sq ft contact");
+  if((c.slabTop || 0) > 0) bits.push(money(c.perSlab || 0) + "/sq ft of slab");
+  return `<li><b>Consumables estimate ${money(c.consTotal || 0)}</b><span class="sub">${bits.join(" · ")}</span></li>`;
+}
+function consOfficeHtml(r){
+  const c = r.cons || {};
+  const gal = Number.isFinite(c.gal) ? c.gal : 0;
+  let h = "<h2>Consumables estimate</h2>";
+  h += pline("<b>" + sqft(c.contact) + " sq ft</b> form contact × <b>" + money(c.consRate || 0) + "</b> = <b>" + money(c.rateCost || 0) + "</b>",
+    "Inside faces " + sqft(c.faceIn) + " + outside faces " + sqft(c.faceOut) + " + slab edge " + sqft(c.edgeContact) +
+    ". Covers form oil, tie wire (16 ga, 12 in per rebar crossing), dobies (2 in with wire, 1 per 9 sq ft of slab), and spray foam (2 Great Stuff Pro 24 oz cans per job).");
+  const bondMain = "Bonding agent: " + sqft(c.bondArea) + " sq ft (slab top " + sqft(c.slabTop) + " + " +
+    (c.nJoints || 0) + " lift joint" + ((c.nJoints || 0) === 1 ? "" : "s") + " × " + sqft(c.jointArea) + " sq ft), " +
+    gal.toFixed(2) + " gal, " + money(c.bondCost || 0);
+  const bondSub = (c.bondUnits ? ("Buy " + c.bondUnits + " × " + sqft(c.bondGal) + " gal. ") : "No container to buy. ") +
+    money(c.perGal || 0) + "/gal · " + sqft(c.bondCov) + " sq ft/gal · lift height " + sqft(c.liftH) + " ft (" +
+    (c.lifts || 0) + " lift" + ((c.lifts || 0) === 1 ? "" : "s") + ").";
+  h += pline(bondMain, bondSub);
+  if((c.contact || 0) > 0){
+    h += pline("Screws: 1 × 2 lb box 2-1/2 in coarse thread (Tacoma Screw), " + money(c.screwCost || 0) + " est.");
+  }
+  const rateBits = ["<b>Total consumables " + money(c.consTotal || 0) + "</b>"];
+  if((c.contact || 0) > 0) rateBits.push(money(c.perContact || 0) + " per sq ft of form contact");
+  if((c.slabTop || 0) > 0) rateBits.push(money(c.perSlab || 0) + " per sq ft of slab");
+  h += pline(rateBits[0], rateBits.slice(1).join(" · "));
+  return h;
+}
 function render(r){
   function safe(name, fn){
     try{ fn(); }
@@ -1438,7 +1534,7 @@ function render(r){
   if(r && r.needsSize){
     safe("empty", function(){
       $("ordYd").textContent = "0";
-      $("ordList").innerHTML = "<li>Enter floor and wall sizes above.</li>";
+      $("ordList").innerHTML = "<li>Enter floor and wall sizes above.</li>" + consOrderItem(r);
       $("ordCost").style.display = "none";
       $("warnBox").className = "warn";
       $("warnBox").innerHTML = "";
@@ -1507,6 +1603,7 @@ function render(r){
     lines.push(`<li><b>${r.plyBuy.sheets} sheets</b> of ${r.plyW}×${r.plyL} plywood to buy
         <span class="sub">${r.plyBuy.fullSheets} full panels + ${r.plyBuy.ripSheets} rip sheets (${kerfNote}). Area method would be ${r.plyIn} + ${r.plyOut} = ${r.plyIn + r.plyOut} sheets.</span></li>`);
   }
+  lines.push(consOrderItem(r));
   $("ordList").innerHTML = lines.join("");
   });
   safe("cost", function(){
@@ -1516,7 +1613,8 @@ function render(r){
       [r.cConc != null ? "concrete " + money(r.cConc) : null,
        r.cReb != null ? "rebar " + money(r.cReb) : null,
        r.cBrd != null ? "boards " + money(r.cBrd) : null,
-       r.cPly != null ? "plywood " + money(r.cPly) : null].filter(Boolean).join(" · ");
+       r.cPly != null ? "plywood " + money(r.cPly) : null,
+       "consumables est. " + money(r.cCons || 0)].filter(Boolean).join(" · ");
   } else $("ordCost").style.display = "none";
   });
 
@@ -1718,7 +1816,13 @@ function buildCopy(r){
     r.panels.distinct.forEach(f => a.push("  " + (f.caption || f.name) + " ×" + f.qty + ": " + round2(f.width) + " in = " + f.nFull + " full-width " + round2(r.panels.panelW) + " in" + (f.fill ? " + " + round2(f.fill) + " in filler" : "")));
   }
   if(r.buyPlywood) a.push("Plywood to buy: " + r.plyBuy.sheets + " sheets of " + r.plyW + "×" + r.plyL + " (" + r.plyBuy.fullSheets + " full + " + r.plyBuy.ripSheets + " rip)");
-  if(r.hasCost) a.push("Estimated total: " + money(r.grand));
+  if(r.cons){
+    const c = r.cons;
+    a.push("Consumables estimate: " + money(c.consTotal || 0) + " (" + sqft(c.contact) + " sq ft form contact × " + money(c.consRate || 0) +
+      " = " + money(c.rateCost || 0) + "; bonding agent " + sqft(c.bondArea) + " sq ft, " + (Number.isFinite(c.gal) ? c.gal : 0).toFixed(2) + " gal, " + money(c.bondCost || 0) +
+      ((c.contact || 0) > 0 ? ("; screws " + money(c.screwCost || 0) + " est.") : "") + ")");
+  }
+  if(r.hasCost) a.push("Estimated total: " + money(r.grand) + " (includes consumables estimate)");
   a.push("");
   a.push("Stick cutting plan (" + r.stickFt + " ft stock):");
   (r.cutLines || []).forEach(l => a.push("  " + l));
@@ -1869,7 +1973,8 @@ function buildPrintMaterials(r){
     if(r.cReb) h += pline("Rebar: $" + r.cReb.toFixed(2));
     if(r.cBrd) h += pline("Lumber: $" + r.cBrd.toFixed(2));
     if(r.buyPlywood && r.cPly) h += pline("Plywood: $" + r.cPly.toFixed(2));
-    h += pline("<b>Total: $" + r.grand.toFixed(2) + "</b>");
+    h += pline("Consumables estimate: " + money((r.cons && r.cons.consTotal) || 0));
+    h += pline("<b>Total: $" + r.grand.toFixed(2) + "</b>", "Includes the consumables estimate.");
   }
   return h;
 }
@@ -1956,7 +2061,8 @@ function buildPrintCuts(r){
 function buildPrintOffice(r){
   if(r.needsSize){
     return printHeader(r, "Office materials list") +
-      pline("<b>0 yd³</b> concrete to order", "Enter floor and wall sizes above.");
+      pline("<b>0 yd³</b> concrete to order", "Enter floor and wall sizes above.") +
+      consOfficeHtml(r);
   }
   const ff = r.floorForms || {};
   const sn = r.snap || {};
@@ -1974,8 +2080,9 @@ function buildPrintOffice(r){
   if(sn && sn.order != null){
     h += pline("<b>" + sn.order + " × " + esc(sn.label) + "</b>");
   }
+  h += consOfficeHtml(r);
   if(r.hasCost){
-    h += pline("<b>Total: $" + r.grand.toFixed(2) + "</b>");
+    h += pline("<b>Total: $" + r.grand.toFixed(2) + "</b>", "Concrete, rebar, lumber, and plywood prices, plus the consumables estimate.");
   }
   return h;
 }
@@ -2057,7 +2164,7 @@ bindBuyPlywood($("buyPlywoodTop"));
   x.strokeRect(44, 44, 104, 104); x.strokeRect(62, 62, 68, 68);
   const icon = c.toDataURL("image/png");
   $("ati").href = icon;
-  const start = location.href.split("?")[0] + "?v=8";
+  const start = location.href.split("?")[0] + "?v=9";
   const m = {name: "Concrete Calc", short_name: "Concrete Calc", start_url: start, display: "standalone", background_color: "#0f2a3d", theme_color: "#0f2a3d", icons: [{src: icon, sizes: "192x192", type: "image/png"}]};
   $("mf").href = "data:application/manifest+json," + encodeURIComponent(JSON.stringify(m));
 })();
