@@ -1,0 +1,1943 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concrete Calc</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Concrete Calc">
+<meta name="application-name" content="Concrete Calc">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0f2a3d">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta name="app-version" content="6">
+<link rel="apple-touch-icon" id="ati">
+<link rel="manifest" id="mf">
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;font-family:-apple-system,system-ui,sans-serif;background:#0f2a3d;color:#fff;padding:20px;padding-bottom:48px;max-width:520px}
+h1{font-size:1.4rem;margin:.2em 0}
+p.sub{opacity:.75;margin:0 0 16px;font-size:.95rem}
+h2{font-size:1.05rem;margin:22px 0 10px;color:#fff;letter-spacing:.02em}
+h2 span{opacity:.7;font-weight:600;font-size:.8rem}
+label{display:block;font-weight:600;margin:14px 0 6px;font-size:1.05rem}
+label small{display:block;font-weight:500;opacity:.7;font-size:.8rem;margin-top:2px}
+input:not([type=checkbox]):not([type=radio]),select{flex:1;font-size:1.6rem;padding:12px 14px;border-radius:12px;border:2px solid #3b6b8c;background:#173d57;color:#fff;width:100%;-webkit-appearance:none;appearance:none}
+select{background-image:linear-gradient(45deg,transparent 50%,#fff 50%),linear-gradient(135deg,#fff 50%,transparent 50%);background-position:calc(100% - 18px) calc(50% - 3px),calc(100% - 12px) calc(50% - 3px);background-size:6px 6px,6px 6px;background-repeat:no-repeat;padding-right:32px}
+input:not([type=checkbox]):not([type=radio]):focus,select:focus{outline:none;border-color:#2f80b8}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.out{margin-top:8px;background:#fff;color:#0f2a3d;border-radius:16px;padding:18px 18px 16px}
+.out h2{color:#0f2a3d;margin:0 0 8px;font-size:1rem;letter-spacing:.04em;text-transform:uppercase}
+.big{font-size:2.6rem;font-weight:800;line-height:1.05}
+.unit{font-size:.95rem;opacity:.7;font-weight:600;margin-bottom:12px}
+.olist{list-style:none;margin:0;padding:0}
+.olist li{padding:8px 0;border-top:1px solid #d9e3ea;font-size:1.02rem;line-height:1.35}
+.olist li:first-child{border-top:none}
+.olist b{font-weight:800}
+.olist .sub{display:block;font-size:.88rem;opacity:.75;margin-top:2px;font-weight:500}
+.cost{margin-top:10px;background:#eaf6ea;border-radius:10px;padding:10px 12px;font-weight:700}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.btns button{flex:1;width:auto;height:52px;font-size:1.05rem;font-weight:700;border-radius:12px;border:none;background:#2f80b8;color:#fff}
+.btns button.sec{background:#173d57;border:2px solid #3b6b8c;color:#fff}
+.btns button:active{background:#1d5f8c}
+.btns button.sec:active{background:#0f2a3d}
+.warn{margin-top:12px;background:#ffcc4d;color:#3a2a00;border-radius:12px;padding:12px;font-weight:600;display:none;font-size:.95rem;line-height:1.4}
+.warn.on{display:block}
+.note{margin-top:8px;background:#173d57;border:1px solid #3b6b8c;border-radius:12px;padding:10px 12px;font-size:.9rem;line-height:1.4;opacity:.95}
+.layout{margin-top:18px;background:#173d57;border:2px solid #3b6b8c;border-radius:16px;padding:14px}
+.layout h2{margin:0 0 8px}
+.svgs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 12px}
+.svgs figure{margin:0;background:#0f2a3d;border-radius:12px;padding:6px 6px 8px;text-align:center}
+.svgs figcaption{font-size:.75rem;font-weight:700;opacity:.9;margin-top:2px}
+.svgs svg{width:100%;height:auto;display:block}
+.clist{margin:8px 0 4px}
+.crow{padding:8px 0;border-top:1px solid #3b6b8c}
+.crow:first-child{border-top:none}
+.ch{font-size:.9rem;line-height:1.3}
+.cb{font-size:.82rem;opacity:.85;margin-top:2px}
+.plan{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.82rem;line-height:1.45;background:#0f2a3d;border-radius:10px;padding:10px 12px;margin:8px 0;white-space:pre-wrap}
+.chk{display:flex;align-items:center;gap:12px;margin:12px 0;font-weight:600;font-size:1.05rem;min-height:44px;cursor:pointer;-webkit-user-select:none;user-select:none}
+.chk input[type=checkbox]{
+  -webkit-appearance:none;appearance:none;
+  width:32px;height:32px;min-width:32px;min-height:32px;
+  margin:0;padding:0;flex:none;
+  border:2px solid #8fb4cc;border-radius:8px;
+  background:#fff;color:#0f2a3d;
+  display:inline-block;position:relative;cursor:pointer;box-sizing:border-box;vertical-align:middle
+}
+.chk input[type=checkbox]:checked{background:#2f80b8;border-color:#2f80b8}
+.chk input[type=checkbox]:checked::after{content:"";position:absolute;left:10px;top:4px;width:8px;height:16px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.chk input[type=checkbox]:focus{outline:3px solid #ffcc4d;outline-offset:2px}
+.out .chk{color:#0f2a3d;margin:4px 0 8px;padding:8px 0}
+.out .chk small{display:block;font-weight:500;opacity:.7;font-size:.8rem;margin-top:1px}
+
+.faces{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.faces figure{margin:0;background:#0f2a3d;border-radius:12px;padding:6px 6px 8px;text-align:center}
+.faces figcaption{font-size:.72rem;font-weight:700;opacity:.9;margin-top:2px;line-height:1.3}
+.faces svg{width:100%;height:auto;display:block}
+.cuttable{width:100%;border-collapse:collapse;font-size:.85rem;margin:8px 0}
+.cuttable th,.cuttable td{text-align:left;padding:6px 5px;border-bottom:1px solid #3b6b8c}
+.cuttable th{opacity:.7;font-weight:600;font-size:.72rem;text-transform:uppercase}
+.bend{font-size:.98rem;font-weight:700;margin:8px 0 0;line-height:1.4}
+.secbox{margin-top:6px}
+details{margin-top:10px}
+details summary{cursor:pointer;font-weight:700;font-size:1.05rem;padding:10px 0}
+.f{margin-top:22px;font-size:.82rem;opacity:.7;line-height:1.45}
+.ok{color:#8ee0a8}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#fff;color:#0f2a3d;padding:10px 16px;border-radius:10px;font-weight:700;display:none;z-index:20}
+.toast.on{display:block}
+@media print{
+  body{background:#fff !important;color:#000 !important;padding:0}
+  .toast,.print-toolbar{display:none !important}
+  body.print-open #appMain{display:none !important}
+  body.print-open #printOverlay{display:block !important;position:static;inset:auto;overflow:visible;background:#fff;color:#000}
+  .print-sheet{padding:0;max-width:none}
+}
+.print-overlay{display:none;position:fixed;inset:0;background:#fff;color:#000;z-index:80;overflow:auto;-webkit-overflow-scrolling:touch}
+body.print-open #appMain{display:none}
+body.print-open #printOverlay{display:block}
+.print-toolbar{position:sticky;top:0;background:#fff;padding:12px 14px;display:flex;gap:8px;border-bottom:1px solid #ccc;z-index:2}
+.print-toolbar button{flex:1;height:48px;font-size:1.05rem;font-weight:700;border-radius:12px;border:2px solid #111;background:#111;color:#fff}
+.print-toolbar button.sec{background:#fff;color:#111}
+.print-sheet{padding:20px 18px 56px;color:#000;background:#fff;font-size:17px;line-height:1.45;max-width:720px;margin:0 auto;font-family:-apple-system,system-ui,sans-serif}
+.print-sheet h1{font-size:1.7rem;margin:0 0 2px;color:#000;letter-spacing:-.02em}
+.print-sheet .pjob{font-size:1.45rem;font-weight:800;margin:0 0 2px;color:#000}
+.print-sheet .pdate{font-size:1.2rem;font-weight:700;margin:0 0 12px;color:#000}
+.print-sheet .pdims{font-size:1rem;margin:0 0 18px;color:#111}
+.print-sheet h2{font-size:1.12rem;margin:20px 0 8px;border-bottom:2px solid #000;padding-bottom:4px;color:#000;text-transform:uppercase;letter-spacing:.04em}
+.print-sheet .pline{display:flex;align-items:flex-start;gap:10px;padding:7px 0;border-bottom:1px solid #ccc;color:#000}
+.print-sheet .pline input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:#000}
+.print-sheet .pline .ptxt{flex:1}
+.print-sheet .psub{display:block;font-size:.92rem;color:#222;margin-top:2px}
+.print-sheet table{width:100%;border-collapse:collapse;margin:6px 0 10px;font-size:15px;color:#000}
+.print-sheet th,.print-sheet td{text-align:left;padding:6px 5px;border-bottom:1px solid #333;vertical-align:top}
+.print-sheet th{font-size:.75rem;text-transform:uppercase}
+.print-sheet .pchk{width:28px}
+.cutbtns{display:flex;gap:8px;margin:0 0 12px;flex-wrap:wrap}
+.cutbtns button{flex:1;min-width:120px;height:44px;font-size:.95rem;font-weight:700;border-radius:12px;border:none;background:#2f80b8;color:#fff}
+.cutbtns button.sec{background:#173d57;border:2px solid #3b6b8c;color:#fff}
+</style></head><body>
+<div id="appMain">
+<h1>Concrete Structure Calc</h1>
+<p class="sub">Floor slab + 4 walls · box / vault</p>
+
+<div class="out" id="order">
+  <h2>Order list</h2>
+  <div class="big" id="ordYd">–</div>
+  <div class="unit">cubic yards of concrete to order</div>
+  <ul class="olist" id="ordList"></ul>
+  <div class="cost" id="ordCost" style="display:none"></div>
+  <label class="chk" id="buyPlywoodTopLabel"><input id="buyPlywoodTop" type="checkbox"> <span>Buying new plywood <small>Adds plywood sheets to the order</small></span></label>
+  <div class="btns">
+    <button type="button" id="printMatBtn">Print materials list</button>
+    <button type="button" class="sec" id="printCutsBtn">Print cut list</button>
+    <button type="button" class="sec" id="printOfficeBtn">Office materials list</button>
+  </div>
+  <div class="btns">
+    <button type="button" class="sec" id="copyBtn">Copy order list</button>
+    <button type="button" class="sec" id="copyCutsBtn">Copy cut sheets</button>
+    <button type="button" class="sec" id="resetBtn">Reset to defaults</button>
+  </div>
+</div>
+<div class="warn" id="warnBox"></div>
+
+<section class="layout" id="cutSheets">
+  <h2>Cut sheets</h2>
+  <p class="sub" style="margin:0 0 12px;font-size:.88rem">Yard plan from the dimensions: fewest rebar sticks, 2x6 form cuts, panel filler widths, and horizontal bends. Print or copy this section.</p>
+
+  <h2>Rebar cutting plan <span>fewest sticks, all bars together</span></h2>
+  <div class="plan" id="cutPlan"></div>
+  <div id="rebarTable"></div>
+
+  <h2 style="margin-top:16px">Horizontals · cut &amp; bend layout</h2>
+  <p class="sub" style="margin:0 0 8px;font-size:.88rem">Cut length is computed per wall type: straight run = outside wall length − 2 × side cover; cut = straight + the 18 in (or entered) 90° bend leg. Length walls and width walls are figured separately. Odd courses bend clockwise, even courses counterclockwise, so laps stagger. Common practice — verify with the job specs or engineer.</p>
+  <div class="svgs">
+    <figure>
+      <svg id="svgOdd" viewBox="0 0 200 200" role="img" aria-label="Odd courses, clockwise bends"></svg>
+      <figcaption>Odd courses · clockwise</figcaption>
+    </figure>
+    <figure>
+      <svg id="svgEven" viewBox="0 0 200 200" role="img" aria-label="Even courses, counterclockwise bends"></svg>
+      <figcaption>Even courses · counterclockwise</figcaption>
+    </figure>
+  </div>
+  <div id="courseWrap"></div>
+  <div class="bend" id="bendInst"></div>
+  <div class="note" id="geomNote"></div>
+</section>
+
+<section class="layout" id="formLayoutSec">
+  <h2>Floor form cut layout <span>slab-edge 2x6, bought</span></h2>
+  <p class="sub" style="margin:0 0 8px;font-size:.88rem">Butt-joint box: two sides run the slab length plus twice the board thickness so they overlap the ends; two sides run the slab width. Common practice — your crew may cut them differently (use the overrides if needed).</p>
+  <div id="floorCutWrap"></div>
+  <div class="plan" id="floorPlan"></div>
+  <div class="note" id="floorFormNote"></div>
+
+  <h2 style="margin-top:16px">Wall form panel layout <span>reused with snap ties</span></h2>
+  <p class="sub" style="margin:0 0 8px;font-size:.88rem">Inside faces follow the interior dimensions. Outside, two walls run the outside length plus twice the plywood thickness (corners overlap); two walls run the outside width. Height equals wall height; a stacked row is added if the wall is taller than the panel. Panels are reused unless you turn on “Buying new plywood.”</p>
+  <div class="faces" id="faceSvgs"></div>
+  <div id="faceTable"></div>
+  <div id="plyBuyWrap"></div>
+
+  <h2 style="margin-top:16px">Snap ties</h2>
+  <p class="sub" style="margin:0 0 8px;font-size:.88rem">8 in from the form edge, then every 16 in across and up (editable below). On a 4×8 sheet stood vertical that is 3 columns (8, 24, 40 in) × 6 rows (8, 24, 40, 56, 72, 88 in). The 16 in spacing carries straight across sheet seams. Counts use each wall’s actual interior form length and wall height, not a whole-sheet assumption. Ties go through both faces and are counted once per position. Tie size follows wall thickness.</p>
+  <div id="tieWrap"></div>
+</section>
+
+<div class="no-print" id="inputSec">
+<h2>Inputs</h2>
+<div class="pair">
+  <div><label>Job name</label><input id="job" type="text" value="8 x 8" autocomplete="off"></div>
+  <div><label>Date</label><input id="jobDate" type="date" value=""></div>
+</div>
+
+<h2>Floor slab</h2>
+<div class="pair">
+  <div><label>Length <small>feet</small></label><input id="floorL" type="number" inputmode="decimal" step="any" min="0" value="8"></div>
+  <div><label>Width <small>feet</small></label><input id="floorW" type="number" inputmode="decimal" step="any" min="0" value="8"></div>
+</div>
+<label>Thickness <small>inches</small></label>
+<input id="floorT" type="number" inputmode="decimal" step="any" min="0" value="6">
+
+<h2>Floor forms <span>slab-edge 2x6, bought</span></h2>
+<div class="pair">
+  <div><label>Board size</label><input id="boardSize" type="text" value="2x6"></div>
+  <div><label>Lumber thickness <small>inches, actual · 2x6 is 1.5</small></label><input id="lumberT" type="number" inputmode="decimal" step="any" min="0" value="1.5"></div>
+</div>
+<div class="pair">
+  <div><label>Stock length <small>auto picks a mix of 8–16 ft even lengths</small></label>
+    <select id="formStockMode">
+      <option value="auto" selected>Auto — mixed stock, least lumber</option>
+      <option value="8">Force 8 ft only</option>
+      <option value="10">Force 10 ft only</option>
+      <option value="12">Force 12 ft only</option>
+      <option value="14">Force 14 ft only</option>
+      <option value="16">Force 16 ft only</option>
+    </select>
+  </div>
+  <div><label>Available stock lengths <small>feet, comma-separated</small></label><input id="stockList" type="text" value="8,10,12,14,16"></div>
+</div>
+<div class="pair">
+  <div><label>Actual board height <small>inches · a 2x6 is 5.5, not 6</small></label><input id="formH" type="number" inputmode="decimal" step="any" min="0" value="5.5"></div>
+  <div><label>Saw kerf <small>inches</small></label><input id="kerf" type="number" inputmode="decimal" step="any" min="0" value="0.125"></div>
+</div>
+<div class="pair">
+  <div><label>Overlap-side override <small>inches, blank = slab length + 2 × thickness</small></label><input id="formOverlapOverride" type="number" inputmode="decimal" step="any" min="0" placeholder="auto" value=""></div>
+  <div><label>Width-side override <small>inches, blank = slab width</small></label><input id="formButtOverride" type="number" inputmode="decimal" step="any" min="0" placeholder="auto" value=""></div>
+</div>
+
+<h2>Floor rebar <span>grid</span></h2>
+<div class="pair">
+  <div><label>Grid spacing <small>inches, on-center</small></label><input id="space" type="number" inputmode="decimal" step="any" min="0" value="12"></div>
+  <div><label>End clearance <small>inches, each end</small></label><input id="clear" type="number" inputmode="decimal" step="any" min="0" value="3"></div>
+</div>
+
+<h2>Walls <span>four walls on the floor</span></h2>
+<div class="pair">
+  <div><label>Interior length <small>feet, N–S</small></label><input id="inL" type="number" inputmode="decimal" step="any" min="0" value="6"></div>
+  <div><label>Interior width <small>feet, E–W</small></label><input id="inW" type="number" inputmode="decimal" step="any" min="0" value="6"></div>
+</div>
+<div class="pair">
+  <div><label>Wall thickness <small>inches</small></label><input id="wallT" type="number" inputmode="decimal" step="any" min="0" value="6"></div>
+  <div><label>Wall height <small>feet</small></label><input id="wallH" type="number" inputmode="decimal" step="any" min="0" value="8"></div>
+</div>
+<div class="note" id="outerNote"></div>
+
+<h2>Wall rebar</h2>
+<div class="pair">
+  <div><label>Vertical spacing <small>inches, on-center</small></label><input id="vertSpace" type="number" inputmode="decimal" step="any" min="0" value="12"></div>
+  <div><label>Vertical extra length <small>inches added to wall height (embed / hook)</small></label><input id="vertExtra" type="number" inputmode="decimal" step="any" min="0" value="6"></div>
+</div>
+<div class="pair">
+  <div><label>Verticals override <small>per wall, blank = auto from spacing</small></label><input id="vertOverride" type="number" inputmode="numeric" step="1" min="0" placeholder="auto" value=""></div>
+  <div><label>Vertical length override <small>inches, blank = wall height + extra</small></label><input id="vertLen" type="number" inputmode="decimal" step="any" min="0" placeholder="auto" value=""></div>
+</div>
+<div class="note" id="vertNote"></div>
+<div class="pair">
+  <div><label>Horizontals per wall <small>courses</small></label><input id="horizN" type="number" inputmode="numeric" step="1" min="0" value="6"></div>
+  <div><label>Leg / lap length <small>inches, 90° bend</small></label><input id="leg" type="number" inputmode="decimal" step="any" min="0" value="18"></div>
+</div>
+<div class="pair">
+  <div><label>Side cover <small>inches, each end</small></label><input id="cover" type="number" inputmode="decimal" step="any" min="0" value="3"></div>
+  <div><label>Cut length override <small>inches, all walls; blank = outside − 2 × cover + leg</small></label><input id="horizCut" type="number" inputmode="decimal" step="any" min="0" placeholder="auto" value=""></div>
+</div>
+
+<h2>Wall form panels <span>reused with snap ties</span></h2>
+<div class="pair">
+  <div><label>Panel width <small>feet · 4 ft typ. stood vertical</small></label><input id="plyW" type="number" inputmode="decimal" step="any" min="0" value="4"></div>
+  <div><label>Panel height <small>feet · 8 ft typ.</small></label><input id="plyL" type="number" inputmode="decimal" step="any" min="0" value="8"></div>
+</div>
+<div class="pair">
+  <div><label>Plywood thickness <small>inches, for outside corner overlap</small></label><input id="plyThick" type="number" inputmode="decimal" step="any" min="0" value="0.75"></div>
+  <div><label>Panel orientation</label>
+    <select id="plyOrient">
+      <option value="vertical" selected>Stood vertical (8 ft is height)</option>
+      <option value="horizontal">Laid horizontal (8 ft is width)</option>
+    </select>
+  </div>
+</div>
+<label class="chk"><input id="buyPlywood" type="checkbox"> Buying new plywood</label>
+
+<h2>Snap ties</h2>
+<div class="pair">
+  <div><label>Edge distance <small>inches from form ends, bottom, and top</small></label><input id="tieEdge" type="number" inputmode="decimal" step="any" min="0" value="8"></div>
+  <div><label>Spacing <small>inches on-center, across and up</small></label><input id="tieSpace" type="number" inputmode="decimal" step="any" min="0" value="16"></div>
+</div>
+<div class="pair">
+  <div><label>Spare <small>percent, default 0</small></label><input id="tieSpare" type="number" inputmode="decimal" step="any" min="0" value="0"></div>
+</div>
+
+<h2>General</h2>
+
+<div class="pair">
+  <div><label>Rebar stick length <small>feet</small></label><input id="stick" type="number" inputmode="decimal" step="any" min="0" value="20"></div>
+  <div><label>Rebar cut kerf / allowance <small>inches · 0 for a shear or cutter</small></label><input id="rebKerf" type="number" inputmode="decimal" step="any" min="0" value="0"></div>
+</div>
+<div class="pair">
+  <div><label>Concrete waste <small>percent</small></label><input id="waste" type="number" inputmode="decimal" step="any" min="0" value="10"></div>
+  <div></div>
+</div>
+<label>Bar size <small>#4 is the default assumption</small></label>
+<select id="barSize">
+  <option value="#3">#3 · 0.376 lb/ft · ⅜ in</option>
+  <option value="#4" selected>#4 · 0.668 lb/ft · ½ in</option>
+  <option value="#5">#5 · 1.043 lb/ft · ⅝ in</option>
+  <option value="#6">#6 · 1.502 lb/ft · ¾ in</option>
+</select>
+
+<h2>Prices <span>optional · leave blank to skip</span></h2>
+<div class="pair">
+  <div><label>Per cubic yard</label><input id="pYd" type="number" inputmode="decimal" step="any" min="0" placeholder="—"></div>
+  <div><label>Per 20 ft stick</label><input id="pStick" type="number" inputmode="decimal" step="any" min="0" placeholder="—"></div>
+</div>
+<div class="pair">
+  <div><label>Per form board</label><input id="pBoard" type="number" inputmode="decimal" step="any" min="0" placeholder="—"></div>
+  <div><label>Per plywood sheet <small>used only if buying new plywood</small></label><input id="pPly" type="number" inputmode="decimal" step="any" min="0" placeholder="—"></div>
+</div>
+
+</div>
+<details class="no-print">
+  <summary>Full material breakdown</summary>
+  <div class="note" id="detail" style="margin-top:8px"></div>
+</details>
+
+<p class="f no-print" id="assumptions">
+  Walls sit on the floor; wall concrete is the walls only. Outside size = interior + 2 × wall thickness. Verticals are laid out along each wall's interior face length, with a bar at each end near the corners: verticals per wall = CEILING(interior length in inches ÷ spacing) + 1, figured separately for the two length walls and the two width walls. An optional override sets the same count on every wall. Actual spacing is the interior face divided by (count − 1). Horizontals are (courses per wall) × 4; corner bars are not deducted.
+  Floor bars per direction = CEILING((span − 2 × clearance) ÷ spacing) + 1. When both directions use the same bar length, leftover stick length is shared.
+  Concrete order = (total yd³ × (1 + waste)) rounded up to the next ¼ yd³.
+  Floor slab-edge forms are a butt-joint 2x6 box: two sides = slab length + 2 × lumber thickness (they overlap the ends), two sides = slab width. Auto stock mixes common even lengths (8–16 ft) with a cutting-stock search to use the least lumber; you can force a single length. A saw kerf is included between cuts on the same board. A 2×6 is 1½ × 5½ in. Wall form panels are reused with snap ties and are not bought unless you turn on “Buying new plywood.” Inside faces use interior dimensions; outside, two walls run outside length + 2 × plywood thickness and two run outside width. Snap ties start at the edge distance (default 8 in) from each wall’s interior form face ends, bottom, and top, then run at the spacing (default 16 in) across and up. The grid is continuous across 4×8 sheet seams; counts use the wall’s actual interior form length and height, not a whole-sheet assumption. Ties go through both faces and are counted once per position. Total ties = rows × columns on each wall, summed over four walls, plus optional spare. Tie size follows wall thickness (e.g. 6 in wall snap ties). Confirm spacing and tie size with the crew and the job specs.
+  Horizontal straight run = outside wall length − 2 × side cover; cut = straight run + the 90° bend leg, figured separately for length walls and width walls. Vertical bar length = wall height + extra length (default 6 in) unless you override it. Rebar sticks are packed across every bar (floor both ways, verticals, and both horizontal wall types) to use the fewest stock lengths, including mixing types on one stick; a kerf/allowance (default 0, for a shear or cutter) can be added between cuts. The order list uses that optimized stick count and shows any savings versus cutting each type separately. Wall panel fillers are chosen to minimize distinct filler widths (and then the number of fillers) so the same rip can be reused on more than one face. Course heights are evenly spaced between side cover at the floor and at the top of the wall. Snap ties start 8 in from the interior form edge and then run every 16 in across and up, staying at least 8 in from the top and ends. The grid is continuous across 4×8 sheet seams; counts use each wall’s actual interior form length and height. Ties pass through both faces and are counted once per position.
+  Alternating clockwise / counterclockwise hooks stagger the laps. The 40-bar-diameter lap check is common practice only — confirm cover, lap, and spacing with the job specs or the engineer. Bar size defaults to #4.
+</p>
+</div><!-- #appMain -->
+
+<div id="printOverlay" class="print-overlay" hidden>
+  <div class="print-toolbar">
+    <button type="button" id="printOverlayGo">Print</button>
+    <button type="button" class="sec" id="printOverlayClose">Close</button>
+  </div>
+  <div id="printSheet" class="print-sheet"></div>
+</div>
+
+<div class="toast" id="toast">Copied to clipboard</div>
+
+<script>
+/*CALC_START*/
+const BAR = {
+  "#3": {lb: 0.376, d: 0.375},
+  "#4": {lb: 0.668, d: 0.500},
+  "#5": {lb: 1.043, d: 0.625},
+  "#6": {lb: 1.502, d: 0.750}
+};
+const DEFAULTS = {
+  job: "8 x 8", jobDate: "",
+  floorL: 8, floorW: 8, floorT: 6,
+  boardSize: "2x6", lumberT: 1.5, formStockMode: "auto", stockList: "8,10,12,14,16", formH: 5.5, kerf: 0.125,
+  formOverlapOverride: "", formButtOverride: "",
+  space: 12, clear: 3,
+  inL: 6, inW: 6, wallT: 6, wallH: 8,
+  vertSpace: 12, vertOverride: "", vertExtra: 6, vertLen: "", horizN: 6, leg: 18, cover: 3, horizCut: "",
+  stick: 20, rebKerf: 0, waste: 10,
+  plyW: 4, plyL: 8, plyThick: 0.75, plyOrient: "vertical", buyPlywood: "",
+  tieEdge: 8, tieSpace: 16, tieSpare: 0,
+  barSize: "#4",
+  pYd: "", pStick: "", pBoard: "", pPly: ""
+};
+
+function num(v){ const n = parseFloat(v); return Number.isFinite(n) ? n : 0; }
+function blank(v){ return v === "" || v === null || v === undefined || (typeof v === "string" && v.trim() === ""); }
+function ftIn(inches){
+  const s = inches < 0 ? -1 : 1;
+  const a = Math.abs(inches);
+  const ft = Math.floor(a / 12 + 1e-9);
+  const inn = Math.round((a - ft * 12) * 100) / 100;
+  return (s < 0 ? "-" : "") + ft + " ft " + inn + " in";
+}
+function money(n){ return "$" + n.toFixed(2); }
+function ceilTo(n, step){ return Math.ceil((n - 1e-12) / step) * step; }
+
+function todayISO(){
+  const d = new Date();
+  const m = d.getMonth() + 1, day = d.getDate();
+  return d.getFullYear() + "-" + (m < 10 ? "0" : "") + m + "-" + (day < 10 ? "0" : "") + day;
+}
+function formatJobDate(iso){
+  const s = iso || todayISO();
+  const parts = String(s).split("-");
+  if(parts.length !== 3) return s;
+  const months = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  const mi = parseInt(parts[1], 10) - 1;
+  const day = parseInt(parts[2], 10);
+  if(mi < 0 || mi > 11 || !day) return s;
+  return months[mi] + " " + day + ", " + parts[0];
+}
+
+function packFFDRebar(items, stick, kerf){
+  kerf = kerf || 0;
+  const pieces = [];
+  items.forEach(function(it){
+    if(!(it.count > 0) || !(it.len > 0)) return;
+    for(let i = 0; i < it.count; i++) pieces.push({name: it.name, len: it.len});
+  });
+  if(!pieces.length) return {totalSticks: 0, patterns: [], lines: [], grouped: [], dropIn: 0, fallback: true};
+  pieces.sort(function(a,b){ return b.len - a.len; });
+  if(pieces[0].len > stick + 1e-9){
+    return {totalSticks: null, patterns: [], lines: [pieces[0].name + " at " + pieces[0].len + " in is longer than the " + stick + " in stick."], grouped: [], dropIn: 0, fallback: true};
+  }
+  const sticks = [];
+  pieces.forEach(function(pce){
+    let placed = false;
+    for(let i = 0; i < sticks.length; i++){
+      const s = sticks[i];
+      const need = pce.len + (s.cuts.length ? kerf : 0);
+      if(need <= s.drop + 1e-9){
+        s.cuts.push(pce);
+        s.used += need;
+        s.drop = stick - s.used;
+        placed = true;
+        break;
+      }
+    }
+    if(!placed) sticks.push({cuts: [pce], used: pce.len, drop: stick - pce.len});
+  });
+  function sig(s){
+    return s.cuts.map(function(c){ return c.name + ":" + c.len; }).join("|") + "d" + (Math.round(s.drop * 100) / 100);
+  }
+  const map = {};
+  const order = [];
+  sticks.forEach(function(s){
+    const k = sig(s);
+    if(!map[k]){ map[k] = {pat: {cuts: s.cuts, drop: s.drop}, times: 0}; order.push(k); }
+    map[k].times += 1;
+  });
+  const collapsed = order.map(function(k){ return map[k]; });
+  collapsed.sort(function(a,b){ return b.times - a.times || a.pat.drop - b.pat.drop; });
+  let dropIn = 0;
+  const lines = [];
+  const grouped = [];
+  collapsed.forEach(function(c){
+    const cutsTxt = c.pat.cuts.map(function(x){ return (Math.round(x.len * 100) / 100); }).join(" + ");
+    const line = c.times + " stick" + (c.times === 1 ? "" : "s") + ": " + cutsTxt + " + (" + (Math.round(c.pat.drop * 100) / 100) + " drop)";
+    const names = c.pat.cuts.map(function(x){ return x.name; }).join(" + ");
+    lines.push(line + "  (" + names + ")");
+    grouped.push({times: c.times, cuts: c.pat.cuts, drop: c.pat.drop, label: line, names: names});
+    dropIn += c.pat.drop * c.times;
+  });
+  return {totalSticks: sticks.length, patterns: collapsed, lines: lines, grouped: grouped, dropIn: dropIn, fallback: true};
+}
+
+function packGroup(count, len, stick, kerf){
+  kerf = kerf || 0;
+  if(count <= 0 || len <= 0 || stick <= 0) return {sticks: 0, per: 0, drop: stick, lines: []};
+  const per = Math.floor((stick + kerf) / (len + kerf));
+  if(per <= 0) return {sticks: null, per: 0, drop: stick, lines: ["Bar " + len + " in is longer than the " + stick + " in stick."]};
+  const sticks = Math.ceil(count / per);
+  const used = per * len + kerf * Math.max(0, per - 1);
+  const drop = stick - used;
+  return {sticks, per, drop, cuts: Array(per).fill(len), len, count};
+}
+function allPatterns(types, stick, kerf){
+  kerf = kerf || 0;
+  const pats = [];
+  function rec(i, left, counts, nPieces){
+    if(i === types.length){
+      if(nPieces > 0){
+        const cuts = [];
+        counts.forEach((c, k) => { for(let j = 0; j < c; j++) cuts.push({name: types[k].name, len: types[k].len}); });
+        pats.push({counts: counts.slice(), drop: left, cuts, used: stick - left});
+      }
+      return;
+    }
+    const extra = nPieces > 0 ? kerf : 0;
+    const max = Math.floor((left + (nPieces > 0 ? 0 : 0) - extra) / (types[i].len + (/* subsequent pieces need kerf */ 0)) + 1e-12);
+    // safer: try n from 0 to a bound
+    const maxN = Math.floor((left + kerf) / (types[i].len + kerf) + 1e-12);
+    for(let n = 0; n <= maxN; n++){
+      const add = n === 0 ? 0 : (n * types[i].len + kerf * (nPieces > 0 ? n : Math.max(0, n - 1)));
+      if(add > left + 1e-9) break;
+      counts[i] = n;
+      rec(i + 1, left - add, counts, nPieces + n);
+    }
+  }
+  rec(0, stick, Array(types.length).fill(0), 0);
+  return pats;
+}
+function solveCutting(items, stick, kerf){
+  kerf = kerf || 0;
+  const types = items.filter(it => it.count > 0 && it.len > 0);
+  if(!types.length || stick <= 0) return {totalSticks: 0, patterns: [], lines: [], grouped: [], dropIn: 0};
+  if(types.some(t => t.len > stick + 1e-9)){
+    const bad = types.filter(t => t.len > stick + 1e-9);
+    return {totalSticks: null, patterns: [], lines: bad.map(t => t.name + " at " + t.len + " in is longer than the " + stick + " in stick."), grouped: [], dropIn: 0};
+  }
+  let space = 1;
+  for(let i = 0; i < types.length; i++){
+    space *= (types[i].count + 1);
+    if(space > 200000){ space = 200001; break; }
+  }
+  if(types.length > 6 || space > 200000){
+    return packFFDRebar(items, stick, kerf);
+  }
+  const pats = allPatterns(types, stick, kerf).filter(p => p.cuts.length > 0);
+  pats.sort((a, b) => b.cuts.length - a.cuts.length || a.drop - b.drop);
+  const demand0 = types.map(t => t.count);
+  const key = d => d.join(",");
+  const memo = new Map();
+  const t0 = Date.now();
+  const TIME_LIMIT = 80;
+  function dp(dem){
+    if(Date.now() - t0 > TIME_LIMIT) return {n: Infinity, steps: [], timeout: true};
+    const k = key(dem);
+    if(memo.has(k)) return memo.get(k);
+    if(dem.every(x => x === 0)){ const r = {n: 0, steps: []}; memo.set(k, r); return r; }
+    let best = {n: Infinity, steps: []};
+    for(let i = 0; i < pats.length; i++){
+      const p = pats[i];
+      let ok = true;
+      const next = dem.slice();
+      for(let t = 0; t < types.length; t++){
+        if(p.counts[t] > next[t]){ ok = false; break; }
+        next[t] -= p.counts[t];
+      }
+      if(!ok) continue;
+      const use = p.counts.some((c, t) => c > 0 && dem[t] > 0);
+      if(!use) continue;
+      const sub = dp(next);
+      const n = 1 + sub.n;
+      if(n < best.n) best = {n, steps: [{pat: p, times: 1}].concat(sub.steps)};
+    }
+    memo.set(k, best);
+    return best;
+  }
+  const raw = dp(demand0);
+  if(!raw || raw.n === Infinity || raw.timeout){
+    return packFFDRebar(items, stick, kerf);
+  }
+  const collapsed = [];
+  if(raw.n !== Infinity){
+    const map = new Map();
+    function sig(p){ return p.counts.join("x") + "d" + round2(p.drop); }
+    let dem = demand0.slice();
+    let guard = 0;
+    while(dem.some(x => x > 0) && guard++ < 10000){
+      const st = memo.get(key(dem));
+      if(!st || !st.steps.length) break;
+      const p = st.steps[0].pat;
+      const s = sig(p);
+      if(!map.has(s)) map.set(s, {pat: p, times: 0});
+      map.get(s).times += 1;
+      for(let t = 0; t < types.length; t++) dem[t] -= p.counts[t];
+    }
+    map.forEach(v => collapsed.push(v));
+  }
+  collapsed.sort((a,b) => b.times - a.times || a.pat.drop - b.pat.drop);
+  const totalSticks = raw.n === Infinity ? null : raw.n;
+  let dropIn = 0;
+  const lines = [];
+  const grouped = [];
+  collapsed.forEach(c => {
+    const cutsTxt = c.pat.cuts.map(x => round2(x.len)).join(" + ");
+    const line = c.times + " stick" + (c.times === 1 ? "" : "s") + ": " + cutsTxt + " + (" + round2(c.pat.drop) + " drop)";
+    const names = c.pat.cuts.map(x => x.name).join(" + ");
+    lines.push(line + "  (" + names + ")");
+    grouped.push({times: c.times, cuts: c.pat.cuts, drop: c.pat.drop, label: line, names});
+    dropIn += c.pat.drop * c.times;
+  });
+  return {totalSticks, patterns: collapsed, lines, grouped, dropIn, types, pats};
+}
+
+function parseStockList(s){
+  return String(s == null ? "8,10,12,14,16" : s).split(/[, ]+/).map(x => parseFloat(x)).filter(x => x > 0).sort((a,b) => a - b);
+}
+function round2(n){ return Math.round(n * 100) / 100; }
+function firstFitDecreasing(lens, stockIn, kerf){
+  const pieces = lens.slice().sort((a,b) => b - a);
+  const boards = [];
+  for(const len of pieces){
+    let placed = false;
+    for(const b of boards){
+      const need = len + (b.cuts.length ? kerf : 0);
+      if(need <= b.drop + 1e-9){
+        b.cuts.push(len);
+        b.used += need;
+        b.drop = stockIn - b.used;
+        placed = true;
+        break;
+      }
+    }
+    if(!placed) boards.push({cuts: [len], used: len, drop: stockIn - len, stockIn});
+  }
+  return boards;
+}
+function mixedStockPack(pieces, stocksFt, kerf){
+  const n = pieces.length;
+  const empty = {boards: [], lumberLf: 0, drop: 0};
+  if(!n) return empty;
+  const stocksIn = parseStockList(Array.isArray(stocksFt) ? stocksFt.join(",") : stocksFt).map(f => f * 12).sort((a,b) => a - b);
+  if(!stocksIn.length) return {boards: [], lumberLf: 0, drop: 0, impossible: true};
+  if(n > 16) return {boards: [], lumberLf: 0, drop: 0, overflow: true};
+  const N = 1 << n;
+  const usedOf = new Array(N).fill(0);
+  for(let m = 1; m < N; m++){
+    let used = 0, cnt = 0;
+    for(let i = 0; i < n; i++) if(m & (1 << i)){ used += pieces[i].len; cnt++; }
+    usedOf[m] = used + kerf * Math.max(0, cnt - 1);
+  }
+  const stockOf = new Array(N).fill(null);
+  for(let m = 1; m < N; m++){
+    const s = stocksIn.find(s => s + 1e-9 >= usedOf[m]);
+    if(s != null) stockOf[m] = s;
+  }
+  const dp = new Array(N);
+  const choice = new Array(N);
+  dp[0] = {lf: 0, boards: 0, drop: 0};
+  for(let m = 1; m < N; m++){
+    let best = null, ch = 0;
+    for(let sub = m; sub; sub = (sub - 1) & m){
+      if(stockOf[sub] == null) continue;
+      const rest = m ^ sub;
+      if(!dp[rest]) continue;
+      const st = stockOf[sub];
+      const cand = {lf: dp[rest].lf + st / 12, boards: dp[rest].boards + 1, drop: dp[rest].drop + (st - usedOf[sub])};
+      if(!best || cand.lf < best.lf - 1e-9 || (Math.abs(cand.lf - best.lf) < 1e-9 && (cand.boards < best.boards || (cand.boards === best.boards && cand.drop < best.drop - 1e-9)))){
+        best = cand; ch = sub;
+      }
+    }
+    if(best){ dp[m] = best; choice[m] = ch; }
+  }
+  if(!dp[N - 1]) return {boards: [], lumberLf: 0, drop: 0, impossible: true};
+  const boards = [];
+  let m = N - 1;
+  while(m){
+    const sub = choice[m];
+    const cuts = [], names = [];
+    for(let i = 0; i < n; i++) if(sub & (1 << i)){ cuts.push(pieces[i].len); names.push(pieces[i].name || ""); }
+    const order = cuts.map((len, i) => ({len, name: names[i]})).sort((a,b) => b.len - a.len);
+    const st = stockOf[sub];
+    boards.push({cuts: order.map(o => o.len), names: order.map(o => o.name), used: usedOf[sub], drop: st - usedOf[sub], stockIn: st, stockFt: st / 12});
+    m ^= sub;
+  }
+  boards.sort((a,b) => b.stockFt - a.stockFt || b.cuts[0] - a.cuts[0]);
+  return {boards, lumberLf: dp[N - 1].lf, drop: dp[N - 1].drop};
+}
+function stockSummary(boards){
+  const map = new Map();
+  boards.forEach(b => map.set(b.stockFt, (map.get(b.stockFt) || 0) + 1));
+  return [...map.entries()].sort((a,b) => a[0] - b[0]).map(([ft, n]) => n + " × " + ft + " ft").join(" + ");
+}
+function candidateLayouts(width, panelW){
+  const out = [];
+  const seen = new Set();
+  function add(nFull, fillers){
+    const fills = fillers.map(round2).filter(w => w > 1e-9);
+    if(fills.some(w => w > panelW + 1e-9)) return;
+    const key = nFull + ":" + fills.slice().sort((a,b) => a - b).join(",");
+    if(seen.has(key)) return;
+    seen.add(key);
+    out.push({nFull, fillers: fills, fill: fills.length === 1 ? fills[0] : (fills[0] || 0)});
+  }
+  if(!(panelW > 0) || !(width >= 0)) return [{nFull: 0, fillers: [], fill: 0}];
+  const nMax = Math.floor((width + 1e-12) / panelW);
+  if(Math.abs(nMax * panelW - width) < 1e-9){ add(nMax, []); return out; }
+  for(let nFull = 0; nFull <= nMax; nFull++){
+    const rem = width - nFull * panelW;
+    if(rem <= 1e-9){ add(nFull, []); continue; }
+    if(rem <= panelW + 1e-9) add(nFull, [rem]);
+    for(let k = 2; k <= 4; k++){
+      const w = rem / k;
+      if(w > 1e-9 && w <= panelW + 1e-9) add(nFull, Array(k).fill(w));
+    }
+  }
+  return out;
+}
+function optimizePanelFillers(faces, panelW){
+  const groups = [];
+  faces.forEach(f => {
+    let g = groups.find(x => Math.abs(x.width - f.width) < 1e-9);
+    if(!g){ g = {width: f.width, idxs: [], qty: 0, cands: candidateLayouts(f.width, panelW)}; groups.push(g); }
+    g.idxs.push(f);
+    g.qty += f.qty;
+  });
+  let best = null;
+  function rec(i, assigns){
+    if(i === groups.length){
+      const widths = new Map();
+      let nFill = 0;
+      assigns.forEach((lay, gi) => {
+        lay.fillers.forEach(w => {
+          nFill += groups[gi].qty;
+          const k = round2(w);
+          widths.set(k, (widths.get(k) || 0) + groups[gi].qty);
+        });
+      });
+      const score = {distinct: widths.size, nFill, widths, assigns: assigns.slice()};
+      if(!best || score.distinct < best.distinct || (score.distinct === best.distinct && score.nFill < best.nFill)) best = score;
+      return;
+    }
+    for(const lay of groups[i].cands){
+      assigns[i] = lay;
+      rec(i + 1, assigns);
+    }
+  }
+  rec(0, []);
+  const naive = new Set();
+  faces.forEach(f => { if(f.fill > 1e-9) naive.add(round2(f.fill)); });
+  return {best, groups, naiveDistinct: naive.size};
+}
+function faceFillers(f){
+  if(f.fillers && f.fillers.length) return f.fillers;
+  return f.fill > 1e-9 ? [f.fill] : [];
+}
+function layoutLabel(f, panelW){
+  const fills = faceFillers(f);
+  const full = f.nFull ? (f.nFull + " full-width " + round2(panelW) + " in panel" + (f.nFull === 1 ? "" : "s")) : "no full-width panel";
+  const fillTxt = fills.length ? (" + " + fills.map(w => round2(w) + " in").join(" + ") + " filler" + (fills.length === 1 ? "" : "s")) : " (no filler)";
+  return full + fillTxt;
+}
+function shortestStockFt(lenIn, stocksFt){
+  const fit = stocksFt.slice().sort((a,b)=>a-b).find(ft => ft * 12 + 1e-9 >= lenIn);
+  return fit == null ? null : fit;
+}
+function spliceInto(len, maxIn){
+  if(!(maxIn > 0)) return [len];
+  if(len <= maxIn + 1e-9) return [len];
+  const parts = [];
+  let left = len;
+  while(left > maxIn + 1e-9){ parts.push(maxIn); left -= maxIn; }
+  if(left > 1e-9) parts.push(left);
+  return parts;
+}
+function floorFormLayout(opts){
+  const floorL = opts.floorL, floorW = opts.floorW;
+  const thick = opts.lumberT;
+  const kerf = opts.kerf;
+  const stocksFt = parseStockList(opts.stockList);
+  const mode = String(opts.formStockMode == null || opts.formStockMode === "" ? "auto" : opts.formStockMode);
+  const overlap = opts.overlapOverride == null ? floorL * 12 + 2 * thick : opts.overlapOverride;
+  const butt = opts.buttOverride == null ? floorW * 12 : opts.buttOverride;
+  const cutList = [
+    {name: "Length sides (overlap the ends)", len: overlap, qty: 2},
+    {name: "Width sides", len: butt, qty: 2}
+  ];
+  const longestFt = stocksFt.length ? stocksFt[stocksFt.length - 1] : (mode === "auto" ? 16 : numMode(mode));
+  function numMode(m){ const n = parseFloat(m); return Number.isFinite(n) && n > 0 ? n : 10; }
+  const selectedFt = mode === "auto" ? longestFt : numMode(mode);
+  const maxIn = (mode === "auto" ? longestFt : selectedFt) * 12;
+  const warnings = [];
+  const flat = [];
+  cutList.forEach(row => {
+    if(row.len > maxIn + 1e-9){
+      const parts = spliceInto(row.len, maxIn);
+      warnings.push("The " + row.name.toLowerCase() + " (" + round2(row.len) + " in / " + ftIn(row.len) + ") exceed the " + (mode === "auto" ? "longest available " + longestFt : selectedFt) + " ft stock. Splice each of the " + row.qty + " sides: " + parts.map(p => ftIn(p)).join(" + ") + ".");
+      for(let i = 0; i < row.qty; i++) parts.forEach(p => flat.push({name: row.name + " splice", len: p, parent: row.name}));
+      row.splice = parts;
+    } else {
+      for(let i = 0; i < row.qty; i++) flat.push({name: row.name, len: row.len});
+    }
+  });
+  let boards = [];
+  let lumberLf = 0;
+  if(mode === "auto"){
+    const packed = mixedStockPack(flat, stocksFt, kerf);
+    if(packed.impossible || packed.overflow || !packed.boards.length){
+      const groups = new Map();
+      flat.forEach(p => {
+        const ft = shortestStockFt(p.len, stocksFt);
+        if(ft == null){
+          warnings.push("No listed stock length fits a " + round2(p.len) + " in piece after splicing.");
+          return;
+        }
+        if(!groups.has(ft)) groups.set(ft, []);
+        groups.get(ft).push(p.len);
+      });
+      [...groups.keys()].sort((a,b)=>a-b).forEach(ft => {
+        firstFitDecreasing(groups.get(ft), ft * 12, kerf).forEach(b => { b.stockFt = ft; boards.push(b); });
+      });
+    } else {
+      packed.boards.forEach(b => boards.push(b));
+    }
+  } else {
+    const ft = selectedFt;
+    const packed = firstFitDecreasing(flat.map(p => p.len), ft * 12, kerf);
+    packed.forEach(b => { b.stockFt = ft; boards.push(b); });
+  }
+  lumberLf = boards.reduce((s,b) => s + b.stockFt, 0);
+  const planLines = [];
+  const byKey = new Map();
+  boards.forEach(b => {
+    const key = b.stockFt + "|" + b.cuts.map(round2).join("+") + "|" + round2(b.drop);
+    if(!byKey.has(key)) byKey.set(key, {stockFt: b.stockFt, cuts: b.cuts, drop: b.drop, n: 0});
+    byKey.get(key).n += 1;
+  });
+  let iBoard = 1;
+  byKey.forEach(g => {
+    const a = iBoard, z = iBoard + g.n - 1;
+    const who = a === z ? "Board " + a : "Boards " + a + "–" + z;
+    planLines.push(who + " (" + g.stockFt + " ft): cut " + g.cuts.map(c => round2(c) + " in").join(" + ") + ", drop " + round2(g.drop) + " in");
+    iBoard += g.n;
+  });
+  return {
+    cutList, boards, boardsToBuy: boards.length, lumberLf, planLines, warnings,
+    overlap, butt, kerf, mode, stocksFt, selectedFt, thick,
+    offcuts: boards.map(b => b.drop),
+    mix: stockSummary(boards)
+  };
+}
+function faceCover(width, panelW){
+  if(!(panelW > 0) || !(width >= 0)) return {nFull: 0, fill: 0, width: width};
+  const nFull = Math.floor((width + 1e-12) / panelW);
+  const fill = width - nFull * panelW;
+  return {nFull, fill: fill > 1e-9 ? fill : 0, width};
+}
+function panelLayout(opts){
+  const inL = opts.inL, inW = opts.inW, wallH = opts.wallH, wallT = opts.wallT;
+  const outerL = inL + 2 * (wallT / 12), outerW = inW + 2 * (wallT / 12);
+  const plyT = opts.plyThick;
+  const orient = opts.plyOrient === "horizontal" ? "horizontal" : "vertical";
+  const plyW = opts.plyW, plyL = opts.plyL;
+  const panelW = (orient === "vertical" ? plyW : plyL) * 12;
+  const panelH = (orient === "vertical" ? plyL : plyW) * 12;
+  const wallHin = wallH * 12;
+  const fullRows = panelH > 0 ? Math.floor((wallHin + 1e-12) / panelH) : 0;
+  const leftoverH = wallHin - fullRows * panelH;
+  const faces = [
+    {id: "inL", group: "inside", name: "Inside length walls", caption: "Inside length (E/W)", where: "E/W interior faces", width: inL * 12, qty: 2},
+    {id: "inW", group: "inside", name: "Inside width walls", caption: "Inside width (N/S)", where: "N/S interior faces", width: inW * 12, qty: 2},
+    {id: "outOverlap", group: "outside", name: "Outside length walls (overlap the ends)", caption: "Outside length (overlap ends)", where: "E/W exterior, + 2 × plywood thickness", width: outerL * 12 + 2 * plyT, qty: 2},
+    {id: "outButt", group: "outside", name: "Outside width walls", caption: "Outside width", where: "N/S exterior", width: outerW * 12, qty: 2}
+  ];
+  faces.forEach(f => {
+    const c = faceCover(f.width, panelW);
+    f.nFull = c.nFull;
+    f.fill = c.fill;
+    f.fillers = c.fill > 0 ? [c.fill] : [];
+    f.naiveFull = c.nFull;
+    f.naiveFill = c.fill;
+    f.fullRows = fullRows;
+    f.leftoverH = leftoverH > 1e-9 ? leftoverH : 0;
+  });
+  const fillerOpt = optimizePanelFillers(faces, panelW);
+  if(fillerOpt.best){
+    fillerOpt.groups.forEach((g, i) => {
+      const lay = fillerOpt.best.assigns[i];
+      g.idxs.forEach(f => {
+        f.nFull = lay.nFull;
+        f.fillers = lay.fillers.slice();
+        f.fill = lay.fillers.length === 1 ? lay.fillers[0] : (lay.fillers[0] || 0);
+      });
+    });
+  }
+  const fillerCounts = new Map();
+  faces.forEach(f => faceFillers(f).forEach(w => {
+    const k = round2(w);
+    fillerCounts.set(k, (fillerCounts.get(k) || 0) + f.qty);
+  }));
+  const fillerNote = fillerOpt.best && fillerOpt.best.distinct < fillerOpt.naiveDistinct
+    ? ("Using " + [...fillerCounts.entries()].sort((a,b)=>a[0]-b[0]).map(([w,n]) => n + " @ " + w + " in").join(" + ") +
+       " fillers (" + fillerOpt.best.distinct + " distinct widths instead of " + fillerOpt.naiveDistinct +
+       "). Same-width fillers can be reused across faces.")
+    : (fillerCounts.size
+      ? ("Filler rips: " + [...fillerCounts.entries()].sort((a,b)=>a[0]-b[0]).map(([w,n]) => n + " @ " + w + " in").join(" + ") +
+         " (" + fillerCounts.size + " distinct width" + (fillerCounts.size === 1 ? "" : "s") + ").")
+      : "No fillers — faces are an even number of full-width panels.");
+  const distinct = [];
+  faces.forEach(f => {
+    const fillKey = faceFillers(f).map(round2).join(",");
+    const found = distinct.find(d => d.group === f.group && Math.abs(d.width - f.width) < 1e-9 && d.nFull === f.nFull && faceFillers(d).map(round2).join(",") === fillKey);
+    if(found){
+      found.qty += f.qty;
+      found.name = found.name === f.name ? found.name : found.name + " / " + f.name;
+      if(found.group === "inside") found.caption = "Inside faces";
+    } else distinct.push(Object.assign({}, f));
+  });
+  return {faces, distinct, panelW, panelH, wallHin, fullRows, leftoverH: leftoverH > 1e-9 ? leftoverH : 0, orient, plyT, outerL, outerW, fillerOpt, fillerCounts, fillerNote};
+}
+function packRectWidths(widths, sheetW, kerf){
+  return firstFitDecreasing(widths, sheetW, kerf);
+}
+function plywoodBuy(layout, kerf){
+  // Count full-size panels (full width x full height) as whole sheets.
+  // Remaining rips/strips packed by width into sheets (full-height rips first).
+  let fullSheets = 0;
+  const fullHRips = [];
+  const strips = []; // leftover-height pieces {w,h}
+  layout.faces.forEach(f => {
+    const rows = f.fullRows;
+    fullSheets += f.nFull * rows * f.qty;
+    const fills = faceFillers(f);
+    if(rows > 0){
+      fills.forEach(w => { for(let i = 0; i < rows * f.qty; i++) fullHRips.push(w); });
+    }
+    if(f.leftoverH > 0){
+      for(let i = 0; i < f.nFull * f.qty; i++) strips.push({w: layout.panelW, h: f.leftoverH});
+      fills.forEach(w => { for(let i = 0; i < f.qty; i++) strips.push({w: w, h: f.leftoverH}); });
+    }
+  });
+  const ripBoards = packRectWidths(fullHRips, layout.panelW, kerf);
+  let ripSheets = ripBoards.length;
+  // Leftover-height strips: band pack — how many bands of height h fit on a sheet, pack widths into bands
+  let stripSheets = 0;
+  if(strips.length){
+    const byH = new Map();
+    strips.forEach(s => {
+      const k = round2(s.h);
+      if(!byH.has(k)) byH.set(k, []);
+      byH.get(k).push(s.w);
+    });
+    byH.forEach((ws, h) => {
+      const bandsPerSheet = Math.max(1, Math.floor((layout.panelH + kerf) / (h + kerf)));
+      const bands = packRectWidths(ws, layout.panelW, kerf);
+      stripSheets += Math.ceil(bands.length / bandsPerSheet);
+    });
+  }
+  const sheets = fullSheets + ripSheets + stripSheets;
+  return {fullSheets, ripSheets, stripSheets, sheets, ripPack: ripBoards, fullHRips};
+}
+function tiePositions(start, space, maxPos){
+  const out = [];
+  if(!(space > 0) || !(start >= 0)) return out;
+  let x = start;
+  while(x <= maxPos + 1e-9){ out.push(round2(x)); x += space; }
+  return out;
+}
+function snapTieLayout(opts){
+  const wallHin = opts.wallH * 12;
+  const wallT = opts.wallT;
+  const edge = opts.tieEdge, space = opts.tieSpace;
+  const spare = opts.tieSpare || 0;
+  // Interior form face of each wall (the shorter face). Outside forms are longer
+  // at the corners, so the same grid stays farther than `edge` from those ends.
+  // Ties pass through both faces and are counted once per position.
+  const formL = opts.inL * 12;
+  const formW = opts.inW * 12;
+  const rows = tiePositions(edge, space, wallHin - edge);
+  const colsL = tiePositions(edge, space, formL - edge);
+  const colsW = tiePositions(edge, space, formW - edge);
+  const perL = rows.length * colsL.length;
+  const perW = rows.length * colsW.length;
+  const total = 2 * perL + 2 * perW;
+  const order = spare > 0 ? Math.ceil(total * (1 + spare / 100) - 1e-12) : total;
+  const label = round2(wallT) + " in wall snap ties";
+  const note = "Laid out along each wall’s interior form face (the shorter face). Outside length-wall forms overlap the corners by 2 × plywood thickness and width-wall outside forms run the outside wall length, so the same grid stays more than " +
+    round2(edge) + " in from those ends. Ties go through both faces and are counted once per position, not per face. Sheets stand vertical (4 × 8 ft typ.); " +
+    round2(edge) + " in from the edge then every " + round2(space) + " in carries straight across sheet seams, but the count uses this wall’s actual form length and height, not a whole-sheet assumption.";
+  return {
+    rows, colsL, colsW, formL, formW, clL: formL, clW: formW, perL, perW, total, order, spare, label,
+    nRows: rows.length, nColsL: colsL.length, nColsW: colsW.length,
+    first: edge, vSpace: space, hSpace: space, edge, topClear: edge, space, wallT, note
+  };
+}
+
+function calculate(p){
+  const floorL = num(p.floorL), floorW = num(p.floorW), floorT = num(p.floorT);
+  const boardSize = (p.boardSize || "2x6").trim() || "2x6";
+  const lumberT = num(p.lumberT) || 1.5;
+  const formStockMode = String(p.formStockMode == null || p.formStockMode === "" ? "auto" : p.formStockMode);
+  const stockList = p.stockList || "8,10,12,14,16";
+  const formH = num(p.formH);
+  const kerf = blank(p.kerf) ? 0.125 : num(p.kerf);
+  const formOverlapOverride = blank(p.formOverlapOverride) ? null : num(p.formOverlapOverride);
+  const formButtOverride = blank(p.formButtOverride) ? null : num(p.formButtOverride);
+  const space = num(p.space), clear = num(p.clear);
+  const inL = num(p.inL), inW = num(p.inW), wallT = num(p.wallT), wallH = num(p.wallH);
+  const vertSpace = num(p.vertSpace);
+  const vertOverride = blank(p.vertOverride) ? null : Math.max(0, Math.round(num(p.vertOverride)));
+  const vertExtra = blank(p.vertExtra) ? 6 : num(p.vertExtra);
+  const vertLen = blank(p.vertLen) ? wallH * 12 + vertExtra : num(p.vertLen);
+  const horizN = Math.max(0, Math.round(num(p.horizN)));
+  const leg = num(p.leg), cover = num(p.cover);
+  const stickFt = num(p.stick), waste = num(p.waste);
+  const rebKerf = blank(p.rebKerf) ? 0 : num(p.rebKerf);
+  const plyW = num(p.plyW), plyL = num(p.plyL);
+  const plyThick = blank(p.plyThick) ? 0.75 : num(p.plyThick);
+  const plyOrient = p.plyOrient === "horizontal" ? "horizontal" : "vertical";
+  const buyPlywood = !!(p.buyPlywood && p.buyPlywood !== "0" && p.buyPlywood !== "false");
+  const tieEdge = blank(p.tieEdge) ? 8 : num(p.tieEdge);
+  const tieSpace = blank(p.tieSpace) ? 16 : num(p.tieSpace);
+  const tieSpare = blank(p.tieSpare) ? 0 : num(p.tieSpare);
+  const barSize = BAR[p.barSize] ? p.barSize : "#4";
+  const lb = BAR[barSize].lb, dia = BAR[barSize].d;
+  const stickIn = stickFt * 12;
+
+  const outerL = inL + 2 * (wallT / 12);
+  const outerW = inW + 2 * (wallT / 12);
+  const outerLin = outerL * 12, outerWin = outerW * 12;
+
+  const floorCuFt = floorL * floorW * (floorT / 12);
+  const wallCuFt = (outerL * outerW - inL * inW) * wallH;
+  const totalCuFt = floorCuFt + wallCuFt;
+  const floorYd = floorCuFt / 27, wallYd = wallCuFt / 27, totalYd = totalCuFt / 27;
+  const withWaste = totalYd * (1 + waste / 100);
+  const orderYd = ceilTo(withWaste, 0.25);
+
+  // Floor rebar
+  const barLenL = floorL * 12 - 2 * clear;
+  const barLenW = floorW * 12 - 2 * clear;
+  const nL = space > 0 ? Math.ceil((floorW * 12 - 2 * clear) / space) + 1 : 0;
+  const nW = space > 0 ? Math.ceil((floorL * 12 - 2 * clear) / space) + 1 : 0;
+  const floorBars = nL + nW, ties = nL * nW;
+  const fl = packGroup(nL, barLenL, stickIn, rebKerf);
+  const fw = packGroup(nW, barLenW, stickIn, rebKerf);
+  let floorSticks, floorDropL, floorDropW, floorPerL, floorPerW;
+  if(Math.abs(barLenL - barLenW) < 1e-9){
+    const g = packGroup(floorBars, barLenL, stickIn, rebKerf);
+    floorSticks = g.sticks; floorPerL = floorPerW = g.per;
+    floorDropL = floorDropW = g.drop;
+  } else {
+    floorSticks = (fl.sticks || 0) + (fw.sticks || 0);
+    floorPerL = fl.per; floorPerW = fw.per;
+    floorDropL = fl.drop; floorDropW = fw.drop;
+  }
+  const floorLf = (nL * barLenL + nW * barLenW) / 12;
+
+  function vertsPerWall(interiorFt, spacing){
+    const inn = interiorFt * 12;
+    if(!(spacing > 0) || !(inn >= 0)) return 0;
+    return Math.ceil(inn / spacing) + 1;
+  }
+  const nLwall = vertOverride == null ? vertsPerWall(inL, vertSpace) : vertOverride;
+  const nWwall = vertOverride == null ? vertsPerWall(inW, vertSpace) : vertOverride;
+  const nV = 2 * nLwall + 2 * nWwall;
+  const actualSpaceL = nLwall > 1 ? (inL * 12) / (nLwall - 1) : null;
+  const actualSpaceW = nWwall > 1 ? (inW * 12) / (nWwall - 1) : null;
+  const vg = packGroup(nV, vertLen, stickIn, rebKerf);
+  const vertSticks = vg.sticks, vertPer = vg.per, vertDrop = vg.drop;
+  const vertLf = nV * vertLen / 12;
+
+  // Horizontals — geometry
+  const straightNS = outerWin - 2 * cover; // North/South run along width
+  const straightEW = outerLin - 2 * cover; // East/West run along length
+  const cutNS_g = straightNS + leg;
+  const cutEW_g = straightEW + leg;
+  const override = blank(p.horizCut) ? null : num(p.horizCut);
+  const cutNS = override === null ? cutNS_g : override;
+  const cutEW = override === null ? cutEW_g : override;
+  const sameCut = Math.abs(cutNS - cutEW) < 1e-9;
+  const nH_NS = horizN * 2, nH_EW = horizN * 2;
+  const nH = horizN * 4;
+  const hNS = packGroup(nH_NS, cutNS, stickIn, rebKerf);
+  const hEW = packGroup(nH_EW, cutEW, stickIn, rebKerf);
+  let horizSticks, horizDrop, horizPer;
+  if(sameCut){
+    const g = packGroup(nH, cutNS, stickIn, rebKerf);
+    horizSticks = g.sticks; horizDrop = g.drop; horizPer = g.per;
+  } else {
+    horizSticks = (hNS.sticks || 0) + (hEW.sticks || 0);
+    horizDrop = null; horizPer = null;
+  }
+  const horizLf = (nH_NS * cutNS + nH_EW * cutEW) / 12;
+  const straightRun = cutNS - leg; // along the bar (entered or computed)
+
+  const pieces = [];
+  if(Math.abs(barLenL - barLenW) < 1e-9){
+    if(floorBars) pieces.push({name: "floor", len: barLenL, count: floorBars});
+  } else {
+    if(nL) pieces.push({name: "floor lengthwise", len: barLenL, count: nL});
+    if(nW) pieces.push({name: "floor widthwise", len: barLenW, count: nW});
+  }
+  if(nV) pieces.push({name: "vertical", len: vertLen, count: nV});
+  if(sameCut){
+    if(nH) pieces.push({name: "horizontal", len: cutNS, count: nH});
+  } else {
+    if(nH_NS) pieces.push({name: "horizontal N/S", len: cutNS, count: nH_NS});
+    if(nH_EW) pieces.push({name: "horizontal E/W", len: cutEW, count: nH_EW});
+  }
+
+  const mixed = solveCutting(pieces, stickIn, rebKerf);
+  const sepSticks = (floorSticks || 0) + (vertSticks || 0) + (horizSticks || 0);
+  const sepLines = [];
+  let si = 1;
+  function sepLine(g, label, count, len){
+    if(!count) return;
+    if(g.sticks == null){ sepLines.push(label + ": " + (g.lines[0] || "cannot cut")); return; }
+    const a = si, b = si + g.sticks - 1;
+    const who = a === b ? ("Stick " + a) : ("Sticks " + a + "–" + b);
+    sepLines.push(who + ": cut " + Array(g.per).fill(len + " in").join(" + ") + ", drop " + (Math.round(g.drop * 100) / 100) + " in  (" + label + ")");
+    si += g.sticks;
+  }
+  if(Math.abs(barLenL - barLenW) < 1e-9){
+    sepLine(packGroup(floorBars, barLenL, stickIn, rebKerf), "floor", floorBars, barLenL);
+  } else {
+    sepLine(fl, "floor lengthwise", nL, barLenL);
+    sepLine(fw, "floor widthwise", nW, barLenW);
+  }
+  sepLine(vg, "verticals", nV, vertLen);
+  if(sameCut) sepLine(packGroup(nH, cutNS, stickIn, rebKerf), "horizontals", nH, cutNS);
+  else {
+    sepLine(hNS, "horizontals N/S", nH_NS, cutNS);
+    sepLine(hEW, "horizontals E/W", nH_EW, cutEW);
+  }
+
+  const bestIsMixed = mixed.totalSticks != null && mixed.totalSticks < sepSticks;
+  const totalSticks = mixed.totalSticks != null ? mixed.totalSticks : sepSticks;
+  const cutLines = (mixed.lines && mixed.lines.length) ? mixed.lines : sepLines;
+  const savedSticks = (mixed.totalSticks != null) ? Math.max(0, sepSticks - mixed.totalSticks) : 0;
+  const altNote = (mixed.totalSticks == null)
+    ? "Could not pack every bar on the " + stickFt + " ft stick — check lengths."
+    : (savedSticks > 0
+      ? "Mixing all bar types on the same sticks saves " + savedSticks + " stick(s) versus cutting each type separately (" + sepSticks + ")."
+      : "Mixing types on the same stick does not reduce the count below " + sepSticks + " (packing each type separately uses the same number). Offcuts shorter than the next bar are leftover.");
+
+  const totalLf = floorLf + vertLf + horizLf;
+  const weight = totalLf * lb;
+
+  const floorForms = floorFormLayout({
+    floorL, floorW, lumberT, kerf, stockList, formStockMode,
+    overlapOverride: formOverlapOverride,
+    buttOverride: formButtOverride
+  });
+  const boardsToBuy = floorForms.boardsToBuy;
+  const lumberLf = floorForms.lumberLf;
+  const formStock = floorForms.mode === "auto" ? "auto" : floorForms.selectedFt;
+  const formLow = floorT > formH + 1e-9;
+
+  const formIn = (2 * inL + 2 * inW) * wallH;
+  const formOut = (2 * outerL + 2 * outerW) * wallH;
+  const panels = panelLayout({inL, inW, wallH, wallT, plyThick, plyOrient, plyW, plyL});
+  const plyBuy = plywoodBuy(panels, kerf);
+  const plyBuy0 = plywoodBuy(panels, 0);
+  const plyArea = plyW * plyL;
+  const plyIn = plyArea > 0 ? Math.ceil(formIn / plyArea - 1e-12) : 0;
+  const plyOut = plyArea > 0 ? Math.ceil(formOut / plyArea - 1e-12) : 0;
+  const plyN = buyPlywood ? plyBuy.sheets : 0;
+  const snap = snapTieLayout({wallH, wallT, inL, inW, tieEdge, tieSpace, tieSpare});
+
+  const minLap = 40 * dia;
+  const legShort = leg + 1e-9 < minLap;
+
+  // Course heights: even spacing between cover at floor and cover at top of wall
+  const wallHin = wallH * 12;
+  const courses = [];
+  const cw = {
+    N: "NE", E: "SE", S: "SW", W: "NW",
+    label: "clockwise"
+  };
+  const ccw = {
+    N: "NW", E: "NE", S: "SE", W: "SW",
+    label: "counterclockwise"
+  };
+  if(horizN === 1){
+    const h = cover * 2 >= wallHin ? wallHin / 2 : cover + (wallHin - 2 * cover) / 2;
+    courses.push({n: 1, height: h, dir: "cw", corners: cw, odd: true});
+  } else if(horizN > 1){
+    const span = Math.max(wallHin - 2 * cover, 0);
+    const sp = span / (horizN - 1);
+    for(let i = 0; i < horizN; i++){
+      const odd = (i + 1) % 2 === 1;
+      courses.push({
+        n: i + 1,
+        height: cover + sp * i,
+        dir: odd ? "cw" : "ccw",
+        corners: odd ? cw : ccw,
+        odd
+      });
+    }
+  }
+
+  const pYd = blank(p.pYd) ? null : num(p.pYd);
+  const pStick = blank(p.pStick) ? null : num(p.pStick);
+  const pBoard = blank(p.pBoard) ? null : num(p.pBoard);
+  const pPly = blank(p.pPly) ? null : num(p.pPly);
+  const cConc = pYd == null ? null : pYd * orderYd;
+  const cReb = pStick == null ? null : pStick * (totalSticks || 0);
+  const cBrd = pBoard == null ? null : pBoard * boardsToBuy;
+  const cPly = (!buyPlywood || pPly == null) ? null : pPly * plyN;
+  const hasCost = cConc != null || cReb != null || cBrd != null || cPly != null;
+  const grand = hasCost ? (cConc || 0) + (cReb || 0) + (cBrd || 0) + (cPly || 0) : null;
+
+  return {
+    job: p.job || "", jobDate: p.jobDate || todayISO(),
+    floorCuFt, wallCuFt, totalCuFt, floorYd, wallYd, totalYd, withWaste, orderYd, waste,
+    nL, nW, barLenL, barLenW, floorBars, ties, floorSticks, floorLf, floorDropL, floorPerL,
+    nV, nLwall, nWwall, actualSpaceL, actualSpaceW, vertSpace, vertOverride, vertLen, vertExtra, vertSticks, vertPer, vertDrop, vertLf,
+    nH, nH_NS, nH_EW, horizN, horizSticks, horizLf, horizDrop, horizPer,
+    cutNS, cutEW, cutNS_g, cutEW_g, straightNS, straightEW, override, sameCut, leg, cover,
+    totalSticks, totalLf, weight, barSize, lb, dia, minLap, legShort, stickFt, stickIn, rebKerf, savedSticks,
+    boardsToBuy, lumberLf, formStock, formH, formLow, floorT, boardSize, lumberT, kerf, formStockMode,
+    floorForms,
+    formIn, formOut, formArea: formIn + formOut, plyIn, plyOut, plyN, plyW, plyL, plyThick, plyOrient, buyPlywood, plyBuy, plyBuy0, panels,
+    snap,
+    outerL, outerW, inL, inW, wallT, wallH, wallHin,
+    pieces, mixed, sepSticks, sepLines, cutLines, bestIsMixed, altNote,
+    courses, cw, ccw,
+    hasCost, grand, cConc, cReb, cBrd, cPly, pYd, pStick, pBoard, pPly
+  };
+}
+/*CALC_END*/
+
+const $ = id => document.getElementById(id);
+const KEY = "concrete-calc-v5";
+const FIELDS = Object.keys(DEFAULTS);
+
+function readForm(){
+  const p = {};
+  FIELDS.forEach(k => {
+    const el = $(k);
+    if(!el) return;
+    p[k] = el.type === "checkbox" ? (el.checked ? "1" : "") : el.value;
+  });
+  return p;
+}
+function writeForm(p){
+  FIELDS.forEach(k => {
+    const el = $(k);
+    if(!el) return;
+    if(el.type === "checkbox") el.checked = !!(p[k] && p[k] !== "0" && p[k] !== "false");
+    else el.value = p[k] == null ? "" : p[k];
+  });
+  if($("jobDate") && !$("jobDate").value) $("jobDate").value = todayISO();
+  if($("buyPlywoodTop") && $("buyPlywood")) $("buyPlywoodTop").checked = $("buyPlywood").checked;
+}
+const OLD_KEYS = ["concrete-calc-v4", "concrete-calc-v3", "concrete-calc-v2", "concrete-calc-v1", "concrete-calc"];
+const LEGACY_TIE_FIELDS = ["tieEdge", "tieSpace", "tieHSpace", "tieVSpace", "tieFirst", "tieTopClear"];
+
+function migrateState(raw){
+  const p = {};
+  FIELDS.forEach(function(k){ p[k] = DEFAULTS[k]; });
+  if(!raw || typeof raw !== "object") return p;
+  if((raw.formStockMode == null || raw.formStockMode === "") && raw.formStock != null && String(raw.formStock) !== ""){
+    raw = Object.assign({}, raw, {formStockMode: String(raw.formStock)});
+  }
+  FIELDS.forEach(function(k){
+    if(k === "jobDate") return;
+    if(LEGACY_TIE_FIELDS.indexOf(k) !== -1 && !Object.prototype.hasOwnProperty.call(raw, "tieSpace")) return;
+    if(LEGACY_TIE_FIELDS.indexOf(k) !== -1 && Object.prototype.hasOwnProperty.call(raw, "tieHSpace")) return;
+    if(!Object.prototype.hasOwnProperty.call(raw, k)) return;
+    const v = raw[k];
+    if(v == null) return;
+    const el = $(k);
+    if(el && el.tagName === "SELECT"){
+      let ok = false;
+      for(let i = 0; i < el.options.length; i++){ if(el.options[i].value === String(v)) ok = true; }
+      if(!ok && String(v) !== "") return;
+    }
+    if(el && el.type === "number" && v !== ""){
+      if(!isFinite(parseFloat(v))) return;
+    }
+    p[k] = v;
+  });
+  return p;
+}
+function save(){
+  try{
+    const p = readForm();
+    delete p.jobDate;
+    localStorage.setItem(KEY, JSON.stringify(p));
+  }catch(e){}
+}
+function load(){
+  try{
+    let s = null;
+    try{ s = localStorage.getItem(KEY); }catch(e){}
+    if(!s){
+      for(let i = 0; i < OLD_KEYS.length; i++){
+        try{ s = localStorage.getItem(OLD_KEYS[i]); }catch(e){ s = null; }
+        if(s) break;
+      }
+    }
+    if(s){
+      const parsed = JSON.parse(s);
+      writeForm(migrateState(parsed));
+      if($("jobDate")) $("jobDate").value = todayISO();
+      return;
+    }
+  }catch(e){}
+  writeForm(DEFAULTS);
+  if($("jobDate")) $("jobDate").value = todayISO();
+}
+
+function svgPlan(r, dir){
+  // Plan view in a 200x200 box. Length is N–S (y), width is E–W (x).
+  // Four L-shaped bars with a visible gap at the butt end and a cap on the hook
+  // so the bend direction is obvious (not a closed ring).
+  const ow = Math.max(r.outerW, 0.5), ol = Math.max(r.outerL, 0.5);
+  const t = Math.max(r.wallT / 12, 0.15);
+  const pad = 28;
+  const innerW = 200 - 2 * pad, innerH = 200 - 2 * pad;
+  const scale = Math.min(innerW / ow, innerH / ol);
+  const W = ow * scale, H = ol * scale;
+  const x0 = (200 - W) / 2, y0 = (200 - H) / 2;
+  const tw = t * scale;
+  const cover = Math.min(Math.max(r.cover / 12 * scale, 3), tw * 0.4);
+  const mid = tw / 2;
+  const nY = y0 + mid, sY = y0 + H - mid, wX = x0 + mid, eX = x0 + W - mid;
+  // Hook length ~ leg, capped so it stays inside the next wall run
+  const wallRun = Math.min(W, H) - 2 * tw;
+  const hook = Math.min(Math.max(r.leg / 12 * scale, 14), wallRun * 0.42);
+  function Lpath(x1,y1,x2,y2,x3,y3){
+    return `<path d="M${x1.toFixed(1)} ${y1.toFixed(1)} L${x2.toFixed(1)} ${y2.toFixed(1)} L${x3.toFixed(1)} ${y3.toFixed(1)}" fill="none" stroke="#ffcc4d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>` +
+      `<circle cx="${x1.toFixed(1)}" cy="${y1.toFixed(1)}" r="2.1" fill="#0f2a3d" stroke="#ffcc4d" stroke-width="1.4"/>` +
+      `<circle cx="${x3.toFixed(1)}" cy="${y3.toFixed(1)}" r="2.6" fill="#ffcc4d"/>`;
+  }
+  let bars = "";
+  // Butt end is short of the far corner (gap); hook turns into the next wall.
+  const gap = Math.max(cover * 2.2, 8);
+  if(dir === "cw"){
+    // N → NE into E; E → SE into S; S → SW into W; W → NW into N
+    bars += Lpath(wX + tw + gap, nY, eX, nY, eX, nY + hook);
+    bars += Lpath(eX, nY + tw + gap, eX, sY, eX - hook, sY);
+    bars += Lpath(eX - tw - gap, sY, wX, sY, wX, sY - hook);
+    bars += Lpath(wX, sY - tw - gap, wX, nY, wX + hook, nY);
+  } else {
+    // N → NW into W; W → SW into S; S → SE into E; E → NE into N
+    bars += Lpath(eX - tw - gap, nY, wX, nY, wX, nY + hook);
+    bars += Lpath(wX, nY + tw + gap, wX, sY, wX + hook, sY);
+    bars += Lpath(wX + tw + gap, sY, eX, sY, eX, sY - hook);
+    bars += Lpath(eX, sY - tw - gap, eX, nY, eX - hook, nY);
+  }
+  const wallFill = `<rect x="${x0.toFixed(1)}" y="${y0.toFixed(1)}" width="${W.toFixed(1)}" height="${H.toFixed(1)}" rx="3" fill="#2a5570" stroke="#8fb4cc" stroke-width="1.2"/>` +
+    `<rect x="${(x0+tw).toFixed(1)}" y="${(y0+tw).toFixed(1)}" width="${Math.max(W-2*tw,1).toFixed(1)}" height="${Math.max(H-2*tw,1).toFixed(1)}" rx="2" fill="#0f2a3d" stroke="#8fb4cc" stroke-width="1"/>`;
+  const labels = `
+    <text x="100" y="${(y0-6).toFixed(1)}" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">N</text>
+    <text x="100" y="${(y0+H+14).toFixed(1)}" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">S</text>
+    <text x="${(x0+W+10).toFixed(1)}" y="104" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">E</text>
+    <text x="${(x0-10).toFixed(1)}" y="104" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">W</text>`;
+  return wallFill + bars + labels;
+}
+
+
+function svgFace(f, wallHin, panelW){
+  const VB_W = 220, VB_H = 160;
+  const padL = 30, padR = 8, padT = 10, padB = 24;
+  const fw = Math.max(f.width, 1), fh = Math.max(wallHin, 1);
+  const scale = Math.min((VB_W - padL - padR) / fw, (VB_H - padT - padB) / fh);
+  const W = fw * scale, H = fh * scale;
+  const x0 = padL, y0 = padT;
+  const leftover = f.leftoverH || 0;
+  const fullRows = f.fullRows || 0;
+  const split = leftover > 1e-9 && fullRows > 0;
+  let s = `<rect x="${x0}" y="${y0}" width="${W}" height="${H}" fill="#0f2a3d" stroke="#8fb4cc" stroke-width="1.2"/>`;
+  const cols = [];
+  for(let i = 0; i < f.nFull; i++) cols.push({w: panelW, full: true});
+  faceFillers(f).forEach(w => cols.push({w: w, full: false}));
+  let acc = 0;
+  cols.forEach(c => {
+    const cw = c.w * scale;
+    const cx = x0 + acc * scale;
+    const fill = c.full ? "#2f80b8" : "#ffcc4d";
+    const fillTop = c.full ? "#3a6f94" : "#e6b43a";
+    const textFill = c.full ? "#fff" : "#0f2a3d";
+    if(split){
+      const topH = leftover * scale;
+      s += `<rect x="${cx}" y="${y0}" width="${cw}" height="${topH}" fill="${fillTop}" stroke="#0f2a3d" stroke-width="0.8"/>`;
+      s += `<rect x="${cx}" y="${y0 + topH}" width="${cw}" height="${H - topH}" fill="${fill}" stroke="#0f2a3d" stroke-width="0.8"/>`;
+    } else {
+      s += `<rect x="${cx}" y="${y0}" width="${cw}" height="${H}" fill="${fill}" stroke="#0f2a3d" stroke-width="0.8"/>`;
+    }
+    const midX = cx + cw / 2;
+    const midY = y0 + (split ? leftover * scale + (H - leftover * scale) / 2 : H / 2);
+    const lab = (Math.round(c.w * 10) / 10) + '"';
+    s += `<text x="${midX.toFixed(1)}" y="${midY.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" fill="${textFill}" font-size="${cw < 26 ? 8 : 10}" font-weight="700">${lab}</text>`;
+    acc += c.w;
+  });
+  s += `<text x="${(x0 + W / 2).toFixed(1)}" y="${(y0 + H + 15).toFixed(1)}" text-anchor="middle" fill="#fff" font-size="10">${round2(f.width)} in · ×${f.qty}</text>`;
+  s += `<text x="${(x0 - 5).toFixed(1)}" y="${(y0 + H / 2).toFixed(1)}" text-anchor="end" dominant-baseline="middle" fill="#fff" font-size="9">${round2(wallHin)}"</text>`;
+  return s;
+}
+function svgTies(rows, cols, clLen, wallHin){
+  const VB_W = 220, VB_H = 160;
+  const padL = 30, padR = 8, padT = 10, padB = 24;
+  const fw = Math.max(clLen, 1), fh = Math.max(wallHin, 1);
+  const scale = Math.min((VB_W - padL - padR) / fw, (VB_H - padT - padB) / fh);
+  const W = fw * scale, H = fh * scale;
+  const x0 = padL, y0 = padT;
+  let s = `<rect x="${x0}" y="${y0}" width="${W}" height="${H}" fill="#173d57" stroke="#8fb4cc" stroke-width="1.2"/>`;
+  rows.forEach(ry => {
+    const y = y0 + H - ry * scale;
+    s += `<line x1="${x0}" y1="${y.toFixed(1)}" x2="${x0 + W}" y2="${y.toFixed(1)}" stroke="#3b6b8c" stroke-dasharray="2 3" stroke-width="0.6"/>`;
+  });
+  cols.forEach(cx => {
+    const x = x0 + cx * scale;
+    rows.forEach(ry => {
+      const y = y0 + H - ry * scale;
+      s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.2" fill="#ffcc4d" stroke="#0f2a3d" stroke-width="0.8"/>`;
+    });
+  });
+  s += `<text x="${(x0 + W / 2).toFixed(1)}" y="${(y0 + H + 15).toFixed(1)}" text-anchor="middle" fill="#fff" font-size="10">inside form ${round2(clLen)} in</text>`;
+  s += `<text x="${(x0 - 5).toFixed(1)}" y="${(y0 + H / 2).toFixed(1)}" text-anchor="end" dominant-baseline="middle" fill="#fff" font-size="9">${round2(wallHin)}"</text>`;
+  return s;
+}
+
+function render(r){
+  function safe(name, fn){
+    try{ fn(); }
+    catch(err){ if(typeof console !== "undefined" && console.error) console.error("Concrete Calc render: " + name, err); }
+  }
+  const ff = r.floorForms || {};
+  const sn = r.snap || {};
+  const sameWall = sn.nColsL === sn.nColsW;
+  safe("order", function(){
+  $("ordYd").textContent = r.orderYd.toFixed(2).replace(/\.00$/, "");
+  const lines = [];
+  lines.push(`<li><b>${r.orderYd.toFixed(2)} yd³</b> concrete to order
+    <span class="sub">${r.totalYd.toFixed(2)} yd³ net (${r.floorYd.toFixed(2)} floor + ${r.wallYd.toFixed(2)} walls) · ${r.waste}% waste = ${r.withWaste.toFixed(2)}, rounded up to ¼ yd</span></li>`);
+  const stickBit = r.totalSticks == null ? "check bar vs stick length" : (r.totalSticks + " × " + r.stickFt + " ft sticks");
+  const saveBit = r.savedSticks > 0
+    ? ("Saves " + r.savedSticks + " vs " + r.sepSticks + " if each type is cut separately. ")
+    : ("Same count as cutting each type separately (" + r.sepSticks + "). ");
+  const horizBit = r.sameCut
+    ? (r.nH + " horizontals @ " + round2(r.cutNS) + " in")
+    : (r.nH_EW + " @ " + round2(r.cutEW) + " in (L walls) + " + r.nH_NS + " @ " + round2(r.cutNS) + " in (W walls)");
+  lines.push(`<li><b>${stickBit}</b> of ${r.barSize} rebar · <b>${r.weight.toFixed(2)} lb</b>
+    <span class="sub">${saveBit}${r.nV} verticals (${r.nLwall} on each L wall, ${r.nWwall} on each W wall) · ${horizBit} · ${r.totalLf.toFixed(0)} lin ft. See cut sheets for the pattern.</span></li>`);
+  const ff = r.floorForms || {};
+  const cutBits = (ff.cutList || []).map(c => c.qty + " @ " + round2(c.len) + " in (" + ftIn(c.len) + ")").join(" · ");
+  const mix = ff.mix || (r.boardsToBuy + " × " + (r.formStock === "auto" ? "mixed" : r.formStock + " ft"));
+  lines.push(`<li><b>${mix}</b> ${r.boardSize} · <b>${r.lumberLf} lin ft</b>
+        <span class="sub">${r.boardsToBuy} boards · cut list: ${cutBits}. See cut sheets for the packing plan.</span></li>`);
+  const sn = r.snap || {};
+  const sameWall = sn.nColsL === sn.nColsW;
+  const formL = sn.formL != null ? sn.formL : sn.clL;
+  const formW = sn.formW != null ? sn.formW : sn.clW;
+  const perWall = sameWall
+    ? (sn.nRows + " rows × " + sn.nColsL + " columns = " + sn.perL + " ties on each wall (inside form " + round2(formL) + " in)")
+    : ("L walls " + sn.nRows + " × " + sn.nColsL + " = " + sn.perL + " each (inside form " + round2(formL) + " in) · W walls " + sn.nRows + " × " + sn.nColsW + " = " + sn.perW + " each (inside form " + round2(formW) + " in)");
+  const spareBit = sn.spare ? (" · " + sn.spare + "% spare, order " + sn.order) : "";
+  lines.push(`<li><b>${sn.order} × ${sn.label}</b>
+        <span class="sub">${perWall} · total ${sn.total}${spareBit}. Rows at ${(sn.rows||[]).join(", ")} in. Columns at ${((sameWall ? sn.colsL : sn.colsL) || []).join(", ")} in` +
+          (sameWall ? "" : (" (L) and " + (sn.colsW || []).join(", ") + " in (W)")) +
+          ". " + round2(sn.edge) + " in from the interior form edge, then every " + round2(sn.space) + " in. Counted once per position (through both faces).</span></li>");
+  if(r.buyPlywood){
+    const kerfNote = r.kerf ? (round2(r.kerf) + " in kerf") : "no kerf";
+    lines.push(`<li><b>${r.plyBuy.sheets} sheets</b> of ${r.plyW}×${r.plyL} plywood to buy
+        <span class="sub">${r.plyBuy.fullSheets} full panels + ${r.plyBuy.ripSheets} rip sheets (${kerfNote}). Area method would be ${r.plyIn} + ${r.plyOut} = ${r.plyIn + r.plyOut} sheets.</span></li>`);
+  }
+  $("ordList").innerHTML = lines.join("");
+  });
+  safe("cost", function(){
+  if(r.hasCost){
+    $("ordCost").style.display = "block";
+    $("ordCost").textContent = "Total " + money(r.grand) +
+      [r.cConc != null ? "concrete " + money(r.cConc) : null,
+       r.cReb != null ? "rebar " + money(r.cReb) : null,
+       r.cBrd != null ? "boards " + money(r.cBrd) : null,
+       r.cPly != null ? "plywood " + money(r.cPly) : null].filter(Boolean).join(" · ");
+  } else $("ordCost").style.display = "none";
+  });
+
+  safe("warnings", function(){
+  const warns = [];
+  if(r.formLow) warns.push("A " + r.boardSize + " is " + r.formH + " in tall; this slab is " + r.floorT + " in, so the form sits " + (Math.round((r.floorT - r.formH)*100)/100) + " in below the top of the slab unless the boards are set into the grade.");
+  (ff.warnings || []).forEach(w => warns.push(w));
+  if(r.legShort) warns.push("The " + r.leg + " in leg is shorter than a typical minimum lap of 40 bar diameters (" + r.minLap + " in for " + r.barSize + " at " + r.dia + " in ø). This is a common-practice check only — verify with the job specs or the engineer.");
+  $("warnBox").className = "warn" + (warns.length ? " on" : "");
+  $("warnBox").innerHTML = warns.join("<br>");
+  });
+
+  safe("horizontals", function(){
+  $("svgOdd").innerHTML = svgPlan(r, "cw");
+  $("svgEven").innerHTML = svgPlan(r, "ccw");
+
+  let tbl = `<div class="clist">`;
+  r.courses.forEach(c => {
+    const h = (Math.round(c.height*100)/100);
+    tbl += `<div class="crow"><div class="ch"><b>Course ${c.n}</b> · ${h} in from floor (${ftIn(h)}) · ${c.odd ? "clockwise" : "counterclockwise"}</div>` +
+      `<div class="cb">N → ${c.corners.N} · E → ${c.corners.E} · S → ${c.corners.S} · W → ${c.corners.W}</div></div>`;
+  });
+  tbl += `</div>`;
+  $("courseWrap").innerHTML = tbl;
+  });
+
+  safe("rebarPlan", function(){
+  let plan = (r.totalSticks == null ? "Cannot pack on " : ("Optimized — " + r.totalSticks + " × ")) + r.stickFt + " ft sticks" + (r.rebKerf ? (" · " + round2(r.rebKerf) + " in kerf") : " · no kerf") + "\n";
+  plan += (r.cutLines || []).join("\n");
+  if(r.altNote) plan += "\n\n" + r.altNote;
+  $("cutPlan").textContent = plan;
+  if($("rebarTable")){
+    const rows = [
+      ["Floor lengthwise", r.nL, r.barLenL],
+      ["Floor widthwise", r.nW, r.barLenW],
+      ["Verticals", r.nV, r.vertLen],
+    ];
+    if(r.sameCut) rows.push(["Horizontals (all walls)", r.nH, r.cutNS]);
+    else {
+      rows.push(["Horizontals, length walls (E/W)", r.nH_EW, r.cutEW]);
+      rows.push(["Horizontals, width walls (N/S)", r.nH_NS, r.cutNS]);
+    }
+    $("rebarTable").innerHTML = `<table class="cuttable"><thead><tr><th>Piece</th><th>Qty</th><th>Cut length</th></tr></thead><tbody>` +
+      rows.filter(row => row[1] > 0).map(row => `<tr><td>${row[0]}</td><td>${row[1]}</td><td>${round2(row[2])} in (${ftIn(row[2])})</td></tr>`).join("") +
+      `</tbody></table>`;
+  }
+  });
+
+  safe("placement", function(){
+  const cutTxt = r.sameCut
+    ? (r.cutNS + " in (" + ftIn(r.cutNS) + ")")
+    : ("N/S " + r.cutNS + " in, E/W " + r.cutEW + " in");
+  $("bendInst").textContent = "Each horizontal: mark at " + r.leg + " in from one end, bend 90°. Cut length " + cutTxt + ".";
+
+  const geom = [];
+  geom.push("Outside " + (Math.round(r.outerL*100)/100) + " × " + (Math.round(r.outerW*100)/100) + " ft (interior " + r.inL + " × " + r.inW + " + 2 × " + r.wallT + " in walls).");
+  geom.push("Straight run N/S (along the width) " + (Math.round(r.straightNS*100)/100) + " in = " + (Math.round(r.outerW*12*100)/100) + " − 2 × " + r.cover + " in cover. E/W (along the length) " + (Math.round(r.straightEW*100)/100) + " in.");
+  geom.push("Computed cut = straight + " + r.leg + " in leg → N/S " + (Math.round(r.cutNS_g*100)/100) + " in, E/W " + (Math.round(r.cutEW_g*100)/100) + " in.");
+  if(r.override != null) geom.push("Using your cut-length override of " + r.override + " in on every wall.");
+  geom.push("Length is N–S, width is E–W. Course height is measured from the top of the floor slab.");
+  $("geomNote").textContent = geom.join(" ");
+
+  $("outerNote").textContent = "Outside " + (Math.round(r.outerL*100)/100) + " × " + (Math.round(r.outerW*100)/100) + " ft.";
+  const spL = r.actualSpaceL == null ? "—" : (Math.round(r.actualSpaceL*100)/100) + " in";
+  const spW = r.actualSpaceW == null ? "—" : (Math.round(r.actualSpaceW*100)/100) + " in";
+  $("vertNote").textContent = (r.vertOverride != null ? "Override on: " : "Auto: ") +
+    "L walls (along the length, 2 walls) " + r.nLwall + " verticals each, actual spacing " + spL +
+    ". W walls (along the width, 2 walls) " + r.nWwall + " verticals each, actual spacing " + spW +
+    ". Total " + r.nV + " verticals. Bars at each end near the corners, along the interior face.";
+  });
+
+  // Floor cut layout, panel faces, snap ties
+  safe("floorForms", function(){
+  if($("floorCutWrap")){
+    const rows = (ff.cutList || []).map(c => {
+      const splice = c.splice ? (" · splice " + c.splice.map(p => ftIn(p)).join(" + ")) : "";
+      return `<tr><td>${c.name}</td><td>${round2(c.len)} in (${ftIn(c.len)})</td><td>${c.qty}</td>${splice ? "<td>"+splice+"</td>" : "<td></td>"}</tr>`;
+    }).join("");
+    $("floorCutWrap").innerHTML = `<table class="cuttable"><thead><tr><th>Piece</th><th>Length</th><th>Qty</th><th></th></tr></thead><tbody>${rows}</tbody></table>`;
+    $("floorPlan").textContent = (ff.planLines || []).join("\n") || "";
+    const modeNote = r.formStock === "auto"
+      ? "Stock is auto: each piece uses the shortest listed length that fits."
+      : ("Packed onto " + r.formStock + " ft stock with a " + round2(r.kerf) + " in kerf between cuts on the same board.");
+    $("floorFormNote").textContent = "Butt-joint box; overlap sides = slab length + 2 × " + r.lumberT + " in lumber thickness. " + modeNote + " Common practice — your crew may cut them differently.";
+  }
+  });
+  safe("panels", function(){
+  if($("faceSvgs") && r.panels){
+    $("faceSvgs").innerHTML = r.panels.distinct.map(f => {
+      const cap = (f.caption || f.name) + " · " + layoutLabel(f, r.panels.panelW) + " · ×" + f.qty;
+      return `<figure><svg viewBox="0 0 220 160" aria-label="${cap}">${svgFace(f, r.panels.wallHin, r.panels.panelW)}</svg><figcaption>${cap}</figcaption></figure>`;
+    }).join("");
+    $("faceTable").innerHTML = `<table class="cuttable"><thead><tr><th>Face</th><th>Width</th><th>Layout</th><th>Qty</th></tr></thead><tbody>` +
+      r.panels.distinct.map(f => {
+        const lay = layoutLabel(f, r.panels.panelW);
+        const hBit = (f.leftoverH > 0 && f.fullRows > 0) ? (" · " + f.fullRows + " full-height row(s) + " + round2(f.leftoverH) + " in stacked") : "";
+        return `<tr><td>${f.caption || f.name}</td><td>${round2(f.width)} in (${ftIn(f.width)})</td><td>${lay}${hBit}</td><td>×${f.qty}</td></tr>`;
+      }).join("") + `</tbody></table>` +
+      (r.panels.fillerNote ? `<div class="note" style="margin-top:8px">${r.panels.fillerNote}</div>` : "");
+    if(r.buyPlywood && $("plyBuyWrap")){
+      const pack = (r.plyBuy.ripPack || []).map((b,i) => "Sheet rip " + (i+1) + ": " + b.cuts.map(c => round2(c) + " in").join(" + ") + ", drop " + round2(b.drop) + " in").join("<br>");
+      $("plyBuyWrap").innerHTML = `<div class="note"><b>Buying new plywood:</b> ${r.plyBuy.sheets} sheets (${r.plyBuy.fullSheets} full-size + ${r.plyBuy.ripSheets} for rips` +
+        (r.plyBuy.stripSheets ? " + " + r.plyBuy.stripSheets + " for leftover-height strips" : "") +
+        "). With a " + round2(r.kerf) + " in kerf, two 24 in rips do not share a 48 in sheet. Ignoring kerf would be " + r.plyBuy0.sheets + " sheets. The old area method was " + (r.plyIn + r.plyOut) + ".</div>" +
+        (pack ? `<div class="plan">${pack.replace(/<br>/g, "\n")}</div>` : "");
+    } else if($("plyBuyWrap")) $("plyBuyWrap").innerHTML = "";
+  }
+  });
+  safe("ties", function(){
+  if($("tieWrap") && r.snap){
+    const s = r.snap;
+    const same = s.nColsL === s.nColsW;
+    const formL = s.formL != null ? s.formL : s.clL;
+    const formW = s.formW != null ? s.formW : s.clW;
+    let htmlT = `<table class="cuttable"><thead><tr><th>Wall</th><th>Inside form</th><th>Rows × columns</th><th>Ties</th></tr></thead><tbody>`;
+    if(same){
+      htmlT += `<tr><td>Each of 4 walls</td><td>${round2(formL)} in</td><td>${s.nRows} × ${s.nColsL}</td><td>${s.perL}</td></tr>`;
+    } else {
+      htmlT += `<tr><td>Length walls (2)</td><td>${round2(formL)} in</td><td>${s.nRows} × ${s.nColsL}</td><td>${s.perL} each</td></tr>`;
+      htmlT += `<tr><td>Width walls (2)</td><td>${round2(formW)} in</td><td>${s.nRows} × ${s.nColsW}</td><td>${s.perW} each</td></tr>`;
+    }
+    htmlT += `<tr><td colspan="3"><b>Total</b> (${s.label}${s.spare ? ", +" + s.spare + "% spare" : ""})</td><td><b>${s.order}</b></td></tr></tbody></table>`;
+    const figs = [];
+    figs.push(`<figure><svg viewBox="0 0 220 160" aria-label="Snap ties on length wall">${svgTies(s.rows, s.colsL, formL, r.wallHin)}</svg><figcaption>Length wall · ${s.nRows} × ${s.nColsL} = ${s.perL} ties</figcaption></figure>`);
+    if(!same) figs.push(`<figure><svg viewBox="0 0 220 160" aria-label="Snap ties on width wall">${svgTies(s.rows, s.colsW, formW, r.wallHin)}</svg><figcaption>Width wall · ${s.nRows} × ${s.nColsW} = ${s.perW} ties</figcaption></figure>`);
+    htmlT += `<div class="faces">${figs.join("")}</div>`;
+    htmlT += `<div class="note">Rows at ${s.rows.join(", ")} in from the bottom. Columns at ${s.colsL.join(", ")} in along the ${round2(formL)} in inside form` +
+      (same ? "" : (" and at " + s.colsW.join(", ") + " in along the " + round2(formW) + " in inside form")) +
+      ". " + (s.note || "") + " Confirm spacing and tie size with the crew and the job specs.</div>";
+    $("tieWrap").innerHTML = htmlT;
+  }
+  });
+
+  safe("detail", function(){
+  $("detail").innerHTML = [
+    `<b>Concrete</b> floor ${r.floorCuFt} cu ft (${r.floorYd.toFixed(2)} yd³) · walls ${r.wallCuFt} cu ft (${r.wallYd.toFixed(2)} yd³) · total ${r.totalCuFt} cu ft (${r.totalYd.toFixed(2)} yd³) · with waste ${r.withWaste.toFixed(2)} · order ${r.orderYd.toFixed(2)} yd³`,
+    `<b>Floor rebar</b> ${r.nL} lengthwise @ ${r.barLenL} in (${ftIn(r.barLenL)}) · ${r.nW} widthwise @ ${r.barLenW} in · ${r.floorBars} bars · ${r.ties} ties · ${r.floorSticks} sticks · ${r.floorLf} lin ft`,
+    `<b>Verticals</b> ${r.nV} total @ ${r.vertLen} in (${ftIn(r.vertLen)}) · L walls ${r.nLwall} each (actual spacing ${r.actualSpaceL == null ? "—" : (Math.round(r.actualSpaceL*100)/100) + " in"}) · W walls ${r.nWwall} each (actual spacing ${r.actualSpaceW == null ? "—" : (Math.round(r.actualSpaceW*100)/100) + " in"}) · ${r.vertPer} per stick · ${r.vertSticks} sticks · ${r.vertDrop} in offcut · ${r.vertLf} lin ft`,
+    `<b>Horizontals</b> ${r.nH} bars (${r.horizN} courses × 4 walls) · ${r.horizSticks} sticks · ${r.horizLf} lin ft`,
+    `<b>Rebar total</b> ${r.totalSticks} sticks · ${r.totalLf} lin ft · ${r.weight.toFixed(2)} lb of ${r.barSize} (${r.lb} lb/ft)`,
+    `<b>Floor forms</b> ${r.boardsToBuy} × ${r.boardSize} · ${r.lumberLf} lin ft · cuts ${(r.floorForms.cutList||[]).map(c => c.qty + " @ " + round2(c.len) + " in").join(", ")}`,
+    `<b>Wall panels</b> (reused) ${r.panels.distinct.map(f => (f.caption || f.name) + ": " + f.nFull + " full + " + (f.fill ? round2(f.fill) + " in filler" : "no filler") + " ×" + f.qty).join(" · ")}` + (r.buyPlywood ? ` · buying ${r.plyBuy.sheets} sheets` : " · not bought"),
+    `<b>Snap ties</b> ${r.snap.order} × ${r.snap.label} · ${r.snap.nRows} rows × ${sameWall ? (r.snap.nColsL + " columns × 4 walls") : (r.snap.nColsL + " / " + r.snap.nColsW + " columns")} = ${r.snap.total} plus ${r.snap.spare || 0}% spare`
+  ].join("<br><br>");
+  });
+
+  // stash last text for copy
+  safe("copy", function(){
+  render.copyText = buildCopy(r);
+  render.cutText = buildCutSheetText(r);
+  });
+}
+
+function buildCopy(r){
+  const a = [];
+  a.push("Concrete structure order list" + (r.job ? " — " + r.job : ""));
+  a.push("Concrete: " + r.orderYd.toFixed(2) + " yd³ to order (" + r.totalYd.toFixed(2) + " yd³ + " + r.waste + "% waste, rounded up to ¼ yd)");
+  a.push("Rebar: " + r.totalSticks + " × " + r.stickFt + " ft sticks (" + r.barSize + ", " + r.weight.toFixed(2) + " lb)" + (r.savedSticks > 0 ? ", saves " + r.savedSticks + " vs " + r.sepSticks + " separately" : ""));
+  a.push("  Floor: " + r.nL + " @ " + ftIn(r.barLenL) + " lengthwise + " + r.nW + " @ " + ftIn(r.barLenW) + " widthwise");
+  a.push("  Verticals: " + r.nV + " @ " + ftIn(r.vertLen) + " (L walls " + r.nLwall + " each, W walls " + r.nWwall + " each; length = wall height + " + r.vertExtra + " in extra unless overridden)");
+  a.push("  Horizontals: " + (r.sameCut ? (r.nH + " @ " + ftIn(r.cutNS) + " (straight " + round2(r.straightNS) + " + " + r.leg + " in leg)") : (r.nH_EW + " @ " + ftIn(r.cutEW) + " on L walls, " + r.nH_NS + " @ " + ftIn(r.cutNS) + " on W walls")));
+  const ffC = r.floorForms || {};
+  a.push("Form boards: " + (ffC.mix || (r.boardsToBuy + " boards")) + " " + r.boardSize + " (" + r.lumberLf + " lin ft)");
+  (ffC.cutList || []).forEach(c => a.push("  " + c.qty + " @ " + round2(c.len) + " in (" + ftIn(c.len) + ") — " + c.name));
+  (ffC.planLines || []).forEach(l => a.push("  " + l));
+  const snC = r.snap || {};
+  a.push("Snap ties: " + snC.order + " × " + snC.label + " (" + snC.nRows + " rows × " + (snC.nColsL === snC.nColsW ? (snC.nColsL + " columns × 4 walls = " + snC.total) : (snC.nColsL + " on L / " + snC.nColsW + " on W, total " + snC.total)) + (snC.spare ? (", +" + snC.spare + "% spare") : "") + ")");
+  a.push("  Rows at " + (snC.rows || []).join(", ") + " in. Columns at " + (snC.colsL || []).join(", ") + " in" +
+    (snC.nColsL === snC.nColsW ? "" : (" (L) and " + (snC.colsW || []).join(", ") + " in (W)")) +
+    " along the interior form face. Counted once per position (through both faces).");
+  if(r.panels){
+    a.push("Wall form panels (reused" + (r.buyPlywood ? ", buying new plywood" : "") + "):");
+    r.panels.distinct.forEach(f => a.push("  " + (f.caption || f.name) + " ×" + f.qty + ": " + round2(f.width) + " in = " + f.nFull + " full-width " + round2(r.panels.panelW) + " in" + (f.fill ? " + " + round2(f.fill) + " in filler" : "")));
+  }
+  if(r.buyPlywood) a.push("Plywood to buy: " + r.plyBuy.sheets + " sheets of " + r.plyW + "×" + r.plyL + " (" + r.plyBuy.fullSheets + " full + " + r.plyBuy.ripSheets + " rip)");
+  if(r.hasCost) a.push("Estimated total: " + money(r.grand));
+  a.push("");
+  a.push("Stick cutting plan (" + r.stickFt + " ft stock):");
+  (r.cutLines || []).forEach(l => a.push("  " + l));
+  if(r.altNote) a.push("  " + r.altNote);
+  a.push("");
+  a.push("Horizontal bend: mark at " + r.leg + " in from one end, bend 90°. Straight run N/S " + r.straightNS + " in, E/W " + r.straightEW + " in.");
+  a.push("Courses (height from top of floor slab):");
+  r.courses.forEach(c => {
+    a.push("  Course " + c.n + " at " + (Math.round(c.height*100)/100) + " in (" + (c.odd ? "CW" : "CCW") + "): N→" + c.corners.N + ", E→" + c.corners.E + ", S→" + c.corners.S + ", W→" + c.corners.W);
+  });
+  if(r.legShort) a.push("Note: " + r.leg + " in leg is less than 40 bar diameters (" + r.minLap + " in for " + r.barSize + "). Verify with job specs or the engineer.");
+  return a.join("\n");
+}
+
+function recalc(){
+  try{
+    const r = calculate(readForm());
+    try{ render(r); }
+    catch(err){
+      if(typeof console !== "undefined" && console.error) console.error("Concrete Calc render", err);
+      try{
+        if(r && r.orderYd != null) $("ordYd").textContent = r.orderYd.toFixed(2).replace(/\.00$/, "");
+        if($("ordList") && !$("ordList").innerHTML) $("ordList").innerHTML = "<li>Order list could not finish drawing. Check the numbers and try again.</li>";
+      }catch(e){}
+    }
+    save();
+    return r;
+  }catch(err){
+    if(typeof console !== "undefined" && console.error) console.error("Concrete Calc calculate", err);
+    try{
+      $("ordYd").textContent = "–";
+      $("ordList").innerHTML = "<li>The order list could not be calculated from these inputs. Check the numbers and try again.</li>";
+    }catch(e){}
+    return null;
+  }
+}
+
+function buildCutSheetText(r){
+  const a = [];
+  a.push("CUT SHEETS" + (r.job ? " — " + r.job : ""));
+  a.push("");
+  a.push("Rebar — " + (r.totalSticks == null ? "cannot pack" : (r.totalSticks + " × " + r.stickFt + " ft sticks")) + (r.rebKerf ? (", " + round2(r.rebKerf) + " in kerf") : ", no kerf"));
+  (r.cutLines || []).forEach(l => a.push("  " + l));
+  if(r.altNote) a.push("  " + r.altNote);
+  a.push("  Floor: " + r.nL + " @ " + round2(r.barLenL) + " in lengthwise, " + r.nW + " @ " + round2(r.barLenW) + " in widthwise");
+  a.push("  Verticals: " + r.nV + " @ " + round2(r.vertLen) + " in");
+  if(r.sameCut) a.push("  Horizontals: " + r.nH + " @ " + round2(r.cutNS) + " in (straight " + round2(r.straightNS) + " + " + r.leg + " in leg)");
+  else {
+    a.push("  Horizontals, length walls (E/W): " + r.nH_EW + " @ " + round2(r.cutEW) + " in (straight " + round2(r.straightEW) + " + " + r.leg + " in leg)");
+    a.push("  Horizontals, width walls (N/S): " + r.nH_NS + " @ " + round2(r.cutNS) + " in (straight " + round2(r.straightNS) + " + " + r.leg + " in leg)");
+  }
+  a.push("  Bend: mark at " + r.leg + " in from one end, bend 90°.");
+  a.push("");
+  const ffC = r.floorForms || {};
+  a.push("Floor 2x6 forms — " + (ffC.mix || (r.boardsToBuy + " boards")) + ", " + r.lumberLf + " lin ft");
+  (ffC.cutList || []).forEach(c => a.push("  " + c.qty + " @ " + round2(c.len) + " in (" + ftIn(c.len) + ") — " + c.name));
+  (ffC.planLines || []).forEach(l => a.push("  " + l));
+  a.push("");
+  if(r.panels){
+    a.push("Wall form panel fillers" + (r.panels.fillerNote ? " — " + r.panels.fillerNote : ""));
+    r.panels.distinct.forEach(f => a.push("  " + (f.caption || f.name) + " ×" + f.qty + ": " + round2(f.width) + " in = " + layoutLabel(f, r.panels.panelW)));
+  }
+  a.push("");
+  if(r.snap){
+    const s = r.snap;
+    const same = s.nColsL === s.nColsW;
+    a.push("Snap ties: " + s.order + " × " + s.label + (s.spare ? (" (includes " + s.spare + "% spare)") : ""));
+    if(same) a.push("  " + s.nRows + " rows × " + s.nColsL + " columns = " + s.perL + " ties on each of 4 walls (inside form " + round2(s.formL != null ? s.formL : s.clL) + " in). Total " + s.total + ".");
+    else {
+      a.push("  Length walls (2): " + s.nRows + " × " + s.nColsL + " = " + s.perL + " each (inside form " + round2(s.formL != null ? s.formL : s.clL) + " in).");
+      a.push("  Width walls (2): " + s.nRows + " × " + s.nColsW + " = " + s.perW + " each (inside form " + round2(s.formW != null ? s.formW : s.clW) + " in). Total " + s.total + ".");
+    }
+    a.push("  Rows at " + (s.rows || []).join(", ") + " in. Columns at " + (s.colsL || []).join(", ") + " in" + (same ? "" : (" (L) and " + (s.colsW || []).join(", ") + " in (W)")) + ".");
+    if(s.note) a.push("  " + s.note);
+  }
+  return a.join("\n");
+}
+
+
+function esc(s){
+  return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+function pline(main, sub){
+  return '<div class="pline"><input type="checkbox" tabindex="-1"><div class="ptxt">' + main +
+    (sub ? '<span class="psub">' + sub + '</span>' : '') + '</div></div>';
+}
+function printHeader(r, title){
+  const job = (r.job && String(r.job).trim()) ? String(r.job).trim() : "Untitled job";
+  const date = formatJobDate(r.jobDate || todayISO());
+  const dims = "Interior " + r.inL + " × " + r.inW + " ft · walls " + r.wallH + " ft high × " + r.wallT +
+    " in thick · floor " + r.floorT + " in · outside " + (Math.round(r.outerL*100)/100) + " × " + (Math.round(r.outerW*100)/100) + " ft";
+  return '<h1>' + esc(title) + '</h1>' +
+    '<div class="pjob">JOB NAME: ' + esc(job) + '</div>' +
+    '<div class="pdate">DATE: ' + esc(date) + '</div>' +
+    '<div class="pdims">' + esc(dims) + '</div>';
+}
+function buildPrintMaterials(r){
+  const ff = r.floorForms || {};
+  const sn = r.snap || {};
+  let h = printHeader(r, "Materials list");
+  h += "<h2>Concrete</h2>";
+  h += pline("<b>" + r.orderYd.toFixed(2) + " yd³</b> concrete to order",
+    r.totalYd.toFixed(2) + " yd³ net (" + r.floorYd.toFixed(2) + " floor + " + r.wallYd.toFixed(2) +
+    " walls) · " + r.waste + "% waste = " + r.withWaste.toFixed(2) + ", rounded up to ¼ yd");
+  h += "<h2>Rebar</h2>";
+  const stickBit = r.totalSticks == null ? "Check bar vs stick length" : (r.totalSticks + " × " + r.stickFt + " ft sticks");
+  const saveBit = r.savedSticks > 0
+    ? ("Saves " + r.savedSticks + " vs " + r.sepSticks + " if each type is cut separately.")
+    : ("Same count as cutting each type separately (" + r.sepSticks + ").");
+  const horizBit = r.sameCut
+    ? (r.nH + " horizontals @ " + round2(r.cutNS) + " in")
+    : (r.nH_EW + " @ " + round2(r.cutEW) + " in (L walls) + " + r.nH_NS + " @ " + round2(r.cutNS) + " in (W walls)");
+  h += pline("<b>" + stickBit + "</b> of " + esc(r.barSize) + " rebar · <b>" + r.weight.toFixed(2) + " lb</b>",
+    saveBit + " " + r.nV + " verticals · " + horizBit + " · " + r.totalLf.toFixed(0) + " lin ft.");
+  (r.cutLines || []).forEach(function(line){ h += pline(esc(line)); });
+  h += "<h2>Lumber — floor forms</h2>";
+  const mix = ff.mix || (r.boardsToBuy + " × " + (r.formStock === "auto" ? "mixed" : r.formStock + " ft"));
+  h += pline("<b>" + esc(mix) + "</b> " + esc(r.boardSize) + " · <b>" + r.lumberLf + " lin ft</b>",
+    r.boardsToBuy + " boards total.");
+  (ff.planLines || []).forEach(function(line){ h += pline(esc(line)); });
+  h += "<h2>Snap ties</h2>";
+  const spareBit = sn.spare ? (" · " + sn.spare + "% spare, order " + sn.order) : "";
+  const sameSn = sn.nColsL === sn.nColsW;
+  const formL = sn.formL != null ? sn.formL : sn.clL;
+  const formW = sn.formW != null ? sn.formW : sn.clW;
+  const perWallPr = sameSn
+    ? (sn.nRows + " rows × " + sn.nColsL + " columns = " + sn.perL + " ties on each of 4 walls (inside form " + round2(formL) + " in)")
+    : ("L walls " + sn.nRows + " × " + sn.nColsL + " = " + sn.perL + " each (inside form " + round2(formL) + " in) · W walls " + sn.nRows + " × " + sn.nColsW + " = " + sn.perW + " each (inside form " + round2(formW) + " in)");
+  h += pline("<b>" + sn.order + " × " + esc(sn.label) + "</b>",
+    perWallPr + " · total " + sn.total + spareBit + ". " + round2(sn.edge) + " in from the interior form edge, then every " + round2(sn.space) + " in. Counted once per position (through both faces).");
+  if(sameSn) h += pline("Rows at " + (sn.rows || []).join(", ") + " in · columns at " + (sn.colsL || []).join(", ") + " in");
+  else {
+    h += pline("Rows at " + (sn.rows || []).join(", ") + " in");
+    h += pline("L-wall columns at " + (sn.colsL || []).join(", ") + " in · W-wall columns at " + (sn.colsW || []).join(", ") + " in");
+  }
+  if(r.buyPlywood && r.plyBuy){
+    h += "<h2>Plywood</h2>";
+    h += pline("<b>" + r.plyBuy.sheets + " sheets</b> of " + r.plyW + "×" + r.plyL + " plywood to buy",
+      r.plyBuy.fullSheets + " full panels + " + r.plyBuy.ripSheets + " rip sheets.");
+  }
+  if(r.hasCost){
+    h += "<h2>Cost</h2>";
+    if(r.cConc) h += pline("Concrete: $" + r.cConc.toFixed(2));
+    if(r.cReb) h += pline("Rebar: $" + r.cReb.toFixed(2));
+    if(r.cBrd) h += pline("Lumber: $" + r.cBrd.toFixed(2));
+    if(r.buyPlywood && r.cPly) h += pline("Plywood: $" + r.cPly.toFixed(2));
+    h += pline("<b>Total: $" + r.grand.toFixed(2) + "</b>");
+  }
+  return h;
+}
+function buildPrintCuts(r){
+  const ff = r.floorForms || {};
+  let h = printHeader(r, "Cut list");
+  h += "<h2>Rebar cut patterns</h2>";
+  h += pline((r.totalSticks == null ? "Cannot pack on " : ("Optimized — " + r.totalSticks + " × ")) +
+    r.stickFt + " ft sticks" + (r.rebKerf ? (" · " + round2(r.rebKerf) + " in kerf") : " · no kerf"));
+  (r.cutLines || []).forEach(function(line){ h += pline(esc(line)); });
+  if(r.altNote) h += '<p class="psub">' + esc(r.altNote) + "</p>";
+  h += "<h2>Pieces and bend marks</h2>";
+  h += "<table><thead><tr><th class=\"pchk\"></th><th>Piece</th><th>Qty</th><th>Cut</th><th>Marks / bends</th></tr></thead><tbody>";
+  function prow(name, qty, len, mark){
+    h += "<tr><td><input type=\"checkbox\" tabindex=\"-1\"></td><td>" + esc(name) + "</td><td>" + qty +
+      "</td><td>" + round2(len) + " in (" + ftIn(len) + ")</td><td>" + (mark || "—") + "</td></tr>";
+  }
+  const bendMark = "Mark " + round2(r.leg) + " in from one end · bend 90°";
+  prow("Floor lengthwise", r.nL, r.barLenL, "Straight");
+  prow("Floor widthwise", r.nW, r.barLenW, "Straight");
+  prow("Verticals", r.nV, r.vertLen, "Straight");
+  if(r.sameCut) prow("Horizontals (all walls)", r.nH, r.cutNS, bendMark);
+  else {
+    prow("Horizontals, length walls (E/W)", r.nH_EW, r.cutEW, bendMark);
+    prow("Horizontals, width walls (N/S)", r.nH_NS, r.cutNS, bendMark);
+  }
+  h += "</tbody></table>";
+  h += "<p class=\"psub\">Odd courses clockwise, even courses counterclockwise. Straight run = outside − 2 × " +
+    round2(r.cover) + " in side cover. Cut = straight + " + round2(r.leg) + " in bend leg.</p>";
+  h += "<h2>Floor 2x6 cuts</h2>";
+  (ff.planLines || []).forEach(function(line){ h += pline(esc(line)); });
+  (ff.cutList || []).forEach(function(c){
+    const splice = c.splice ? (" · splice " + c.splice.map(function(p){ return ftIn(p); }).join(" + ")) : "";
+    h += pline(esc(c.name) + ": " + c.qty + " @ " + round2(c.len) + " in (" + ftIn(c.len) + ")" + splice);
+  });
+  if(r.panels && r.panels.distinct){
+    h += "<h2>Form panel filler widths</h2>";
+    if(r.panels.fillerNote) h += '<p class="psub">' + esc(r.panels.fillerNote) + "</p>";
+    r.panels.distinct.forEach(function(f){
+      const lay = layoutLabel(f, r.panels.panelW);
+      h += pline(esc((f.caption || f.name) + " · " + lay + " · ×" + f.qty),
+        round2(f.width) + " in face (" + ftIn(f.width) + ")");
+    });
+  }
+  h += "<h2>Vertical and horizontal placement</h2>";
+  const spL = r.actualSpaceL == null ? "—" : (Math.round(r.actualSpaceL*100)/100);
+  const spW = r.actualSpaceW == null ? "—" : (Math.round(r.actualSpaceW*100)/100);
+  h += pline("Verticals: " + r.nLwall + " on each L wall, spacing " + spL + " in · " +
+    r.nWwall + " on each W wall, spacing " + spW + " in · " + r.nV + " total. Bar length " +
+    round2(r.vertLen) + " in (wall height + " + (r.vertExtra || 0) + " in extra).");
+  const cutTxt = r.sameCut
+    ? (round2(r.cutNS) + " in (" + ftIn(r.cutNS) + ")")
+    : ("L walls " + round2(r.cutEW) + " in, W walls " + round2(r.cutNS) + " in");
+  h += pline("Horizontals: " + r.horizN + " courses · cut " + cutTxt + ".");
+  (r.courses || []).forEach(function(c){
+    const dir = c.odd ? "clockwise" : "counterclockwise";
+    h += pline("Course " + c.n + " · " + round2(c.height) + " in from floor (" + ftIn(c.height) + ") · " + dir,
+      "N → " + c.corners.N + " · E → " + c.corners.E + " · S → " + c.corners.S + " · W → " + c.corners.W);
+  });
+  if(r.snap){
+    const s = r.snap;
+    const same = s.nColsL === s.nColsW;
+    const formL = s.formL != null ? s.formL : s.clL;
+    const formW = s.formW != null ? s.formW : s.clW;
+    h += "<h2>Snap ties</h2>";
+    h += pline("<b>" + s.order + " × " + esc(s.label) + "</b>",
+      (s.spare ? (s.spare + "% spare included. ") : "") + "Counted once per position (through both faces).");
+    if(same) h += pline(s.nRows + " rows × " + s.nColsL + " columns = " + s.perL + " ties on each of 4 walls",
+      "Inside form " + round2(formL) + " in · total " + s.total);
+    else {
+      h += pline("Length walls (2): " + s.nRows + " × " + s.nColsL + " = " + s.perL + " each", "Inside form " + round2(formL) + " in");
+      h += pline("Width walls (2): " + s.nRows + " × " + s.nColsW + " = " + s.perW + " each", "Inside form " + round2(formW) + " in · total " + s.total);
+    }
+    h += pline("Rows at " + (s.rows || []).join(", ") + " in from the bottom");
+    h += pline("Columns at " + (s.colsL || []).join(", ") + " in" + (same ? "" : (" (L) and " + (s.colsW || []).join(", ") + " in (W)")));
+    if(s.note) h += '<p class="psub">' + esc(s.note) + "</p>";
+  }
+  return h;
+}
+function buildPrintOffice(r){
+  const ff = r.floorForms || {};
+  const sn = r.snap || {};
+  let h = printHeader(r, "Office materials list");
+  h += pline("<b>" + r.orderYd.toFixed(2) + " yd³</b> concrete to order");
+  const stickBit = r.totalSticks == null
+    ? "Check bar vs stick length"
+    : (r.totalSticks + " × " + r.stickFt + " ft sticks");
+  h += pline("<b>" + stickBit + "</b> of " + esc(r.barSize) + " rebar · <b>" + r.weight.toFixed(2) + " lb</b>");
+  const mix = ff.mix || (r.boardsToBuy + " × " + (r.formStock === "auto" ? "mixed" : r.formStock + " ft"));
+  h += pline("<b>" + esc(mix) + "</b> " + esc(r.boardSize) + " · <b>" + r.lumberLf + " lin ft</b> (" + r.boardsToBuy + " boards)");
+  if(r.buyPlywood && r.plyBuy){
+    h += pline("<b>" + r.plyBuy.sheets + " sheets</b> of " + r.plyW + "×" + r.plyL + " plywood");
+  }
+  if(sn && sn.order != null){
+    h += pline("<b>" + sn.order + " × " + esc(sn.label) + "</b>");
+  }
+  if(r.hasCost){
+    h += pline("<b>Total: $" + r.grand.toFixed(2) + "</b>");
+  }
+  return h;
+}
+function openPrint(kind){
+  const r = calculate(readForm());
+  $("printSheet").innerHTML = kind === "cuts" ? buildPrintCuts(r) : (kind === "office" ? buildPrintOffice(r) : buildPrintMaterials(r));
+  $("printOverlay").hidden = false;
+  document.body.classList.add("print-open");
+  try{ window.scrollTo(0, 0); }catch(e){}
+}
+function closePrint(){
+  document.body.classList.remove("print-open");
+  $("printOverlay").hidden = true;
+  $("printSheet").innerHTML = "";
+}
+
+$("copyBtn").onclick = () => {
+  const t = render.copyText || "";
+  const ok = () => { $("toast").textContent = "Order list copied"; $("toast").className = "toast on"; setTimeout(() => $("toast").className = "toast", 1400); };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(ok).catch(() => fallback(t, ok));
+  } else fallback(t, ok);
+};
+function fallback(t, ok){
+  const ta = document.createElement("textarea");
+  ta.value = t; document.body.appendChild(ta); ta.select();
+  try{ document.execCommand("copy"); ok(); }catch(e){}
+  document.body.removeChild(ta);
+}
+$("copyCutsBtn").onclick = () => {
+  const t = render.cutText || "";
+  const ok = () => { $("toast").textContent = "Cut sheets copied"; $("toast").className = "toast on"; setTimeout(() => $("toast").className = "toast", 1400); };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(ok).catch(() => fallback(t, ok));
+  } else fallback(t, ok);
+};
+$("printMatBtn").onclick = function(){ openPrint("materials"); };
+$("printCutsBtn").onclick = function(){ openPrint("cuts"); };
+$("printOfficeBtn").onclick = function(){ openPrint("office"); };
+$("printOverlayGo").onclick = function(){ window.print(); };
+$("printOverlayClose").onclick = function(){ closePrint(); };
+$("resetBtn").onclick = function(){
+  writeForm(DEFAULTS);
+  if($("jobDate")) $("jobDate").value = todayISO();
+  try{ localStorage.removeItem(KEY); }catch(e){}
+  recalc();
+};
+
+function syncBuyPlywood(source){
+  const on = !!(source && source.checked);
+  ["buyPlywood", "buyPlywoodTop"].forEach(function(id){
+    const el = $(id);
+    if(el && el !== source) el.checked = on;
+  });
+  recalc();
+}
+function bindBuyPlywood(el){
+  if(!el) return;
+  ["change", "input", "click"].forEach(function(ev){
+    el.addEventListener(ev, function(){ syncBuyPlywood(el); });
+  });
+}
+FIELDS.forEach(k => {
+  const el = $(k);
+  if(!el) return;
+  if(k === "buyPlywood") return;
+  el.addEventListener("input", recalc);
+  el.addEventListener("change", recalc);
+});
+bindBuyPlywood($("buyPlywood"));
+bindBuyPlywood($("buyPlywoodTop"));
+
+// home-screen icon + manifest (inline, one file)
+(function(){
+  const c = document.createElement("canvas"); c.width = c.height = 192;
+  const x = c.getContext("2d");
+  x.fillStyle = "#0f2a3d"; x.fillRect(0,0,192,192);
+  x.strokeStyle = "#ffcc4d"; x.lineWidth = 10;
+  x.strokeRect(44, 44, 104, 104); x.strokeRect(62, 62, 68, 68);
+  const icon = c.toDataURL("image/png");
+  $("ati").href = icon;
+  const start = location.href.split("?")[0] + "?v=6";
+  const m = {name: "Concrete Calc", short_name: "Concrete Calc", start_url: start, display: "standalone", background_color: "#0f2a3d", theme_color: "#0f2a3d", icons: [{src: icon, sizes: "192x192", type: "image/png"}]};
+  $("mf").href = "data:application/manifest+json," + encodeURIComponent(JSON.stringify(m));
+})();
+
+load();
+recalc();
+</script></body></html>
