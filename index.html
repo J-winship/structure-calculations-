@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#0f2a3d">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta name="app-version" content="10">
+<meta name="app-version" content="11">
 <link rel="apple-touch-icon" id="ati">
 <link rel="manifest" id="mf">
 <style>
@@ -97,14 +97,13 @@ details summary{cursor:pointer;font-weight:700;font-size:1.05rem;padding:10px 0}
   body.print-open #printOverlay{display:block !important;position:static;inset:auto;overflow:visible;background:#fff;color:#000}
   .print-sheet{padding:0;max-width:none}
   body.drawing-print{max-width:none !important;width:auto !important;margin:0 !important;padding:0 !important;background:#fff !important}
-  body.drawing-print #appMain,
-  body.drawing-print #printOverlay,
-  body.drawing-print .toast{display:none !important}
-  body.drawing-print #printDrawing{display:block !important}
-  body.drawing-print #printDrawing svg{width:7.5in !important;height:10in !important;max-width:none !important}
+  body.drawing-print #printSheet{padding:0 !important;max-width:none !important;margin:0 !important}
+  body.drawing-print #printSheet .plan-fit{display:block;margin:0;padding:0}
+  body.drawing-print #printSheet svg{width:7.5in !important;height:10in !important;max-width:none !important}
 }
 @page{size:letter portrait;margin:0.5in}
-#printDrawing{display:none;background:#fff}
+.print-sheet .plan-fit{display:flex;justify-content:center;background:#fff}
+.print-sheet .plan-fit svg{width:100%;max-width:7.5in;height:auto;display:block}
 .print-overlay{display:none;position:fixed;inset:0;background:#fff;color:#000;z-index:80;overflow:auto;-webkit-overflow-scrolling:touch}
 body.print-open #appMain{display:none}
 body.print-open #printOverlay{display:block}
@@ -133,7 +132,7 @@ body.print-open #printOverlay{display:block}
 <h1>Concrete Structure Calc</h1>
 <p class="sub">Floor slab + 4 walls · box / vault</p>
 
-<section class="jobsize" id="jobSize" data-rev="10">
+<section class="jobsize" id="jobSize" data-rev="11">
   <h2>Job size</h2>
   <div class="pair">
     <div><label>Floor length <small>feet</small></label><input id="floorL" type="number" inputmode="decimal" step="any" min="0" value="0"></div>
@@ -371,8 +370,6 @@ body.print-open #printOverlay{display:block}
   </div>
   <div id="printSheet" class="print-sheet"></div>
 </div>
-
-<div id="printDrawing" aria-hidden="true"></div>
 
 <div class="toast" id="toast">Copied to clipboard</div>
 
@@ -2098,6 +2095,7 @@ function buildPrintOffice(r){
   return h;
 }
 function openPrint(kind){
+  document.body.classList.remove("drawing-print");
   const r = calculate(readForm());
   $("printSheet").innerHTML = kind === "cuts" ? buildPrintCuts(r) : (kind === "office" ? buildPrintOffice(r) : buildPrintMaterials(r));
   $("printOverlay").hidden = false;
@@ -2106,6 +2104,7 @@ function openPrint(kind){
 }
 function closePrint(){
   document.body.classList.remove("print-open");
+  document.body.classList.remove("drawing-print");
   $("printOverlay").hidden = true;
   $("printSheet").innerHTML = "";
 }
@@ -2384,15 +2383,12 @@ $("printDrawBtn").onclick = function(){
     return;
   }
   const r = calculate(p);
-  closePrint();
-  $("printDrawing").innerHTML = buildPlanSvg(r, p);
   document.body.classList.add("drawing-print");
-  document.body.classList.remove("print-open");
-  window.print();
+  document.body.classList.add("print-open");
+  $("printSheet").innerHTML = '<div class="plan-fit">' + buildPlanSvg(r, p) + "</div>";
+  $("printOverlay").hidden = false;
+  try{ window.scrollTo(0, 0); }catch(e){}
 };
-window.addEventListener("afterprint", function(){
-  document.body.classList.remove("drawing-print");
-});
 $("printMatBtn").onclick = function(){ openPrint("materials"); };
 $("printCutsBtn").onclick = function(){ openPrint("cuts"); };
 $("printOfficeBtn").onclick = function(){ openPrint("office"); };
@@ -2438,7 +2434,7 @@ bindBuyPlywood($("buyPlywoodTop"));
   x.strokeRect(44, 44, 104, 104); x.strokeRect(62, 62, 68, 68);
   const icon = c.toDataURL("image/png");
   $("ati").href = icon;
-  const start = location.href.split("?")[0] + "?v=10";
+  const start = location.href.split("?")[0] + "?v=11";
   const m = {name: "Concrete Calc", short_name: "Concrete Calc", start_url: start, display: "standalone", background_color: "#0f2a3d", theme_color: "#0f2a3d", icons: [{src: icon, sizes: "192x192", type: "image/png"}]};
   $("mf").href = "data:application/manifest+json," + encodeURIComponent(JSON.stringify(m));
 })();
