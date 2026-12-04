@@ -1,0 +1,2247 @@
+{
+  "default-old-job": {
+    "cost": {
+      "cBrd": null,
+      "cConc": null,
+      "cCons": 182.815,
+      "cPly": null,
+      "cReb": null,
+      "cons": {
+        "bondArea": 77,
+        "bondCost": 100.375,
+        "bondCov": 80,
+        "bondGal": 3.5,
+        "bondPrice": 365,
+        "bondUnits": 1,
+        "consRate": 0.14,
+        "consTotal": 182.815,
+        "contact": 432,
+        "edgeContact": 16,
+        "faceIn": 192,
+        "faceOut": 224,
+        "gal": 0.9625,
+        "jointArea": 13,
+        "jointPeri": 26,
+        "liftH": 4,
+        "lifts": 2,
+        "nJoints": 1,
+        "perContact": 0.42318287,
+        "perGal": 104.28571429,
+        "perSlab": 2.85648438,
+        "rateCost": 60.48,
+        "screwBox": 21.96,
+        "screwCost": 21.96,
+        "slabTop": 64
+      },
+      "grand": null,
+      "hasCost": false
+    },
+    "floorForms": {
+      "boardsToBuy": 4,
+      "cutList": [
+        {
+          "len": 99,
+          "name": "Length sides (overlap the ends)",
+          "qty": 2
+        },
+        {
+          "len": 96,
+          "name": "Width sides",
+          "qty": 2
+        }
+      ],
+      "formStock": "auto",
+      "lumberLf": 36,
+      "mix": "2 × 8 ft + 2 × 10 ft",
+      "planLines": [
+        "Boards 1–2 (10 ft): cut 99 in, drop 21 in",
+        "Boards 3–4 (8 ft): cut 96 in, drop 0 in"
+      ],
+      "warnings": []
+    },
+    "geom": {
+      "inL": 6,
+      "inW": 6,
+      "needsSize": false,
+      "outerL": 7,
+      "outerW": 7,
+      "wallH": 8,
+      "wallT": 6,
+      "wallsReady": true
+    },
+    "panels": {
+      "faces": [
+        {
+          "fillers": [
+            36,
+            36
+          ],
+          "fullRows": 1,
+          "group": "inside",
+          "id": "inL",
+          "leftoverH": 0,
+          "nFull": 0,
+          "name": "Inside length walls",
+          "qty": 2,
+          "width": 72
+        },
+        {
+          "fillers": [
+            36,
+            36
+          ],
+          "fullRows": 1,
+          "group": "inside",
+          "id": "inW",
+          "leftoverH": 0,
+          "nFull": 0,
+          "name": "Inside width walls",
+          "qty": 2,
+          "width": 72
+        },
+        {
+          "fillers": [
+            37.5
+          ],
+          "fullRows": 1,
+          "group": "outside",
+          "id": "outOverlap",
+          "leftoverH": 0,
+          "nFull": 1,
+          "name": "Outside length walls (overlap the ends)",
+          "qty": 2,
+          "width": 85.5
+        },
+        {
+          "fillers": [
+            36
+          ],
+          "fullRows": 1,
+          "group": "outside",
+          "id": "outButt",
+          "leftoverH": 0,
+          "nFull": 1,
+          "name": "Outside width walls",
+          "qty": 2,
+          "width": 84
+        }
+      ],
+      "fillerNote": "Using 10 @ 36 in + 2 @ 37.5 in fillers (2 distinct widths instead of 3). Same-width fillers can be reused across faces.",
+      "fullRows": 1,
+      "leftoverH": 0,
+      "panelH": 96,
+      "panelW": 48
+    },
+    "plywood": {
+      "buyPlywood": true,
+      "fullSheets": 4,
+      "plyBuy0": 16,
+      "plyIn": 6,
+      "plyN": 16,
+      "plyOut": 7,
+      "ripSheets": 12,
+      "sheets": 16,
+      "stripSheets": 0
+    },
+    "rebar": {
+      "altNote": "Mixing types on the same stick does not reduce the count below 35 (packing each type separately uses the same number). Offcuts shorter than the next bar are leftover.",
+      "barLenL": 90,
+      "barLenW": 90,
+      "barSize": "#4",
+      "courses": [
+        {
+          "dir": "cw",
+          "height": 3,
+          "n": 1
+        },
+        {
+          "dir": "ccw",
+          "height": 21,
+          "n": 2
+        },
+        {
+          "dir": "cw",
+          "height": 39,
+          "n": 3
+        },
+        {
+          "dir": "ccw",
+          "height": 57,
+          "n": 4
+        },
+        {
+          "dir": "cw",
+          "height": 75,
+          "n": 5
+        },
+        {
+          "dir": "ccw",
+          "height": 93,
+          "n": 6
+        }
+      ],
+      "cutEW": 96,
+      "cutLines": [
+        "14 sticks: 102 + 102 + (36 drop)  (vertical + vertical)",
+        "12 sticks: 96 + 96 + (48 drop)  (horizontal + horizontal)",
+        "9 sticks: 90 + 90 + (60 drop)  (floor + floor)"
+      ],
+      "cutNS": 96,
+      "floorBars": 18,
+      "floorLf": 135,
+      "floorSticks": 9,
+      "horizN": 6,
+      "horizSticks": 12,
+      "nH": 24,
+      "nH_EW": 12,
+      "nH_NS": 12,
+      "nL": 9,
+      "nLwall": 7,
+      "nV": 28,
+      "nW": 9,
+      "nWwall": 7,
+      "savedSticks": 0,
+      "sepLines": [
+        "Sticks 1–9: cut 90 in + 90 in, drop 60 in  (floor)",
+        "Sticks 10–23: cut 102 in + 102 in, drop 36 in  (verticals)",
+        "Sticks 24–35: cut 96 in + 96 in, drop 48 in  (horizontals)"
+      ],
+      "sepSticks": 35,
+      "straightEW": 78,
+      "straightNS": 78,
+      "ties": 81,
+      "totalLf": 565,
+      "totalSticks": 35,
+      "vertLen": 102,
+      "vertSticks": 14,
+      "weight": 377.42
+    },
+    "snap": {
+      "colsL": [
+        8,
+        24,
+        40,
+        56
+      ],
+      "colsW": [
+        8,
+        24,
+        40,
+        56
+      ],
+      "edge": 8,
+      "label": "6 in wall snap ties",
+      "nColsL": 4,
+      "nColsW": 4,
+      "nRows": 6,
+      "order": 96,
+      "perL": 24,
+      "perW": 24,
+      "rows": [
+        8,
+        24,
+        40,
+        56,
+        72,
+        88
+      ],
+      "space": 16,
+      "total": 96
+    },
+    "yards": {
+      "floorCuFt": 32,
+      "floorYd": 1.18518519,
+      "orderYd": 5.75,
+      "totalCuFt": 136,
+      "totalYd": 5.03703704,
+      "wallCuFt": 104,
+      "wallYd": 3.85185185,
+      "waste": 10,
+      "withWaste": 5.54074074
+    }
+  },
+  "stored-defaults": {
+    "cost": {
+      "cBrd": null,
+      "cConc": null,
+      "cCons": 0,
+      "cPly": null,
+      "cReb": null,
+      "cons": {
+        "bondArea": 0,
+        "bondCost": 0,
+        "bondCov": 80,
+        "bondGal": 3.5,
+        "bondPrice": 365,
+        "bondUnits": 0,
+        "consRate": 0.14,
+        "consTotal": 0,
+        "contact": 0,
+        "edgeContact": 0,
+        "faceIn": 0,
+        "faceOut": 0,
+        "gal": 0,
+        "jointArea": 0,
+        "jointPeri": 0,
+        "liftH": 4,
+        "lifts": 0,
+        "nJoints": 0,
+        "perContact": 0,
+        "perGal": 104.28571429,
+        "perSlab": 0,
+        "rateCost": 0,
+        "screwBox": 21.96,
+        "screwCost": 0,
+        "slabTop": 0
+      },
+      "grand": null,
+      "hasCost": false
+    },
+    "floorForms": {
+      "boardsToBuy": 0,
+      "cutList": [],
+      "formStock": "auto",
+      "lumberLf": 0,
+      "mix": "",
+      "planLines": [],
+      "warnings": []
+    },
+    "geom": {
+      "inL": 0,
+      "inW": 0,
+      "needsSize": true,
+      "outerL": 0,
+      "outerW": 0,
+      "wallH": 0,
+      "wallT": 6,
+      "wallsReady": false
+    },
+    "panels": {
+      "faces": [
+        {
+          "fillers": [],
+          "fullRows": 0,
+          "group": "inside",
+          "id": "inL",
+          "leftoverH": 0,
+          "nFull": 0,
+          "name": "Inside length walls",
+          "qty": 2,
+          "width": 0
+        },
+        {
+          "fillers": [],
+          "fullRows": 0,
+          "group": "inside",
+          "id": "inW",
+          "leftoverH": 0,
+          "nFull": 0,
+          "name": "Inside width walls",
+          "qty": 2,
+          "width": 0
+        },
+        {
+          "fillers": [
+            1.5
+          ],
+          "fullRows": 0,
+          "group": "outside",
+          "id": "outOverlap",
+          "leftoverH": 0,
+          "nFull": 0,
+          "name": "Outside length walls (overlap the ends)",
+          "qty": 2,
+          "width": 1.5
+        },
+        {
+          "fillers": [],
+          "fullRows": 0,
+          "group": "outside",
+          "id": "outButt",
+          "leftoverH": 0,
+          "nFull": 0,
+          "name": "Outside width walls",
+          "qty": 2,
+          "width": 0
+        }
+      ],
+      "fillerNote": "Filler rips: 2 @ 1.5 in (1 distinct width).",
+      "fullRows": 0,
+      "leftoverH": 0,
+      "panelH": 96,
+      "panelW": 48
+    },
+    "plywood": {
+      "buyPlywood": false,
+      "fullSheets": 0,
+      "plyBuy0": 0,
+      "plyIn": 0,
+      "plyN": 0,
+      "plyOut": 0,
+      "ripSheets": 0,
+      "sheets": 0,
+      "stripSheets": 0
+    },
+    "rebar": {
+      "altNote": "Mixing types on the same stick does not reduce the count below 0 (packing each type separately uses the same number). Offcuts shorter than the next bar are leftover.",
+      "barLenL": 0,
+      "barLenW": 0,
+      "barSize": "#4",
+      "courses": [],
+      "cutEW": 0,
+      "cutLines": [],
+      "cutNS": 0,
+      "floorBars": 0,
+      "floorLf": 0,
+      "floorSticks": 0,
+      "horizN": 0,
+      "horizSticks": 0,
+      "nH": 0,
+      "nH_EW": 0,
+      "nH_NS": 0,
+      "nL": 0,
+      "nLwall": 0,
+      "nV": 0,
+      "nW": 0,
+      "nWwall": 0,
+      "savedSticks": 0,
+      "sepLines": [],
+      "sepSticks": 0,
+      "straightEW": 0,
+      "straightNS": 0,
+      "ties": 0,
+      "totalLf": 0,
+      "totalSticks": 0,
+      "vertLen": 6,
+      "vertSticks": 0,
+      "weight": 0
+    },
+    "snap": {
+      "colsL": [],
+      "colsW": [],
+      "edge": 8,
+      "label": "6 in wall snap ties",
+      "nColsL": 0,
+      "nColsW": 0,
+      "nRows": 0,
+      "order": 0,
+      "perL": 0,
+      "perW": 0,
+      "rows": [],
+      "space": 16,
+      "total": 0
+    },
+    "yards": {
+      "floorCuFt": 0,
+      "floorYd": 0,
+      "orderYd": 0,
+      "totalCuFt": 0,
+      "totalYd": 0,
+      "wallCuFt": 0,
+      "wallYd": 0,
+      "waste": 10,
+      "withWaste": 0
+    }
+  },
+  "floor-only": {
+    "cost": {
+      "cBrd": null,
+      "cConc": null,
+      "cCons": 180.9552381,
+      "cPly": null,
+      "cReb": null,
+      "cons": {
+        "bondArea": 120,
+        "bondCost": 156.42857143,
+        "bondCov": 80,
+        "bondGal": 3.5,
+        "bondPrice": 365,
+        "bondUnits": 1,
+        "consRate": 0.14,
+        "consTotal": 180.9552381,
+        "contact": 18.33333333,
+        "edgeContact": 18.33333333,
+        "faceIn": 0,
+        "faceOut": 0,
+        "gal": 1.5,
+        "jointArea": 0,
+        "jointPeri": 0,
+        "liftH": 4,
+        "lifts": 0,
+        "nJoints": 0,
+        "perContact": 9.87028571,
+        "perGal": 104.28571429,
+        "perSlab": 1.50796032,
+        "rateCost": 2.56666667,
+        "screwBox": 21.96,
+        "screwCost": 21.96,
+        "slabTop": 120
+      },
+      "grand": null,
+      "hasCost": false
+    },
+    "floorForms": {
+      "boardsToBuy": 4,
+      "cutList": [
+        {
+          "len": 123,
+          "name": "Length sides (overlap the ends)",
+          "qty": 2
+        },
+        {
+          "len": 144,
+          "name": "Width sides",
+          "qty": 2
+        }
+      ],
+      "formStock": "auto",
+      "lumberLf": 48,
+      "mix": "4 × 12 ft",
+      "planLines": [
+        "Boards 1–2 (12 ft): cut 144 in, drop 0 in",
+        "Boards 3–4 (12 ft): cut 123 in, drop 21 in"
+      ],
+      "warnings": []
+    },
+    "geom": {
+      "inL": 0,
+      "inW": 0,
+      "needsSize": false,
+      "outerL": 0,
+      "outerW": 0,
+      "wallH": 0,
+      "wallT": 6,
+      "wallsReady": false
+    },
+    "panels": {
+      "faces": [
+        {
+          "fillers": [],
+          "fullRows": 0,
+          "group": "inside",
+          "id": "inL",
+          "leftoverH": 0,
+          "nFull": 0,
+          "name": "Inside length walls",
+          "qty": 2,
+          "width": 0
+        },
+        {
+          "fillers": [],
+          "fullRows": 0,
+          "group": "inside",
+          "id": "inW",
+          "leftoverH": 0,
+          "nFull": 0,
+          "name": "Inside width walls",
+          "qty": 2,
+          "width": 0
+        },
+        {
+          "fillers": [
+            1.5
+          ],
+          "fullRows": 0,
+          "group": "outside",
+          "id": "outOverlap",
+          "leftoverH": 0,
+          "nFull": 0,
+          "name": "Outside length walls (overlap the ends)",
+          "qty": 2,
+          "width": 1.5
+        },
+        {
+          "fillers": [],
+          "fullRows": 0,
+          "group": "outside",
+          "id": "outButt",
+          "leftoverH": 0,
+          "nFull": 0,
+          "name": "Outside width walls",
+          "qty": 2,
+          "width": 0
+        }
+      ],
+      "fillerNote": "Filler rips: 2 @ 1.5 in (1 distinct width).",
+      "fullRows": 0,
+      "leftoverH": 0,
+      "panelH": 96,
+      "panelW": 48
+    },
+    "plywood": {
+      "buyPlywood": false,
+      "fullSheets": 0,
+      "plyBuy0": 0,
+      "plyIn": 0,
+      "plyN": 0,
+      "plyOut": 0,
+      "ripSheets": 0,
+      "sheets": 0,
+      "stripSheets": 0
+    },
+    "rebar": {
+      "altNote": "Mixing types on the same stick does not reduce the count below 18 (packing each type separately uses the same number). Offcuts shorter than the next bar are leftover.",
+      "barLenL": 114,
+      "barLenW": 138,
+      "barSize": "#4",
+      "courses": [],
+      "cutEW": 0,
+      "cutLines": [
+        "11 sticks: 138 + (102 drop)  (floor widthwise)",
+        "6 sticks: 114 + 114 + (12 drop)  (floor lengthwise + floor lengthwise)",
+        "1 stick: 114 + (126 drop)  (floor lengthwise)"
+      ],
+      "cutNS": 0,
+      "floorBars": 24,
+      "floorLf": 250,
+      "floorSticks": 18,
+      "horizN": 0,
+      "horizSticks": 0,
+      "nH": 0,
+      "nH_EW": 0,
+      "nH_NS": 0,
+      "nL": 13,
+      "nLwall": 0,
+      "nV": 0,
+      "nW": 11,
+      "nWwall": 0,
+      "savedSticks": 0,
+      "sepLines": [
+        "Sticks 1–7: cut 114 in + 114 in, drop 12 in  (floor lengthwise)",
+        "Sticks 8–18: cut 138 in, drop 102 in  (floor widthwise)"
+      ],
+      "sepSticks": 18,
+      "straightEW": 0,
+      "straightNS": 0,
+      "ties": 143,
+      "totalLf": 250,
+      "totalSticks": 18,
+      "vertLen": 6,
+      "vertSticks": 0,
+      "weight": 167
+    },
+    "snap": {
+      "colsL": [],
+      "colsW": [],
+      "edge": 8,
+      "label": "6 in wall snap ties",
+      "nColsL": 0,
+      "nColsW": 0,
+      "nRows": 0,
+      "order": 0,
+      "perL": 0,
+      "perW": 0,
+      "rows": [],
+      "space": 16,
+      "total": 0
+    },
+    "yards": {
+      "floorCuFt": 50,
+      "floorYd": 1.85185185,
+      "orderYd": 2.25,
+      "totalCuFt": 50,
+      "totalYd": 1.85185185,
+      "wallCuFt": 0,
+      "wallYd": 0,
+      "waste": 10,
+      "withWaste": 2.03703704
+    }
+  },
+  "walls-only": {
+    "cost": {
+      "cBrd": null,
+      "cConc": null,
+      "cCons": 120.28071429,
+      "cPly": null,
+      "cReb": null,
+      "cons": {
+        "bondArea": 17,
+        "bondCost": 22.16071429,
+        "bondCov": 80,
+        "bondGal": 3.5,
+        "bondPrice": 365,
+        "bondUnits": 1,
+        "consRate": 0.14,
+        "consTotal": 120.28071429,
+        "contact": 544,
+        "edgeContact": 0,
+        "faceIn": 256,
+        "faceOut": 288,
+        "gal": 0.2125,
+        "jointArea": 17,
+        "jointPeri": 34,
+        "liftH": 4,
+        "lifts": 2,
+        "nJoints": 1,
+        "perContact": 0.22110425,
+        "perGal": 104.28571429,
+        "perSlab": 0,
+        "rateCost": 76.16,
+        "screwBox": 21.96,
+        "screwCost": 21.96,
+        "slabTop": 0
+      },
+      "grand": null,
+      "hasCost": false
+    },
+    "floorForms": {
+      "boardsToBuy": 0,
+      "cutList": [],
+      "formStock": "auto",
+      "lumberLf": 0,
+      "mix": "",
+      "planLines": [],
+      "warnings": []
+    },
+    "geom": {
+      "inL": 8,
+      "inW": 8,
+      "needsSize": false,
+      "outerL": 9,
+      "outerW": 9,
+      "wallH": 8,
+      "wallT": 6,
+      "wallsReady": true
+    },
+    "panels": {
+      "faces": [
+        {
+          "fillers": [],
+          "fullRows": 1,
+          "group": "inside",
+          "id": "inL",
+          "leftoverH": 0,
+          "nFull": 2,
+          "name": "Inside length walls",
+          "qty": 2,
+          "width": 96
+        },
+        {
+          "fillers": [],
+          "fullRows": 1,
+          "group": "inside",
+          "id": "inW",
+          "leftoverH": 0,
+          "nFull": 2,
+          "name": "Inside width walls",
+          "qty": 2,
+          "width": 96
+        },
+        {
+          "fillers": [
+            13.5
+          ],
+          "fullRows": 1,
+          "group": "outside",
+          "id": "outOverlap",
+          "leftoverH": 0,
+          "nFull": 2,
+          "name": "Outside length walls (overlap the ends)",
+          "qty": 2,
+          "width": 109.5
+        },
+        {
+          "fillers": [
+            12
+          ],
+          "fullRows": 1,
+          "group": "outside",
+          "id": "outButt",
+          "leftoverH": 0,
+          "nFull": 2,
+          "name": "Outside width walls",
+          "qty": 2,
+          "width": 108
+        }
+      ],
+      "fillerNote": "Filler rips: 2 @ 12 in + 2 @ 13.5 in (2 distinct widths).",
+      "fullRows": 1,
+      "leftoverH": 0,
+      "panelH": 96,
+      "panelW": 48
+    },
+    "plywood": {
+      "buyPlywood": false,
+      "fullSheets": 16,
+      "plyBuy0": 18,
+      "plyIn": 8,
+      "plyN": 0,
+      "plyOut": 9,
+      "ripSheets": 2,
+      "sheets": 18,
+      "stripSheets": 0
+    },
+    "rebar": {
+      "altNote": "Mixing types on the same stick does not reduce the count below 30 (packing each type separately uses the same number). Offcuts shorter than the next bar are leftover.",
+      "barLenL": 0,
+      "barLenW": 0,
+      "barSize": "#4",
+      "courses": [
+        {
+          "dir": "cw",
+          "height": 3,
+          "n": 1
+        },
+        {
+          "dir": "ccw",
+          "height": 21,
+          "n": 2
+        },
+        {
+          "dir": "cw",
+          "height": 39,
+          "n": 3
+        },
+        {
+          "dir": "ccw",
+          "height": 57,
+          "n": 4
+        },
+        {
+          "dir": "cw",
+          "height": 75,
+          "n": 5
+        },
+        {
+          "dir": "ccw",
+          "height": 93,
+          "n": 6
+        }
+      ],
+      "cutEW": 120,
+      "cutLines": [
+        "18 sticks: 102 + 102 + (36 drop)  (vertical + vertical)",
+        "12 sticks: 120 + 120 + (0 drop)  (horizontal + horizontal)"
+      ],
+      "cutNS": 120,
+      "floorBars": 0,
+      "floorLf": 0,
+      "floorSticks": 0,
+      "horizN": 6,
+      "horizSticks": 12,
+      "nH": 24,
+      "nH_EW": 12,
+      "nH_NS": 12,
+      "nL": 0,
+      "nLwall": 9,
+      "nV": 36,
+      "nW": 0,
+      "nWwall": 9,
+      "savedSticks": 0,
+      "sepLines": [
+        "Sticks 1–18: cut 102 in + 102 in, drop 36 in  (verticals)",
+        "Sticks 19–30: cut 120 in + 120 in, drop 0 in  (horizontals)"
+      ],
+      "sepSticks": 30,
+      "straightEW": 102,
+      "straightNS": 102,
+      "ties": 0,
+      "totalLf": 546,
+      "totalSticks": 30,
+      "vertLen": 102,
+      "vertSticks": 18,
+      "weight": 364.728
+    },
+    "snap": {
+      "colsL": [
+        8,
+        24,
+        40,
+        56,
+        72,
+        88
+      ],
+      "colsW": [
+        8,
+        24,
+        40,
+        56,
+        72,
+        88
+      ],
+      "edge": 8,
+      "label": "6 in wall snap ties",
+      "nColsL": 6,
+      "nColsW": 6,
+      "nRows": 6,
+      "order": 144,
+      "perL": 36,
+      "perW": 36,
+      "rows": [
+        8,
+        24,
+        40,
+        56,
+        72,
+        88
+      ],
+      "space": 16,
+      "total": 144
+    },
+    "yards": {
+      "floorCuFt": 0,
+      "floorYd": 0,
+      "orderYd": 5.75,
+      "totalCuFt": 136,
+      "totalYd": 5.03703704,
+      "wallCuFt": 136,
+      "wallYd": 5.03703704,
+      "waste": 10,
+      "withWaste": 5.54074074
+    }
+  },
+  "rectangle-and-rebar": {
+    "cost": {
+      "cBrd": null,
+      "cConc": null,
+      "cCons": 338.78920635,
+      "cPly": null,
+      "cReb": null,
+      "cons": {
+        "bondArea": 166.22222222,
+        "bondCost": 216.68253968,
+        "bondCov": 80,
+        "bondGal": 3.5,
+        "bondPrice": 365,
+        "bondUnits": 1,
+        "consRate": 0.14,
+        "consTotal": 338.78920635,
+        "contact": 715.33333333,
+        "edgeContact": 22,
+        "faceIn": 320,
+        "faceOut": 373.33333333,
+        "gal": 2.07777778,
+        "jointArea": 23.11111111,
+        "jointPeri": 34.66666667,
+        "liftH": 4,
+        "lifts": 3,
+        "nJoints": 2,
+        "perContact": 0.47361026,
+        "perGal": 104.28571429,
+        "perSlab": 2.82324339,
+        "rateCost": 100.14666667,
+        "screwBox": 21.96,
+        "screwCost": 21.96,
+        "slabTop": 120
+      },
+      "grand": null,
+      "hasCost": false
+    },
+    "floorForms": {
+      "boardsToBuy": 4,
+      "cutList": [
+        {
+          "len": 147,
+          "name": "Length sides (overlap the ends)",
+          "qty": 2
+        },
+        {
+          "len": 120,
+          "name": "Width sides",
+          "qty": 2
+        }
+      ],
+      "formStock": "auto",
+      "lumberLf": 48,
+      "mix": "2 × 10 ft + 2 × 14 ft",
+      "planLines": [
+        "Boards 1–2 (14 ft): cut 147 in, drop 21 in",
+        "Boards 3–4 (10 ft): cut 120 in, drop 0 in"
+      ],
+      "warnings": []
+    },
+    "geom": {
+      "inL": 9,
+      "inW": 7,
+      "needsSize": false,
+      "outerL": 10.33333333,
+      "outerW": 8.33333333,
+      "wallH": 10,
+      "wallT": 8,
+      "wallsReady": true
+    },
+    "panels": {
+      "faces": [
+        {
+          "fillers": [
+            36,
+            36,
+            36
+          ],
+          "fullRows": 1,
+          "group": "inside",
+          "id": "inL",
+          "leftoverH": 24,
+          "nFull": 0,
+          "name": "Inside length walls",
+          "qty": 2,
+          "width": 108
+        },
+        {
+          "fillers": [
+            36
+          ],
+          "fullRows": 1,
+          "group": "inside",
+          "id": "inW",
+          "leftoverH": 24,
+          "nFull": 1,
+          "name": "Inside width walls",
+          "qty": 2,
+          "width": 84
+        },
+        {
+          "fillers": [
+            29.5
+          ],
+          "fullRows": 1,
+          "group": "outside",
+          "id": "outOverlap",
+          "leftoverH": 24,
+          "nFull": 2,
+          "name": "Outside length walls (overlap the ends)",
+          "qty": 2,
+          "width": 125.5
+        },
+        {
+          "fillers": [
+            4
+          ],
+          "fullRows": 1,
+          "group": "outside",
+          "id": "outButt",
+          "leftoverH": 24,
+          "nFull": 2,
+          "name": "Outside width walls",
+          "qty": 2,
+          "width": 100
+        }
+      ],
+      "fillerNote": "Using 2 @ 4 in + 2 @ 29.5 in + 8 @ 36 in fillers (3 distinct widths instead of 4). Same-width fillers can be reused across faces.",
+      "fullRows": 1,
+      "leftoverH": 24,
+      "panelH": 96,
+      "panelW": 48
+    },
+    "plywood": {
+      "buyPlywood": false,
+      "fullSheets": 10,
+      "plyBuy0": 25,
+      "plyIn": 10,
+      "plyN": 0,
+      "plyOut": 12,
+      "ripSheets": 10,
+      "sheets": 27,
+      "stripSheets": 7
+    },
+    "rebar": {
+      "altNote": "Mixing types on the same stick does not reduce the count below 55 (packing each type separately uses the same number). Offcuts shorter than the next bar are leftover.",
+      "barLenL": 140,
+      "barLenW": 116,
+      "barSize": "#5",
+      "courses": [
+        {
+          "dir": "cw",
+          "height": 2,
+          "n": 1
+        },
+        {
+          "dir": "ccw",
+          "height": 31,
+          "n": 2
+        },
+        {
+          "dir": "cw",
+          "height": 60,
+          "n": 3
+        },
+        {
+          "dir": "ccw",
+          "height": 89,
+          "n": 4
+        },
+        {
+          "dir": "cw",
+          "height": 118,
+          "n": 5
+        }
+      ],
+      "cutEW": 144,
+      "cutLines": [
+        "26 sticks: 126 + (114 drop)  (vertical)",
+        "10 sticks: 144 + (96 drop)  (horizontal E/W)",
+        "9 sticks: 140 + (100 drop)  (floor lengthwise)",
+        "5 sticks: 120 + 120 + (0 drop)  (horizontal N/S + horizontal N/S)",
+        "5 sticks: 116 + 116 + (8 drop)  (floor widthwise + floor widthwise)"
+      ],
+      "cutNS": 120,
+      "floorBars": 19,
+      "floorLf": 201.66666667,
+      "floorSticks": 14,
+      "horizN": 5,
+      "horizSticks": 15,
+      "nH": 20,
+      "nH_EW": 10,
+      "nH_NS": 10,
+      "nL": 9,
+      "nLwall": 7,
+      "nV": 26,
+      "nW": 10,
+      "nWwall": 6,
+      "savedSticks": 0,
+      "sepLines": [
+        "Sticks 1–9: cut 140 in, drop 100 in  (floor lengthwise)",
+        "Sticks 10–14: cut 116 in + 116 in, drop 8 in  (floor widthwise)",
+        "Sticks 15–40: cut 126 in, drop 114 in  (verticals)",
+        "Sticks 41–45: cut 120 in + 120 in, drop 0 in  (horizontals N/S)",
+        "Sticks 46–55: cut 144 in, drop 96 in  (horizontals E/W)"
+      ],
+      "sepSticks": 55,
+      "straightEW": 120,
+      "straightNS": 96,
+      "ties": 90,
+      "totalLf": 694.66666667,
+      "totalSticks": 55,
+      "vertLen": 126,
+      "vertSticks": 26,
+      "weight": 724.53733333
+    },
+    "snap": {
+      "colsL": [
+        8,
+        24,
+        40,
+        56,
+        72,
+        88
+      ],
+      "colsW": [
+        8,
+        24,
+        40,
+        56,
+        72
+      ],
+      "edge": 8,
+      "label": "8 in wall snap ties",
+      "nColsL": 6,
+      "nColsW": 5,
+      "nRows": 7,
+      "order": 154,
+      "perL": 42,
+      "perW": 35,
+      "rows": [
+        8,
+        24,
+        40,
+        56,
+        72,
+        88,
+        104
+      ],
+      "space": 16,
+      "total": 154
+    },
+    "yards": {
+      "floorCuFt": 60,
+      "floorYd": 2.22222222,
+      "orderYd": 11.5,
+      "totalCuFt": 291.11111111,
+      "totalYd": 10.781893,
+      "wallCuFt": 231.11111111,
+      "wallYd": 8.55967078,
+      "waste": 5,
+      "withWaste": 11.32098765
+    }
+  },
+  "prices-and-plywood": {
+    "cost": {
+      "cBrd": 36,
+      "cConc": 1035,
+      "cCons": 182.815,
+      "cPly": 672,
+      "cReb": 490,
+      "cons": {
+        "bondArea": 77,
+        "bondCost": 100.375,
+        "bondCov": 80,
+        "bondGal": 3.5,
+        "bondPrice": 365,
+        "bondUnits": 1,
+        "consRate": 0.14,
+        "consTotal": 182.815,
+        "contact": 432,
+        "edgeContact": 16,
+        "faceIn": 192,
+        "faceOut": 224,
+        "gal": 0.9625,
+        "jointArea": 13,
+        "jointPeri": 26,
+        "liftH": 4,
+        "lifts": 2,
+        "nJoints": 1,
+        "perContact": 0.42318287,
+        "perGal": 104.28571429,
+        "perSlab": 2.85648438,
+        "rateCost": 60.48,
+        "screwBox": 21.96,
+        "screwCost": 21.96,
+        "slabTop": 64
+      },
+      "grand": 2415.815,
+      "hasCost": true
+    },
+    "floorForms": {
+      "boardsToBuy": 4,
+      "cutList": [
+        {
+          "len": 99,
+          "name": "Length sides (overlap the ends)",
+          "qty": 2
+        },
+        {
+          "len": 96,
+          "name": "Width sides",
+          "qty": 2
+        }
+      ],
+      "formStock": "auto",
+      "lumberLf": 36,
+      "mix": "2 × 8 ft + 2 × 10 ft",
+      "planLines": [
+        "Boards 1–2 (10 ft): cut 99 in, drop 21 in",
+        "Boards 3–4 (8 ft): cut 96 in, drop 0 in"
+      ],
+      "warnings": []
+    },
+    "geom": {
+      "inL": 6,
+      "inW": 6,
+      "needsSize": false,
+      "outerL": 7,
+      "outerW": 7,
+      "wallH": 8,
+      "wallT": 6,
+      "wallsReady": true
+    },
+    "panels": {
+      "faces": [
+        {
+          "fillers": [
+            36,
+            36
+          ],
+          "fullRows": 1,
+          "group": "inside",
+          "id": "inL",
+          "leftoverH": 0,
+          "nFull": 0,
+          "name": "Inside length walls",
+          "qty": 2,
+          "width": 72
+        },
+        {
+          "fillers": [
+            36,
+            36
+          ],
+          "fullRows": 1,
+          "group": "inside",
+          "id": "inW",
+          "leftoverH": 0,
+          "nFull": 0,
+          "name": "Inside width walls",
+          "qty": 2,
+          "width": 72
+        },
+        {
+          "fillers": [
+            37.5
+          ],
+          "fullRows": 1,
+          "group": "outside",
+          "id": "outOverlap",
+          "leftoverH": 0,
+          "nFull": 1,
+          "name": "Outside length walls (overlap the ends)",
+          "qty": 2,
+          "width": 85.5
+        },
+        {
+          "fillers": [
+            36
+          ],
+          "fullRows": 1,
+          "group": "outside",
+          "id": "outButt",
+          "leftoverH": 0,
+          "nFull": 1,
+          "name": "Outside width walls",
+          "qty": 2,
+          "width": 84
+        }
+      ],
+      "fillerNote": "Using 10 @ 36 in + 2 @ 37.5 in fillers (2 distinct widths instead of 3). Same-width fillers can be reused across faces.",
+      "fullRows": 1,
+      "leftoverH": 0,
+      "panelH": 96,
+      "panelW": 48
+    },
+    "plywood": {
+      "buyPlywood": true,
+      "fullSheets": 4,
+      "plyBuy0": 16,
+      "plyIn": 6,
+      "plyN": 16,
+      "plyOut": 7,
+      "ripSheets": 12,
+      "sheets": 16,
+      "stripSheets": 0
+    },
+    "rebar": {
+      "altNote": "Mixing types on the same stick does not reduce the count below 35 (packing each type separately uses the same number). Offcuts shorter than the next bar are leftover.",
+      "barLenL": 90,
+      "barLenW": 90,
+      "barSize": "#4",
+      "courses": [
+        {
+          "dir": "cw",
+          "height": 3,
+          "n": 1
+        },
+        {
+          "dir": "ccw",
+          "height": 21,
+          "n": 2
+        },
+        {
+          "dir": "cw",
+          "height": 39,
+          "n": 3
+        },
+        {
+          "dir": "ccw",
+          "height": 57,
+          "n": 4
+        },
+        {
+          "dir": "cw",
+          "height": 75,
+          "n": 5
+        },
+        {
+          "dir": "ccw",
+          "height": 93,
+          "n": 6
+        }
+      ],
+      "cutEW": 96,
+      "cutLines": [
+        "14 sticks: 102 + 102 + (36 drop)  (vertical + vertical)",
+        "12 sticks: 96 + 96 + (48 drop)  (horizontal + horizontal)",
+        "9 sticks: 90 + 90 + (60 drop)  (floor + floor)"
+      ],
+      "cutNS": 96,
+      "floorBars": 18,
+      "floorLf": 135,
+      "floorSticks": 9,
+      "horizN": 6,
+      "horizSticks": 12,
+      "nH": 24,
+      "nH_EW": 12,
+      "nH_NS": 12,
+      "nL": 9,
+      "nLwall": 7,
+      "nV": 28,
+      "nW": 9,
+      "nWwall": 7,
+      "savedSticks": 0,
+      "sepLines": [
+        "Sticks 1–9: cut 90 in + 90 in, drop 60 in  (floor)",
+        "Sticks 10–23: cut 102 in + 102 in, drop 36 in  (verticals)",
+        "Sticks 24–35: cut 96 in + 96 in, drop 48 in  (horizontals)"
+      ],
+      "sepSticks": 35,
+      "straightEW": 78,
+      "straightNS": 78,
+      "ties": 81,
+      "totalLf": 565,
+      "totalSticks": 35,
+      "vertLen": 102,
+      "vertSticks": 14,
+      "weight": 377.42
+    },
+    "snap": {
+      "colsL": [
+        8,
+        24,
+        40,
+        56
+      ],
+      "colsW": [
+        8,
+        24,
+        40,
+        56
+      ],
+      "edge": 8,
+      "label": "6 in wall snap ties",
+      "nColsL": 4,
+      "nColsW": 4,
+      "nRows": 6,
+      "order": 96,
+      "perL": 24,
+      "perW": 24,
+      "rows": [
+        8,
+        24,
+        40,
+        56,
+        72,
+        88
+      ],
+      "space": 16,
+      "total": 96
+    },
+    "yards": {
+      "floorCuFt": 32,
+      "floorYd": 1.18518519,
+      "orderYd": 5.75,
+      "totalCuFt": 136,
+      "totalYd": 5.03703704,
+      "wallCuFt": 104,
+      "wallYd": 3.85185185,
+      "waste": 10,
+      "withWaste": 5.54074074
+    }
+  },
+  "forced-stock-and-ties": {
+    "cost": {
+      "cBrd": null,
+      "cConc": null,
+      "cCons": 373.85587302,
+      "cPly": null,
+      "cReb": null,
+      "cons": {
+        "bondArea": 184.88888889,
+        "bondCost": 241.01587302,
+        "bondCov": 80,
+        "bondGal": 3.5,
+        "bondPrice": 365,
+        "bondUnits": 1,
+        "consRate": 0.14,
+        "consTotal": 373.85587302,
+        "contact": 792,
+        "edgeContact": 24,
+        "faceIn": 360,
+        "faceOut": 408,
+        "gal": 2.31111111,
+        "jointArea": 28.44444444,
+        "jointPeri": 42.66666667,
+        "liftH": 4,
+        "lifts": 3,
+        "nJoints": 2,
+        "perContact": 0.47204024,
+        "perGal": 104.28571429,
+        "perSlab": 2.92074901,
+        "rateCost": 110.88,
+        "screwBox": 21.96,
+        "screwCost": 21.96,
+        "slabTop": 128
+      },
+      "grand": null,
+      "hasCost": false
+    },
+    "floorForms": {
+      "boardsToBuy": 5,
+      "cutList": [
+        {
+          "len": 195,
+          "name": "Length sides (overlap the ends)",
+          "qty": 2,
+          "splice": [
+            144,
+            51
+          ]
+        },
+        {
+          "len": 96,
+          "name": "Width sides",
+          "qty": 2
+        }
+      ],
+      "formStock": 12,
+      "lumberLf": 60,
+      "mix": "5 × 12 ft",
+      "planLines": [
+        "Boards 1–2 (12 ft): cut 144 in, drop 0 in",
+        "Boards 3–4 (12 ft): cut 96 in, drop 48 in",
+        "Board 5 (12 ft): cut 51 in + 51 in, drop 41.88 in"
+      ],
+      "warnings": [
+        "The length sides (overlap the ends) (195 in / 16 ft 3 in) exceed the 12 ft stock. Splice each of the 2 sides: 12 ft 0 in + 4 ft 3 in."
+      ]
+    },
+    "geom": {
+      "inL": 14,
+      "inW": 6,
+      "needsSize": false,
+      "outerL": 15.33333333,
+      "outerW": 7.33333333,
+      "wallH": 9,
+      "wallT": 8,
+      "wallsReady": true
+    },
+    "panels": {
+      "faces": [
+        {
+          "fillers": [
+            24
+          ],
+          "fullRows": 1,
+          "group": "inside",
+          "id": "inL",
+          "leftoverH": 12,
+          "nFull": 3,
+          "name": "Inside length walls",
+          "qty": 2,
+          "width": 168
+        },
+        {
+          "fillers": [
+            24
+          ],
+          "fullRows": 1,
+          "group": "inside",
+          "id": "inW",
+          "leftoverH": 12,
+          "nFull": 1,
+          "name": "Inside width walls",
+          "qty": 2,
+          "width": 72
+        },
+        {
+          "fillers": [
+            41.5
+          ],
+          "fullRows": 1,
+          "group": "outside",
+          "id": "outOverlap",
+          "leftoverH": 12,
+          "nFull": 3,
+          "name": "Outside length walls (overlap the ends)",
+          "qty": 2,
+          "width": 185.5
+        },
+        {
+          "fillers": [
+            40
+          ],
+          "fullRows": 1,
+          "group": "outside",
+          "id": "outButt",
+          "leftoverH": 12,
+          "nFull": 1,
+          "name": "Outside width walls",
+          "qty": 2,
+          "width": 88
+        }
+      ],
+      "fillerNote": "Filler rips: 4 @ 24 in + 2 @ 40 in + 2 @ 41.5 in (3 distinct widths).",
+      "fullRows": 1,
+      "leftoverH": 12,
+      "panelH": 96,
+      "panelW": 48
+    },
+    "plywood": {
+      "buyPlywood": false,
+      "fullSheets": 16,
+      "plyBuy0": 25,
+      "plyIn": 12,
+      "plyN": 0,
+      "plyOut": 13,
+      "ripSheets": 8,
+      "sheets": 28,
+      "stripSheets": 4
+    },
+    "rebar": {
+      "altNote": "Mixing types on the same stick does not reduce the count below 58 (packing each type separately uses the same number). Offcuts shorter than the next bar are leftover.",
+      "barLenL": 186,
+      "barLenW": 90,
+      "barSize": "#4",
+      "courses": [
+        {
+          "dir": "cw",
+          "height": 3,
+          "n": 1
+        },
+        {
+          "dir": "ccw",
+          "height": 23.4,
+          "n": 2
+        },
+        {
+          "dir": "cw",
+          "height": 43.8,
+          "n": 3
+        },
+        {
+          "dir": "ccw",
+          "height": 64.2,
+          "n": 4
+        },
+        {
+          "dir": "cw",
+          "height": 84.6,
+          "n": 5
+        },
+        {
+          "dir": "ccw",
+          "height": 105,
+          "n": 6
+        }
+      ],
+      "cutEW": 196,
+      "cutLines": [
+        "22 sticks: 114 + 114 + (12 drop)  (vertical + vertical)",
+        "12 sticks: 196 + (44 drop)  (horizontal E/W)",
+        "9 sticks: 186 + (54 drop)  (floor lengthwise)",
+        "8 sticks: 90 + 90 + (60 drop)  (floor widthwise + floor widthwise)",
+        "6 sticks: 100 + 100 + (40 drop)  (horizontal N/S + horizontal N/S)",
+        "1 stick: 90 + (150 drop)  (floor widthwise)"
+      ],
+      "cutNS": 100,
+      "floorBars": 26,
+      "floorLf": 267,
+      "floorSticks": 18,
+      "horizN": 6,
+      "horizSticks": 18,
+      "nH": 24,
+      "nH_EW": 12,
+      "nH_NS": 12,
+      "nL": 9,
+      "nLwall": 15,
+      "nV": 44,
+      "nW": 17,
+      "nWwall": 7,
+      "savedSticks": 0,
+      "sepLines": [
+        "Sticks 1–9: cut 186 in, drop 54 in  (floor lengthwise)",
+        "Sticks 10–18: cut 90 in + 90 in, drop 60 in  (floor widthwise)",
+        "Sticks 19–40: cut 114 in + 114 in, drop 12 in  (verticals)",
+        "Sticks 41–46: cut 100 in + 100 in, drop 40 in  (horizontals N/S)",
+        "Sticks 47–58: cut 196 in, drop 44 in  (horizontals E/W)"
+      ],
+      "sepSticks": 58,
+      "straightEW": 178,
+      "straightNS": 82,
+      "ties": 153,
+      "totalLf": 981,
+      "totalSticks": 58,
+      "vertLen": 114,
+      "vertSticks": 22,
+      "weight": 655.308
+    },
+    "snap": {
+      "colsL": [
+        6,
+        18,
+        30,
+        42,
+        54,
+        66,
+        78,
+        90,
+        102,
+        114,
+        126,
+        138,
+        150,
+        162
+      ],
+      "colsW": [
+        6,
+        18,
+        30,
+        42,
+        54,
+        66
+      ],
+      "edge": 6,
+      "label": "8 in wall snap ties",
+      "nColsL": 14,
+      "nColsW": 6,
+      "nRows": 9,
+      "order": 396,
+      "perL": 126,
+      "perW": 54,
+      "rows": [
+        6,
+        18,
+        30,
+        42,
+        54,
+        66,
+        78,
+        90,
+        102
+      ],
+      "space": 12,
+      "total": 360
+    },
+    "yards": {
+      "floorCuFt": 64,
+      "floorYd": 2.37037037,
+      "orderYd": 13.25,
+      "totalCuFt": 320,
+      "totalYd": 11.85185185,
+      "wallCuFt": 256,
+      "wallYd": 9.48148148,
+      "waste": 10,
+      "withWaste": 13.03703704
+    }
+  },
+  "horizontal-panels": {
+    "cost": {
+      "cBrd": null,
+      "cConc": null,
+      "cCons": 404.25714286,
+      "cPly": null,
+      "cReb": null,
+      "cons": {
+        "bondArea": 240,
+        "bondCost": 312.85714286,
+        "bondCov": 80,
+        "bondGal": 3.5,
+        "bondPrice": 365,
+        "bondUnits": 1,
+        "consRate": 0.14,
+        "consTotal": 404.25714286,
+        "contact": 496,
+        "edgeContact": 32,
+        "faceIn": 224,
+        "faceOut": 240,
+        "gal": 3,
+        "jointArea": 29,
+        "jointPeri": 58,
+        "liftH": 4,
+        "lifts": 1,
+        "nJoints": 0,
+        "perContact": 0.81503456,
+        "perGal": 104.28571429,
+        "perSlab": 1.68440476,
+        "rateCost": 69.44,
+        "screwBox": 21.96,
+        "screwCost": 21.96,
+        "slabTop": 240
+      },
+      "grand": null,
+      "hasCost": false
+    },
+    "floorForms": {
+      "boardsToBuy": 5,
+      "cutList": [
+        {
+          "len": 243,
+          "name": "Length sides (overlap the ends)",
+          "qty": 2,
+          "splice": [
+            192,
+            51
+          ]
+        },
+        {
+          "len": 144,
+          "name": "Width sides",
+          "qty": 2
+        }
+      ],
+      "formStock": "auto",
+      "lumberLf": 66,
+      "mix": "1 × 10 ft + 2 × 12 ft + 2 × 16 ft",
+      "planLines": [
+        "Boards 1–2 (16 ft): cut 192 in, drop 0 in",
+        "Boards 3–4 (12 ft): cut 144 in, drop 0 in",
+        "Board 5 (10 ft): cut 51 in + 51 in, drop 17.88 in"
+      ],
+      "warnings": [
+        "The length sides (overlap the ends) (243 in / 20 ft 3 in) exceed the longest available 16 ft stock. Splice each of the 2 sides: 16 ft 0 in + 4 ft 3 in."
+      ]
+    },
+    "geom": {
+      "inL": 18,
+      "inW": 10,
+      "needsSize": false,
+      "outerL": 19,
+      "outerW": 11,
+      "wallH": 4,
+      "wallT": 6,
+      "wallsReady": true
+    },
+    "panels": {
+      "faces": [
+        {
+          "fillers": [
+            12,
+            12
+          ],
+          "fullRows": 1,
+          "group": "inside",
+          "id": "inL",
+          "leftoverH": 0,
+          "nFull": 2,
+          "name": "Inside length walls",
+          "qty": 2,
+          "width": 216
+        },
+        {
+          "fillers": [
+            12,
+            12
+          ],
+          "fullRows": 1,
+          "group": "inside",
+          "id": "inW",
+          "leftoverH": 0,
+          "nFull": 1,
+          "name": "Inside width walls",
+          "qty": 2,
+          "width": 120
+        },
+        {
+          "fillers": [
+            37.5
+          ],
+          "fullRows": 1,
+          "group": "outside",
+          "id": "outOverlap",
+          "leftoverH": 0,
+          "nFull": 2,
+          "name": "Outside length walls (overlap the ends)",
+          "qty": 2,
+          "width": 229.5
+        },
+        {
+          "fillers": [
+            12,
+            12,
+            12
+          ],
+          "fullRows": 1,
+          "group": "outside",
+          "id": "outButt",
+          "leftoverH": 0,
+          "nFull": 1,
+          "name": "Outside width walls",
+          "qty": 2,
+          "width": 132
+        }
+      ],
+      "fillerNote": "Using 14 @ 12 in + 2 @ 37.5 in fillers (2 distinct widths instead of 3). Same-width fillers can be reused across faces.",
+      "fullRows": 1,
+      "leftoverH": 0,
+      "panelH": 48,
+      "panelW": 96
+    },
+    "plywood": {
+      "buyPlywood": false,
+      "fullSheets": 12,
+      "plyBuy0": 15,
+      "plyIn": 7,
+      "plyN": 0,
+      "plyOut": 8,
+      "ripSheets": 3,
+      "sheets": 15,
+      "stripSheets": 0
+    },
+    "rebar": {
+      "altNote": "Mixing all bar types on the same sticks saves 8 stick(s) versus cutting each type separately (73).",
+      "barLenL": 234,
+      "barLenW": 138,
+      "barSize": "#4",
+      "courses": [
+        {
+          "dir": "cw",
+          "height": 3,
+          "n": 1
+        },
+        {
+          "dir": "ccw",
+          "height": 11.4,
+          "n": 2
+        },
+        {
+          "dir": "cw",
+          "height": 19.8,
+          "n": 3
+        },
+        {
+          "dir": "ccw",
+          "height": 28.2,
+          "n": 4
+        },
+        {
+          "dir": "cw",
+          "height": 36.6,
+          "n": 5
+        },
+        {
+          "dir": "ccw",
+          "height": 45,
+          "n": 6
+        }
+      ],
+      "cutEW": 240,
+      "cutLines": [
+        "21 sticks: 138 + 54 + (48 drop)  (floor widthwise + vertical)",
+        "13 sticks: 234 + (6 drop)  (floor lengthwise)",
+        "12 sticks: 240 + (0 drop)  (horizontal E/W)",
+        "12 sticks: 144 + 54 + (42 drop)  (horizontal N/S + vertical)",
+        "6 sticks: 54 + 54 + 54 + 54 + (24 drop)  (vertical + vertical + vertical + vertical)",
+        "1 stick: 54 + 54 + 54 + (78 drop)  (vertical + vertical + vertical)"
+      ],
+      "cutNS": 144,
+      "floorBars": 34,
+      "floorLf": 495,
+      "floorSticks": 34,
+      "horizN": 6,
+      "horizSticks": 24,
+      "nH": 24,
+      "nH_EW": 12,
+      "nH_NS": 12,
+      "nL": 13,
+      "nLwall": 19,
+      "nV": 60,
+      "nW": 21,
+      "nWwall": 11,
+      "savedSticks": 8,
+      "sepLines": [
+        "Sticks 1–13: cut 234 in, drop 6 in  (floor lengthwise)",
+        "Sticks 14–34: cut 138 in, drop 102 in  (floor widthwise)",
+        "Sticks 35–49: cut 54 in + 54 in + 54 in + 54 in, drop 24 in  (verticals)",
+        "Sticks 50–61: cut 144 in, drop 96 in  (horizontals N/S)",
+        "Sticks 62–73: cut 240 in, drop 0 in  (horizontals E/W)"
+      ],
+      "sepSticks": 73,
+      "straightEW": 222,
+      "straightNS": 126,
+      "ties": 273,
+      "totalLf": 1149,
+      "totalSticks": 65,
+      "vertLen": 54,
+      "vertSticks": 15,
+      "weight": 767.532
+    },
+    "snap": {
+      "colsL": [
+        8,
+        24,
+        40,
+        56,
+        72,
+        88,
+        104,
+        120,
+        136,
+        152,
+        168,
+        184,
+        200
+      ],
+      "colsW": [
+        8,
+        24,
+        40,
+        56,
+        72,
+        88,
+        104
+      ],
+      "edge": 8,
+      "label": "6 in wall snap ties",
+      "nColsL": 13,
+      "nColsW": 7,
+      "nRows": 3,
+      "order": 120,
+      "perL": 39,
+      "perW": 21,
+      "rows": [
+        8,
+        24,
+        40
+      ],
+      "space": 16,
+      "total": 120
+    },
+    "yards": {
+      "floorCuFt": 120,
+      "floorYd": 4.44444444,
+      "orderYd": 9.75,
+      "totalCuFt": 236,
+      "totalYd": 8.74074074,
+      "wallCuFt": 116,
+      "wallYd": 4.2962963,
+      "waste": 10,
+      "withWaste": 9.61481481
+    }
+  },
+  "overrides": {
+    "cost": {
+      "cBrd": null,
+      "cConc": null,
+      "cCons": 150.11071429,
+      "cPly": null,
+      "cReb": null,
+      "cons": {
+        "bondArea": 59,
+        "bondCost": 76.91071429,
+        "bondCov": 80,
+        "bondGal": 3.5,
+        "bondPrice": 365,
+        "bondUnits": 1,
+        "consRate": 0.14,
+        "consTotal": 150.11071429,
+        "contact": 366,
+        "edgeContact": 14,
+        "faceIn": 160,
+        "faceOut": 192,
+        "gal": 0.7375,
+        "jointArea": 11,
+        "jointPeri": 22,
+        "liftH": 4,
+        "lifts": 2,
+        "nJoints": 1,
+        "perContact": 0.41013856,
+        "perGal": 104.28571429,
+        "perSlab": 3.12730655,
+        "rateCost": 51.24,
+        "screwBox": 21.96,
+        "screwCost": 21.96,
+        "slabTop": 48
+      },
+      "grand": null,
+      "hasCost": false
+    },
+    "floorForms": {
+      "boardsToBuy": 2,
+      "cutList": [
+        {
+          "len": 100,
+          "name": "Length sides (overlap the ends)",
+          "qty": 2
+        },
+        {
+          "len": 72,
+          "name": "Width sides",
+          "qty": 2
+        }
+      ],
+      "formStock": "auto",
+      "lumberLf": 32,
+      "mix": "2 × 16 ft",
+      "planLines": [
+        "Boards 1–2 (16 ft): cut 100 in + 72 in, drop 19.88 in"
+      ],
+      "warnings": []
+    },
+    "geom": {
+      "inL": 6,
+      "inW": 4,
+      "needsSize": false,
+      "outerL": 7,
+      "outerW": 5,
+      "wallH": 8,
+      "wallT": 6,
+      "wallsReady": true
+    },
+    "panels": {
+      "faces": [
+        {
+          "fillers": [
+            12,
+            12
+          ],
+          "fullRows": 1,
+          "group": "inside",
+          "id": "inL",
+          "leftoverH": 0,
+          "nFull": 1,
+          "name": "Inside length walls",
+          "qty": 2,
+          "width": 72
+        },
+        {
+          "fillers": [],
+          "fullRows": 1,
+          "group": "inside",
+          "id": "inW",
+          "leftoverH": 0,
+          "nFull": 1,
+          "name": "Inside width walls",
+          "qty": 2,
+          "width": 48
+        },
+        {
+          "fillers": [
+            37.5
+          ],
+          "fullRows": 1,
+          "group": "outside",
+          "id": "outOverlap",
+          "leftoverH": 0,
+          "nFull": 1,
+          "name": "Outside length walls (overlap the ends)",
+          "qty": 2,
+          "width": 85.5
+        },
+        {
+          "fillers": [
+            12
+          ],
+          "fullRows": 1,
+          "group": "outside",
+          "id": "outButt",
+          "leftoverH": 0,
+          "nFull": 1,
+          "name": "Outside width walls",
+          "qty": 2,
+          "width": 60
+        }
+      ],
+      "fillerNote": "Using 6 @ 12 in + 2 @ 37.5 in fillers (2 distinct widths instead of 3). Same-width fillers can be reused across faces.",
+      "fullRows": 1,
+      "leftoverH": 0,
+      "panelH": 96,
+      "panelW": 48
+    },
+    "plywood": {
+      "buyPlywood": false,
+      "fullSheets": 8,
+      "plyBuy0": 12,
+      "plyIn": 5,
+      "plyN": 0,
+      "plyOut": 6,
+      "ripSheets": 4,
+      "sheets": 12,
+      "stripSheets": 0
+    },
+    "rebar": {
+      "altNote": "Mixing all bar types on the same sticks saves 1 stick(s) versus cutting each type separately (29).",
+      "barLenL": 90,
+      "barLenW": 66,
+      "barSize": "#4",
+      "courses": [
+        {
+          "dir": "cw",
+          "height": 3,
+          "n": 1
+        },
+        {
+          "dir": "ccw",
+          "height": 21,
+          "n": 2
+        },
+        {
+          "dir": "cw",
+          "height": 39,
+          "n": 3
+        },
+        {
+          "dir": "ccw",
+          "height": 57,
+          "n": 4
+        },
+        {
+          "dir": "cw",
+          "height": 75,
+          "n": 5
+        },
+        {
+          "dir": "ccw",
+          "height": 93,
+          "n": 6
+        }
+      ],
+      "cutEW": 90,
+      "cutLines": [
+        "12 sticks: 90 + 90 + (60 drop)  (horizontal + horizontal)",
+        "8 sticks: 102 + 102 + (36 drop)  (vertical + vertical)",
+        "4 sticks: 66 + 66 + 102 + (6 drop)  (floor widthwise + floor widthwise + vertical)",
+        "3 sticks: 90 + 90 + (60 drop)  (floor lengthwise + floor lengthwise)",
+        "1 stick: 90 + 66 + (84 drop)  (floor lengthwise + floor widthwise)"
+      ],
+      "cutNS": 90,
+      "floorBars": 16,
+      "floorLf": 102,
+      "floorSticks": 7,
+      "horizN": 6,
+      "horizSticks": 12,
+      "nH": 24,
+      "nH_EW": 12,
+      "nH_NS": 12,
+      "nL": 7,
+      "nLwall": 5,
+      "nV": 20,
+      "nW": 9,
+      "nWwall": 5,
+      "savedSticks": 1,
+      "sepLines": [
+        "Sticks 1–4: cut 90 in + 90 in, drop 60 in  (floor lengthwise)",
+        "Sticks 5–7: cut 66 in + 66 in + 66 in, drop 42 in  (floor widthwise)",
+        "Sticks 8–17: cut 102 in + 102 in, drop 36 in  (verticals)",
+        "Sticks 18–29: cut 90 in + 90 in, drop 60 in  (horizontals)"
+      ],
+      "sepSticks": 29,
+      "straightEW": 78,
+      "straightNS": 54,
+      "ties": 63,
+      "totalLf": 452,
+      "totalSticks": 28,
+      "vertLen": 102,
+      "vertSticks": 10,
+      "weight": 301.936
+    },
+    "snap": {
+      "colsL": [
+        8,
+        24,
+        40,
+        56
+      ],
+      "colsW": [
+        8,
+        24,
+        40
+      ],
+      "edge": 8,
+      "label": "6 in wall snap ties",
+      "nColsL": 4,
+      "nColsW": 3,
+      "nRows": 6,
+      "order": 84,
+      "perL": 24,
+      "perW": 18,
+      "rows": [
+        8,
+        24,
+        40,
+        56,
+        72,
+        88
+      ],
+      "space": 16,
+      "total": 84
+    },
+    "yards": {
+      "floorCuFt": 24,
+      "floorYd": 0.88888889,
+      "orderYd": 4.75,
+      "totalCuFt": 112,
+      "totalYd": 4.14814815,
+      "wallCuFt": 88,
+      "wallYd": 3.25925926,
+      "waste": 10,
+      "withWaste": 4.56296296
+    }
+  }
+}
