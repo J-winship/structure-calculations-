@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#0f2a3d">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta name="app-version" content="12">
+<meta name="app-version" content="13">
 <link rel="apple-touch-icon" id="ati">
 <link rel="manifest" id="mf">
 <style>
@@ -54,6 +54,8 @@ input:not([type=checkbox]):not([type=radio]):focus,select:focus{outline:none;bor
 .svgs figure{margin:0;background:#0f2a3d;border-radius:12px;padding:6px 6px 8px;text-align:center}
 .svgs figcaption{font-size:.75rem;font-weight:700;opacity:.9;margin-top:2px}
 .svgs svg{width:100%;height:auto;display:block}
+.sheetlegend{display:flex;flex-wrap:wrap;gap:6px 12px;margin:2px 0 8px;font-size:.8rem;font-weight:700}
+.sheetlegend i{display:inline-block;width:22px;height:14px;border:1px solid #223;border-radius:2px;margin-right:5px;vertical-align:-2px}
 .clist{margin:8px 0 4px}
 .crow{padding:8px 0;border-top:1px solid #3b6b8c}
 .crow:first-child{border-top:none}
@@ -132,7 +134,7 @@ body.print-open #printOverlay{display:block}
 <h1>Concrete Structure Calc</h1>
 <p class="sub">Floor slab + 4 walls · box / vault</p>
 
-<section class="jobsize" id="jobSize" data-rev="12">
+<section class="jobsize" id="jobSize" data-rev="13">
   <h2>Job size</h2>
   <div class="pair">
     <div><label>Floor length <small>feet</small></label><input id="floorL" type="number" inputmode="decimal" step="any" min="0" value="0"></div>
@@ -1430,7 +1432,68 @@ function svgPlan(r, dir){
 }
 
 
-function svgFace(f, wallHin, panelW){
+const SHEET_FULL = {fill: "#dceaf6", line: "#5c7894", hatch: "hz"};
+const SHEET_CUTS = [
+  {fill: "#f6e4a8", line: "#8a7040", hatch: "diag"},
+  {fill: "#cfcfcf", line: "#4a4a4a", hatch: "vt"},
+  {fill: "#f0c2b6", line: "#8a5048", hatch: "x"},
+  {fill: "#d4c6ee", line: "#5c4880", hatch: "dot"},
+  {fill: "#b7ddd4", line: "#3d6860", hatch: "hz2"},
+  {fill: "#f3d0e4", line: "#7a4060", hatch: "diag2"}
+];
+function buildSheetLegend(faces, panelW){
+  const seen = new Map();
+  function add(w){
+    const k = round2(w);
+    if(!(k > 0.05) || seen.has(k)) return;
+    seen.set(k, {w: k, full: Math.abs(k - round2(panelW)) < 0.051});
+  }
+  (faces || []).forEach(function(f){
+    if((f.nFull || 0) > 0) add(panelW);
+    faceFillers(f).forEach(add);
+  });
+  const items = [...seen.values()].sort(function(a, b){ return (b.full - a.full) || (b.w - a.w); });
+  let fi = 0;
+  return items.map(function(item){
+    const paint = item.full ? SHEET_FULL : SHEET_CUTS[fi++ % SHEET_CUTS.length];
+    return {w: item.w, full: item.full, label: item.w + " in" + (item.full ? " full" : ""), fill: paint.fill, line: paint.line, hatch: paint.hatch};
+  });
+}
+function sheetPaint(legend, width){
+  const k = round2(width);
+  for(let i = 0; i < (legend || []).length; i++){
+    if(Math.abs(legend[i].w - k) < 0.051) return legend[i];
+  }
+  return {w: k, full: false, label: k + " in", fill: "#f4f4f4", line: "#666", hatch: "hz"};
+}
+function sheetPattern(id, paint, step){
+  const sw = step * 0.14;
+  let marks = "";
+  if(paint.hatch === "hz" || paint.hatch === "x" || paint.hatch === "hz2") marks += '<line x1="0" y1="' + (step / 2) + '" x2="' + step + '" y2="' + (step / 2) + '" stroke="' + paint.line + '" stroke-width="' + sw + '"/>';
+  if(paint.hatch === "vt" || paint.hatch === "x") marks += '<line x1="' + (step / 2) + '" y1="0" x2="' + (step / 2) + '" y2="' + step + '" stroke="' + paint.line + '" stroke-width="' + sw + '"/>';
+  if(paint.hatch === "diag" || paint.hatch === "diag2") marks += '<line x1="0" y1="' + step + '" x2="' + step + '" y2="0" stroke="' + paint.line + '" stroke-width="' + sw + '"/>';
+  if(paint.hatch === "diag2") marks += '<line x1="0" y1="' + (step / 2) + '" x2="' + (step / 2) + '" y2="0" stroke="' + paint.line + '" stroke-width="' + (sw * 0.8) + '"/>';
+  if(paint.hatch === "hz2") marks += '<line x1="0" y1="' + (step * 0.2) + '" x2="' + step + '" y2="' + (step * 0.2) + '" stroke="' + paint.line + '" stroke-width="' + (sw * 0.7) + '"/>';
+  if(paint.hatch === "dot") marks += '<circle cx="' + (step / 2) + '" cy="' + (step / 2) + '" r="' + (step * 0.12) + '" fill="' + paint.line + '"/>';
+  return '<pattern id="' + id + '" width="' + step + '" height="' + step + '" patternUnits="userSpaceOnUse"><rect width="' + step + '" height="' + step + '" fill="' + paint.fill + '"/>' + marks + "</pattern>";
+}
+function sheetHatchCss(paint){
+  const c = paint.line;
+  const line = c + " 3px," + c + " 4px";
+  if(paint.hatch === "diag" || paint.hatch === "diag2") return "background-color:" + paint.fill + ";background-image:repeating-linear-gradient(45deg,transparent,transparent 3px," + line + ")";
+  if(paint.hatch === "vt") return "background-color:" + paint.fill + ";background-image:repeating-linear-gradient(90deg,transparent,transparent 3px," + line + ")";
+  if(paint.hatch === "x") return "background-color:" + paint.fill + ";background-image:repeating-linear-gradient(0deg,transparent,transparent 3px," + line + "),repeating-linear-gradient(90deg,transparent,transparent 3px," + line + ")";
+  if(paint.hatch === "dot") return "background-color:" + paint.fill + ";background-image:radial-gradient(" + c + " 1.1px,transparent 1.3px);background-size:5px 5px";
+  return "background-color:" + paint.fill + ";background-image:repeating-linear-gradient(0deg,transparent,transparent 3px," + line + ")";
+}
+function sheetLegendHtml(legend){
+  if(!legend || !legend.length) return "";
+  return '<div class="sheetlegend">' + legend.map(function(s){
+    return '<span><i style="' + sheetHatchCss(s) + '"></i>' + esc(s.label) + "</span>";
+  }).join("") + "</div>";
+}
+let sheetSvgN = 0;
+function svgFace(f, wallHin, panelW, legend){
   const VB_W = 220, VB_H = 160;
   const padL = 30, padR = 8, padT = 10, padB = 24;
   const fw = Math.max(f.width, 1), fh = Math.max(wallHin, 1);
@@ -1440,7 +1503,10 @@ function svgFace(f, wallHin, panelW){
   const leftover = f.leftoverH || 0;
   const fullRows = f.fullRows || 0;
   const split = leftover > 1e-9 && fullRows > 0;
-  let s = `<rect x="${x0}" y="${y0}" width="${W}" height="${H}" fill="#0f2a3d" stroke="#8fb4cc" stroke-width="1.2"/>`;
+  const uid = "sf" + (++sheetSvgN);
+  const pal = legend || buildSheetLegend([f], panelW);
+  let s = "<defs>" + pal.map(function(p){ return sheetPattern(uid + "-" + String(p.w).replace(".", "_"), p, 6); }).join("") + "</defs>";
+  s += `<rect x="${x0}" y="${y0}" width="${W}" height="${H}" fill="#0f2a3d" stroke="#8fb4cc" stroke-width="1.2"/>`;
   const cols = [];
   for(let i = 0; i < f.nFull; i++) cols.push({w: panelW, full: true});
   faceFillers(f).forEach(w => cols.push({w: w, full: false}));
@@ -1448,20 +1514,20 @@ function svgFace(f, wallHin, panelW){
   cols.forEach(c => {
     const cw = c.w * scale;
     const cx = x0 + acc * scale;
-    const fill = c.full ? "#2f80b8" : "#ffcc4d";
-    const fillTop = c.full ? "#3a6f94" : "#e6b43a";
-    const textFill = c.full ? "#fff" : "#0f2a3d";
+    const paint = sheetPaint(pal, c.full ? panelW : c.w);
+    const pid = uid + "-" + String(paint.w).replace(".", "_");
+    const fill = "url(#" + pid + ")";
     if(split){
       const topH = leftover * scale;
-      s += `<rect x="${cx}" y="${y0}" width="${cw}" height="${topH}" fill="${fillTop}" stroke="#0f2a3d" stroke-width="0.8"/>`;
+      s += `<rect x="${cx}" y="${y0}" width="${cw}" height="${topH}" fill="${fill}" stroke="#0f2a3d" stroke-width="0.8"/>`;
       s += `<rect x="${cx}" y="${y0 + topH}" width="${cw}" height="${H - topH}" fill="${fill}" stroke="#0f2a3d" stroke-width="0.8"/>`;
     } else {
       s += `<rect x="${cx}" y="${y0}" width="${cw}" height="${H}" fill="${fill}" stroke="#0f2a3d" stroke-width="0.8"/>`;
     }
     const midX = cx + cw / 2;
     const midY = y0 + (split ? leftover * scale + (H - leftover * scale) / 2 : H / 2);
-    const lab = (Math.round(c.w * 10) / 10) + '"';
-    s += `<text x="${midX.toFixed(1)}" y="${midY.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" fill="${textFill}" font-size="${cw < 26 ? 8 : 10}" font-weight="700">${lab}</text>`;
+    const lab = round2(c.w) + " in";
+    s += `<text x="${midX.toFixed(1)}" y="${midY.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" fill="#102033" font-size="${cw < 26 ? 8 : 10}" font-weight="700">${lab}</text>`;
     acc += c.w;
   });
   s += `<text x="${(x0 + W / 2).toFixed(1)}" y="${(y0 + H + 15).toFixed(1)}" text-anchor="middle" fill="#fff" font-size="10">${round2(f.width)} in · ×${f.qty}</text>`;
@@ -1739,11 +1805,12 @@ function render(r){
       if($("plyBuyWrap")) $("plyBuyWrap").innerHTML = "";
       return;
     }
+    const legend = buildSheetLegend(r.panels.faces, r.panels.panelW);
     const drawFaces = r.wallH > 0;
-    $("faceSvgs").innerHTML = drawFaces ? r.panels.distinct.map(f => {
+    $("faceSvgs").innerHTML = (drawFaces ? sheetLegendHtml(legend) : "") + (drawFaces ? r.panels.distinct.map(f => {
       const cap = (f.caption || f.name) + " · " + layoutLabel(f, r.panels.panelW) + " · ×" + f.qty;
-      return `<figure><svg viewBox="0 0 220 160" aria-label="${cap}">${svgFace(f, r.panels.wallHin, r.panels.panelW)}</svg><figcaption>${cap}</figcaption></figure>`;
-    }).join("") : "";
+      return `<figure><svg viewBox="0 0 220 160" aria-label="${cap}">${svgFace(f, r.panels.wallHin, r.panels.panelW, legend)}</svg><figcaption>${cap}</figcaption></figure>`;
+    }).join("") : "");
     $("faceTable").innerHTML = `<table class="cuttable"><thead><tr><th>Face</th><th>Width</th><th>Layout</th><th>Qty</th></tr></thead><tbody>` +
       r.panels.distinct.map(f => {
         const lay = layoutLabel(f, r.panels.panelW);
@@ -2187,7 +2254,7 @@ function buildPlanSvg(r, p){
   const maxY = Math.max(slabL + 2 * formT, wallY + outerL + ply);
   const modelW = Math.max(maxX - minX, 1);
   const modelH = Math.max(maxY - minY, 1);
-  const titleH = 0.58, footH = 0.82, dimL = 0.52, dimR = 0.66, dimB = 0.86, dimT = 0.12;
+  const titleH = 0.58, footH = 1.08, dimL = 0.52, dimR = 0.66, dimB = 0.86, dimT = 0.12;
   const availW = SHEET_W - dimL - dimR;
   const availH = SHEET_H - titleH - footH - dimB - dimT;
   const SCALES = [
@@ -2227,24 +2294,39 @@ function buildPlanSvg(r, p){
     const wallD = "M " + P(wallX, wallY) + " L " + P(wallX + outerW, wallY) + " L " + P(wallX + outerW, wallY + outerL) + " L " + P(wallX, wallY + outerL) + " Z M " + P(inX, inY) + " L " + P(inX, inY + inLi) + " L " + P(inX + inWi, inY + inLi) + " L " + P(inX + inWi, inY) + " Z";
     parts.push('<path class="wall" fill-rule="evenodd" d="' + wallD + '"/>');
   }
-  function plyRect(x, y, w, h){
+  function plyRect(x, y, w, h, fill){
     if(w < 0.02 || h < 0.02) return;
-    parts.push('<rect class="ply" x="' + X(x).toFixed(3) + '" y="' + Y(y + h).toFixed(3) + '" width="' + (w * k).toFixed(3) + '" height="' + (h * k).toFixed(3) + '"/>');
+    parts.push('<rect class="ply" style="fill:' + fill + '" x="' + X(x).toFixed(3) + '" y="' + Y(y + h).toFixed(3) + '" width="' + (w * k).toFixed(3) + '" height="' + (h * k).toFixed(3) + '"/>');
   }
-  // Outside N/S plywood butts the concrete outside width; E/W sheets overlap the corners by the plywood thickness.
-  plyRect(wallX, wallY - ply, outerW, ply);
-  plyRect(wallX, wallY + outerL, outerW, ply);
-  plyRect(wallX - ply, wallY - ply, ply, outerL + 2 * ply);
-  plyRect(wallX + outerW, wallY - ply, ply, outerL + 2 * ply);
-  // Inside plywood runs the interior face and butts at the corners.
-  plyRect(inX, inY, inWi, ply);
-  plyRect(inX, inY + inLi - ply, inWi, ply);
-  plyRect(inX, inY, ply, inLi);
-  plyRect(inX + inWi - ply, inY, ply, inLi);
-
   const faces = (r.panels && r.panels.faces) || [];
   const panelW = (r.panels && r.panels.panelW) || 48;
+  const sheetLegend = buildSheetLegend(faces, panelW);
+  function pid(st){ return "pln-" + String(st.w).replace(".", "_"); }
+  parts.push("<defs>" + sheetLegend.map(function(st){ return sheetPattern(pid(st), st, 0.08); }).join("") + "</defs>");
+  function plyRun(face, x, y, axis){
+    const pcs = face ? sheetPieces(face, panelW) : [];
+    if(!pcs.length) return false;
+    let acc = 0;
+    pcs.forEach(function(w){
+      const st = sheetPaint(sheetLegend, w);
+      const fill = "url(#" + pid(st) + ")";
+      if(axis === "x") plyRect(x + acc, y, w, ply, fill);
+      else plyRect(x, y + acc, ply, w, fill);
+      acc += w;
+    });
+    return true;
+  }
   function faceById(id){ return faces.find(function(f){ return f.id === id; }); }
+  const southPly = faceById("outButt"), sidePly = faceById("outOverlap"), inNS = faceById("inW"), inEW = faceById("inL");
+  if(!plyRun(southPly, wallX, wallY - ply, "x")) plyRect(wallX, wallY - ply, outerW, ply, "#fff");
+  if(!plyRun(southPly, wallX, wallY + outerL, "x")) plyRect(wallX, wallY + outerL, outerW, ply, "#fff");
+  if(!plyRun(sidePly, wallX - ply, wallY - ply, "y")) plyRect(wallX - ply, wallY - ply, ply, outerL + 2 * ply, "#fff");
+  if(!plyRun(sidePly, wallX + outerW, wallY - ply, "y")) plyRect(wallX + outerW, wallY - ply, ply, outerL + 2 * ply, "#fff");
+  if(!plyRun(inNS, inX, inY, "x")) plyRect(inX, inY, inWi, ply, "#fff");
+  if(!plyRun(inNS, inX, inY + inLi - ply, "x")) plyRect(inX, inY + inLi - ply, inWi, ply, "#fff");
+  if(!plyRun(inEW, inX, inY, "y")) plyRect(inX, inY, ply, inLi, "#fff");
+  if(!plyRun(inEW, inX + inWi - ply, inY, "y")) plyRect(inX + inWi - ply, inY, ply, inLi, "#fff");
+
   function drawSeams(face, along, x0, y0, axis){
     if(!face) return;
     seamStations(sheetPieces(face, panelW)).forEach(function(s){
@@ -2325,18 +2407,24 @@ function buildPlanSvg(r, p){
     parts.push('<text class="dim" font-size="0.075" x="' + (xa - 0.05).toFixed(3) + '" y="' + (dimY + 0.025).toFixed(3) + '" text-anchor="end">' + esc(archInches(tWall)) + "</text>");
   }
 
-  const footY = SHEET_H - footH + 0.16;
+  const footY = SHEET_H - footH + 0.14;
+  sheetLegend.forEach(function(st, i){
+    const lx = 0.12 + (i % 4) * 1.85;
+    const ly = footY + Math.floor(i / 4) * 0.22;
+    parts.push('<rect class="ply" style="fill:url(#' + pid(st) + ')" x="' + lx.toFixed(3) + '" y="' + ly.toFixed(3) + '" width="0.28" height="0.14"/>');
+    parts.push('<text class="legend" font-size="0.075" x="' + (lx + 0.34).toFixed(3) + '" y="' + (ly + 0.11).toFixed(3) + '">' + esc(st.label) + "</text>");
+  });
+  const legendTop = footY + 0.24 + Math.floor(Math.max(sheetLegend.length - 1, 0) / 4) * 0.22;
   const legend = [
     ["form", "2×6 form " + archInches(formT)],
     ["slab", "Slab"],
     ["wall", "Concrete"],
-    ["ply", "Plywood " + archInches(ply)],
     ["seam", "Sheet seam"],
     ["tie", "Snap tie"]
   ];
   legend.forEach(function(item, i){
     const col = i % 3, row = Math.floor(i / 3);
-    const lx = 0.12 + col * 2.35, ly = footY + row * 0.28;
+    const lx = 0.12 + col * 2.35, ly = legendTop + row * 0.26;
     if(item[0] === "seam" || item[0] === "tie"){
       parts.push('<line class="' + item[0] + '" x1="' + lx.toFixed(3) + '" y1="' + (ly + 0.06).toFixed(3) + '" x2="' + (lx + 0.28).toFixed(3) + '" y2="' + (ly + 0.06).toFixed(3) + '"/>');
     } else {
@@ -2365,7 +2453,7 @@ function buildPlanSvg(r, p){
     ".form{fill:#f3e6c8;stroke:#222;stroke-width:0.012}" +
     ".slab{fill:#f7f7f7;stroke:#222;stroke-width:0.014}" +
     ".wall{fill:#d4d4d4;stroke:#111;stroke-width:0.014}" +
-    ".ply{fill:#fff;stroke:#111;stroke-width:0.01}" +
+    ".ply{stroke:#111;stroke-width:0.01}" +
     ".seam{stroke:#111;stroke-width:0.014}" +
     ".tie{stroke:#111;stroke-width:0.03;stroke-linecap:butt}" +
     ".dim,.ext{stroke:#222;stroke-width:0.008;fill:none}" +
@@ -2423,7 +2511,7 @@ bindBuyPlywood($("buyPlywoodTop"));
   x.strokeRect(44, 44, 104, 104); x.strokeRect(62, 62, 68, 68);
   const icon = c.toDataURL("image/png");
   $("ati").href = icon;
-  const start = location.href.split("?")[0] + "?v=12";
+  const start = location.href.split("?")[0] + "?v=13";
   const m = {name: "Concrete Calc", short_name: "Concrete Calc", start_url: start, display: "standalone", background_color: "#0f2a3d", theme_color: "#0f2a3d", icons: [{src: icon, sizes: "192x192", type: "image/png"}]};
   $("mf").href = "data:application/manifest+json," + encodeURIComponent(JSON.stringify(m));
 })();
