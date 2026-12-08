@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#0f2a3d">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta name="app-version" content="17">
+<meta name="app-version" content="18">
 <link rel="apple-touch-icon" id="ati">
 <link rel="manifest" id="mf">
 <style>
@@ -136,7 +136,7 @@ body.print-open #printOverlay{display:block}
 <h1>Concrete Structure Calc</h1>
 <p class="sub">Floor slab + 4 walls · box / vault</p>
 
-<section class="jobsize" id="jobSize" data-rev="17">
+<section class="jobsize" id="jobSize" data-rev="18">
   <h2>Job size</h2>
   <div class="pair">
     <div><label>Floor length <small>feet</small></label><input id="floorL" type="number" inputmode="decimal" step="any" min="0" value="0"></div>
@@ -205,7 +205,7 @@ body.print-open #printOverlay{display:block}
   <div class="note" id="floorFormNote"></div>
 
   <h2 style="margin-top:16px">Wall form panel layout <span>reused with snap ties</span></h2>
-  <p class="sub" style="margin:0 0 8px;font-size:.88rem">Clockwise pinwheel. Every face starts with a full 4 ft sheet at the inside corner, then a full 2 ft piece, and the trim is taken off the far edge of the last piece. A 6 ft inside is 48 in plus 23 1/4 in. Outside adds the butt and lap corners, and the field between them is the same order. A drilled hole stays if about 4 in of wood remains to the cut. Corner pieces are not drilled.</p>
+  <p class="sub" style="margin:0 0 8px;font-size:.88rem">Clockwise pinwheel. Every face starts with a full 4 ft sheet at the inside corner, then a full 2 ft piece, and the trim is taken off the far edge of the last piece. A 6 ft inside is 48 in plus 23 1/4 in. Outside adds the butt and lap corners. Horizontal holes are the same on every board, 12 in or 16 in on center, so the same sheets work inside and outside and on boxes that change in 2 ft steps. A hole stays if about 4 in of wood remains to the cut. Corner pieces are not drilled.</p>
   <div class="faces" id="faceSvgs"></div>
   <div id="faceTable"></div>
   <div id="plyBuyWrap"></div>
@@ -214,7 +214,7 @@ body.print-open #printOverlay{display:block}
   <div id="plyLayout"></div>
 
   <h2 style="margin-top:16px">Snap ties</h2>
-  <p class="sub" style="margin:0 0 8px;font-size:.88rem">The order count is the dots on the sheets, once through the wall. With the full 4 ft sheet at the inside corner, the default columns are 8, 24, 40, and 56 in. A hole stays if about 4 in of wood remains to a cut edge. Rows are 8 in from the bottom and the top, then every 16 in. Corner pieces add no ties. Tie size follows wall thickness.</p>
+  <p class="sub" style="margin:0 0 8px;font-size:.88rem">The order count is the dots on the sheets, once through the wall. Horizontal spacing is chosen with the wall forms (12 in from 6 in off the board edge, or 16 in from 8 in). Rows stay on the edge and spacing below. Corner pieces add no ties. Tie size follows wall thickness.</p>
   <div id="tieWrap"></div>
 </section>
 
@@ -308,12 +308,17 @@ body.print-open #printOverlay{display:block}
   <div><label>Outside corner, butt end <small>inches, measured on the outside</small></label><input id="cornerButt" type="number" inputmode="decimal" step="any" min="0" value="6.5"></div>
   <div><label>Outside corner, lap end <small>inches, measured on the outside</small></label><input id="cornerLap" type="number" inputmode="decimal" step="any" min="0" value="7.25"></div>
 </div>
+<label>Horizontal snap ties <small>same drill inside and outside, boxes in 2 ft steps</small></label>
+<select id="tieHoriz">
+  <option value="12" selected>12 in (6 in from board edge)</option>
+  <option value="16">16 in (8 in from board edge)</option>
+</select>
 <label class="chk"><input id="buyPlywood" type="checkbox"> Buying new plywood</label>
 
 <h2>Snap ties</h2>
 <div class="pair">
-  <div><label>Edge distance <small>inches from form ends, bottom, and top</small></label><input id="tieEdge" type="number" inputmode="decimal" step="any" min="0" value="8"></div>
-  <div><label>Spacing <small>inches on-center, across and up</small></label><input id="tieSpace" type="number" inputmode="decimal" step="any" min="0" value="16"></div>
+  <div><label>Row edge <small>inches from the bottom and the top</small></label><input id="tieEdge" type="number" inputmode="decimal" step="any" min="0" value="8"></div>
+  <div><label>Row spacing <small>inches on-center, up the sheet</small></label><input id="tieSpace" type="number" inputmode="decimal" step="any" min="0" value="16"></div>
 </div>
 <div class="pair">
   <div><label>Spare <small>percent, default 0</small></label><input id="tieSpare" type="number" inputmode="decimal" step="any" min="0" value="0"></div>
@@ -404,7 +409,7 @@ const DEFAULTS = {
   vertSpace: 12, vertOverride: "", vertExtra: 6, vertLen: "", horizN: 6, leg: 18, cover: 3, horizCut: "",
   stick: 20, rebKerf: 0, waste: 10,
   plyW: 4, plyL: 8, plyThick: 0.75, plyOrient: "vertical", buyPlywood: "",
-  cornerButt: 6.5, cornerLap: 7.25,
+  cornerButt: 6.5, cornerLap: 7.25, tieHoriz: "12",
   tieEdge: 8, tieSpace: 16, tieSpare: 0,
   barSize: "#4",
   pYd: "", pStick: "", pBoard: "", pPly: "",
@@ -892,6 +897,9 @@ function sheetsFromCorner(L, panelW){
   if(left > 1e-6) push(left, "rip");
   return pcs;
 }
+function horizDrill(mode){
+  return String(mode) === "16" ? {edge: 8, space: 16, mode: "16"} : {edge: 6, space: 12, mode: "12"};
+}
 function boardHoleLocals(width, edge, space){
   // Keep a drilled hole while about 4 in of wood remains to the far (cut) edge.
   const keep = 4;
@@ -1176,6 +1184,7 @@ function readJob(p){
   const buyPlywood = !!(p.buyPlywood && p.buyPlywood !== "0" && p.buyPlywood !== "false");
   const tieEdge = blank(p.tieEdge) ? 8 : num(p.tieEdge);
   const tieSpace = blank(p.tieSpace) ? 16 : num(p.tieSpace);
+  const tieHoriz = String(p.tieHoriz) === "16" ? "16" : "12";
   const tieSpare = blank(p.tieSpare) ? 0 : num(p.tieSpare);
   const barSize = BAR[p.barSize] ? p.barSize : "#4";
   const lb = BAR[barSize].lb, dia = BAR[barSize].d;
@@ -1183,11 +1192,11 @@ function readJob(p){
   const outerL = wallsReady ? inL + 2 * (wallT / 12) : 0;
   const outerW = wallsReady ? inW + 2 * (wallT / 12) : 0;
   const outerLin = outerL * 12, outerWin = outerW * 12;
-  return {p, floorL, floorW, floorT, boardSize, lumberT, formStockMode, stockList, formH, kerf, formOverlapOverride, formButtOverride, space, clear, wallL, wallW, wallT, wallH, wallsReady, inL, inW, needsSize, vertSpace, vertOverride, vertExtra, vertLen, horizN, leg, cover, stickFt, waste, rebKerf, plyW, plyL, plyThick, plyOrient, buyPlywood, tieEdge, tieSpace, tieSpare, barSize, lb, dia, stickIn, outerL, outerW, outerLin, outerWin, cornerButt, cornerLap};
+  return {p, floorL, floorW, floorT, boardSize, lumberT, formStockMode, stockList, formH, kerf, formOverlapOverride, formButtOverride, space, clear, wallL, wallW, wallT, wallH, wallsReady, inL, inW, needsSize, vertSpace, vertOverride, vertExtra, vertLen, horizN, leg, cover, stickFt, waste, rebKerf, plyW, plyL, plyThick, plyOrient, buyPlywood, tieEdge, tieSpace, tieSpare, barSize, lb, dia, stickIn, outerL, outerW, outerLin, outerWin, cornerButt, cornerLap, tieHoriz};
 }
 function calculate(p){
   const job = readJob(p);
-  const floorL = job.floorL, floorW = job.floorW, floorT = job.floorT, boardSize = job.boardSize, lumberT = job.lumberT, formStockMode = job.formStockMode, stockList = job.stockList, formH = job.formH, kerf = job.kerf, formOverlapOverride = job.formOverlapOverride, formButtOverride = job.formButtOverride, space = job.space, clear = job.clear, wallL = job.wallL, wallW = job.wallW, wallT = job.wallT, wallH = job.wallH, wallsReady = job.wallsReady, inL = job.inL, inW = job.inW, needsSize = job.needsSize, vertSpace = job.vertSpace, vertOverride = job.vertOverride, vertExtra = job.vertExtra, vertLen = job.vertLen, horizN = job.horizN, leg = job.leg, cover = job.cover, stickFt = job.stickFt, waste = job.waste, rebKerf = job.rebKerf, plyW = job.plyW, plyL = job.plyL, plyThick = job.plyThick, plyOrient = job.plyOrient, buyPlywood = job.buyPlywood, tieEdge = job.tieEdge, tieSpace = job.tieSpace, tieSpare = job.tieSpare, barSize = job.barSize, lb = job.lb, dia = job.dia, stickIn = job.stickIn, outerL = job.outerL, outerW = job.outerW, outerLin = job.outerLin, outerWin = job.outerWin, cornerButt = job.cornerButt, cornerLap = job.cornerLap;
+  const floorL = job.floorL, floorW = job.floorW, floorT = job.floorT, boardSize = job.boardSize, lumberT = job.lumberT, formStockMode = job.formStockMode, stockList = job.stockList, formH = job.formH, kerf = job.kerf, formOverlapOverride = job.formOverlapOverride, formButtOverride = job.formButtOverride, space = job.space, clear = job.clear, wallL = job.wallL, wallW = job.wallW, wallT = job.wallT, wallH = job.wallH, wallsReady = job.wallsReady, inL = job.inL, inW = job.inW, needsSize = job.needsSize, vertSpace = job.vertSpace, vertOverride = job.vertOverride, vertExtra = job.vertExtra, vertLen = job.vertLen, horizN = job.horizN, leg = job.leg, cover = job.cover, stickFt = job.stickFt, waste = job.waste, rebKerf = job.rebKerf, plyW = job.plyW, plyL = job.plyL, plyThick = job.plyThick, plyOrient = job.plyOrient, buyPlywood = job.buyPlywood, tieEdge = job.tieEdge, tieSpace = job.tieSpace, tieSpare = job.tieSpare, barSize = job.barSize, lb = job.lb, dia = job.dia, stickIn = job.stickIn, outerL = job.outerL, outerW = job.outerW, outerLin = job.outerLin, outerWin = job.outerWin, cornerButt = job.cornerButt, cornerLap = job.cornerLap, tieHoriz = job.tieHoriz;
 
   const floorCuFt = floorL * floorW * (floorT / 12);
   const wallCuFt = (outerL * outerW - inL * inW) * wallH;
@@ -1327,10 +1336,15 @@ function calculate(p){
   const plyOut = plyArea > 0 ? Math.ceil(formOut / plyArea - 1e-12) : 0;
   const plyN = buyPlywood ? plyBuy.sheets : 0;
   const snap = snapTieLayout({wallH, wallT, inL, inW, tieEdge, tieSpace, tieSpare});
+  const hDrill = horizDrill(tieHoriz);
   const faceInL = panels.faces.find(function(f){ return f.id === "inL"; });
   const faceInW = panels.faces.find(function(f){ return f.id === "inW"; });
-  if(faceInL) snap.colsL = holeStations(faceInL.pieces, tieEdge, tieSpace);
-  if(faceInW) snap.colsW = holeStations(faceInW.pieces, tieEdge, tieSpace);
+  if(faceInL) snap.colsL = holeStations(faceInL.pieces, hDrill.edge, hDrill.space);
+  if(faceInW) snap.colsW = holeStations(faceInW.pieces, hDrill.edge, hDrill.space);
+  snap.hEdge = hDrill.edge;
+  snap.hSpace = hDrill.space;
+  snap.tieHoriz = hDrill.mode;
+  snap.note = "Horizontal holes are " + hDrill.space + " in on center, " + hDrill.edge + " in from each board’s own edge. A 4 ft sheet is drilled at " + boardHoleLocals(48, hDrill.edge, hDrill.space).join(", ") + " in; a 2 ft piece at " + boardHoleLocals(24, hDrill.edge, hDrill.space).join(", ") + " in. Full sheets start at the inside corner, so the same holes line up inside and outside and on boxes that change in 2 ft steps. A hole stays if about 4 in of wood remains to a cut. Vertical rows stay " + round2(tieEdge) + " in from the bottom and top, then every " + round2(tieSpace) + " in. Corner pieces are not drilled. The count is these dots, once through the wall.";
   snap.nColsL = snap.colsL.length;
   snap.nColsW = snap.colsW.length;
   snap.perL = snap.nRows * snap.nColsL;
@@ -2316,8 +2330,8 @@ function buildPlyLayoutSvg(r, p){
   }
   parts.push('<rect class="sheet" x="0" y="0" width="' + SHEET_W + '" height="' + SHEET_H + '"/>');
   parts.push('<text class="title" font-size="0.16" font-weight="700" x="0.12" y="0.22">Plywood layout' + (r.job ? " · " + esc(r.job) : "") + "</text>");
-  const edge = sn.edge == null ? 8 : sn.edge, space = sn.space == null ? 16 : sn.space;
-  function boardLocals(width){ return boardHoleLocals(width, edge, space); }
+  const hEdge = sn.hEdge == null ? 6 : sn.hEdge, hSpace = sn.hSpace == null ? 12 : sn.hSpace;
+  function boardLocals(width){ return boardHoleLocals(width, hEdge, hSpace); }
   function stationsOf(pieces){
     const out = [];
     let s = 0;
@@ -2430,7 +2444,7 @@ function buildPlyLayoutSvg(r, p){
       parts.push('<text font-size="0.05" x="' + Xp(local).toFixed(3) + '" y="' + (ry + rh + 0.1).toFixed(3) + '" text-anchor="middle">' + local + "</text>");
     });
   }
-  template("4 ft sheet · " + edge + " in from its edge, then " + space + " in", 48, 0.42, templateTop, 3.2, 1.95);
+  template("4 ft sheet · " + hEdge + " in from its edge, then " + hSpace + " in", 48, 0.42, templateTop, 3.2, 1.95);
   template("2 ft piece · same drill from its edge", 24, 4.2, templateTop, 1.9, 1.95);
   parts.push('<text font-size="0.062" x="0.12" y="' + (templateTop + 2.08).toFixed(3) + '">Elevations are to scale. Full 4 ft sheets start at 0. A hole stays if about 4 in of wood remains to the cut. Corner pieces are blank. Tie count equals these dots, once through the wall.</text>');
   return '<svg xmlns="http://www.w3.org/2000/svg" width="7.5in" height="10in" viewBox="0 0 7.5 10" role="img" aria-label="Plywood layout drawing" style="print-color-adjust:exact;-webkit-print-color-adjust:exact">' +
@@ -2803,7 +2817,7 @@ bindBuyPlywood($("buyPlywoodTop"));
   x.strokeRect(44, 44, 104, 104); x.strokeRect(62, 62, 68, 68);
   const icon = c.toDataURL("image/png");
   $("ati").href = icon;
-  const start = location.href.split("?")[0] + "?v=17";
+  const start = location.href.split("?")[0] + "?v=18";
   const m = {name: "Concrete Calc", short_name: "Concrete Calc", start_url: start, display: "standalone", background_color: "#0f2a3d", theme_color: "#0f2a3d", icons: [{src: icon, sizes: "192x192", type: "image/png"}]};
   $("mf").href = "data:application/manifest+json," + encodeURIComponent(JSON.stringify(m));
 })();

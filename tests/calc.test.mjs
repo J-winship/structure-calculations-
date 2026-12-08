@@ -150,7 +150,7 @@ test("default old job headline numbers", () => {
   const r = calculate(CASES["default-old-job"]);
   assert.equal(r.orderYd, 5.75);
   assert.equal(r.totalSticks, 35);
-  assert.equal(r.snap.order, 96);
+  assert.equal(r.snap.order, 144);
   assert.equal(r.plyN, 14);
   assert.equal(r.cons.contact, 432);
   assert.equal(r.boardsToBuy, 4);
@@ -179,7 +179,7 @@ test("clockwise pinwheel cuts a 6x6 inside box with a 6.5 in wall", () => {
     assert.equal(f.pieces[3].holes, false);
   }
   assert.equal(r.snap.formL, 72);
-  assert.equal(r.snap.order, 96);
+  assert.equal(r.snap.order, 144);
 });
 
 test("reusable drilled sheets for a 6x6 inside, 6 in wall", () => {
@@ -193,9 +193,12 @@ test("reusable drilled sheets for a 6x6 inside, 6 in wall", () => {
   assert.equal(outside.pieces[0].holes, false);
   assert.equal(outside.pieces[3].holes, false);
   assert.equal(outside.pieces[1].holes, true);
-  assert.deepEqual(r.snap.colsL, [8, 24, 40, 56]);
+  assert.deepEqual(r.snap.colsL, [6, 18, 30, 42, 54, 66]);
   assert.equal(r.snap.nRows, 6);
-  assert.equal(r.snap.order, 96);
+  assert.equal(r.snap.order, 144);
+  const wide = calculate(job({ floorL: 8, floorW: 8, wallL: 6, wallW: 6, wallH: 8, wallT: 6, tieHoriz: "16" }));
+  assert.deepEqual(wide.snap.colsL, [8, 24, 40, 56]);
+  assert.equal(wide.snap.order, 96);
   assert.equal(r.plyN, 14);
   assert.equal(r.plyBuy.fullSheets, 8);
   assert.equal(r.plyBuy.ripSheets, 6);

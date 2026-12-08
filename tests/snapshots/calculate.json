@@ -220,25 +220,29 @@
     },
     "snap": {
       "colsL": [
-        8,
-        24,
-        40,
-        56
+        6,
+        18,
+        30,
+        42,
+        54,
+        66
       ],
       "colsW": [
-        8,
-        24,
-        40,
-        56
+        6,
+        18,
+        30,
+        42,
+        54,
+        66
       ],
       "edge": 8,
       "label": "6 in wall snap ties",
-      "nColsL": 4,
-      "nColsW": 4,
+      "nColsL": 6,
+      "nColsW": 6,
       "nRows": 6,
-      "order": 96,
-      "perL": 24,
-      "perW": 24,
+      "order": 144,
+      "perL": 36,
+      "perW": 36,
       "rows": [
         8,
         24,
@@ -248,7 +252,7 @@
         88
       ],
       "space": 16,
-      "total": 96
+      "total": 144
     },
     "yards": {
       "floorCuFt": 32,
@@ -854,27 +858,33 @@
     },
     "snap": {
       "colsL": [
-        8,
-        24,
-        40,
-        56,
-        80
+        6,
+        18,
+        30,
+        42,
+        54,
+        66,
+        78,
+        90
       ],
       "colsW": [
-        8,
-        24,
-        40,
-        56,
-        80
+        6,
+        18,
+        30,
+        42,
+        54,
+        66,
+        78,
+        90
       ],
       "edge": 8,
       "label": "6 in wall snap ties",
-      "nColsL": 5,
-      "nColsW": 5,
+      "nColsL": 8,
+      "nColsW": 8,
       "nRows": 6,
-      "order": 120,
-      "perL": 30,
-      "perW": 30,
+      "order": 192,
+      "perL": 48,
+      "perW": 48,
       "rows": [
         8,
         24,
@@ -884,7 +894,7 @@
         88
       ],
       "space": 16,
-      "total": 120
+      "total": 192
     },
     "yards": {
       "floorCuFt": 0,
@@ -1120,27 +1130,33 @@
     },
     "snap": {
       "colsL": [
-        8,
-        24,
-        40,
-        56,
-        72,
-        88
+        6,
+        18,
+        30,
+        42,
+        54,
+        66,
+        78,
+        90,
+        102
       ],
       "colsW": [
-        8,
-        24,
-        40,
-        56
+        6,
+        18,
+        30,
+        42,
+        54,
+        66,
+        78
       ],
       "edge": 8,
       "label": "8 in wall snap ties",
-      "nColsL": 6,
-      "nColsW": 4,
+      "nColsL": 9,
+      "nColsW": 7,
       "nRows": 7,
-      "order": 140,
-      "perL": 42,
-      "perW": 28,
+      "order": 224,
+      "perL": 63,
+      "perW": 49,
       "rows": [
         8,
         24,
@@ -1151,7 +1167,7 @@
         104
       ],
       "space": 16,
-      "total": 140
+      "total": 224
     },
     "yards": {
       "floorCuFt": 60,
@@ -1386,25 +1402,29 @@
     },
     "snap": {
       "colsL": [
-        8,
-        24,
-        40,
-        56
+        6,
+        18,
+        30,
+        42,
+        54,
+        66
       ],
       "colsW": [
-        8,
-        24,
-        40,
-        56
+        6,
+        18,
+        30,
+        42,
+        54,
+        66
       ],
       "edge": 8,
       "label": "6 in wall snap ties",
-      "nColsL": 4,
-      "nColsW": 4,
+      "nColsL": 6,
+      "nColsW": 6,
       "nRows": 6,
-      "order": 96,
-      "perL": 24,
-      "perW": 24,
+      "order": 144,
+      "perL": 36,
+      "perW": 36,
       "rows": [
         8,
         24,
@@ -1414,7 +1434,7 @@
         88
       ],
       "space": 16,
-      "total": 96
+      "total": 144
     },
     "yards": {
       "floorCuFt": 32,
@@ -1953,44 +1973,52 @@
     },
     "snap": {
       "colsL": [
-        8,
-        24,
-        40,
-        56,
-        72,
-        88,
-        104,
-        120,
-        136,
-        152,
-        168,
-        184,
-        200
+        6,
+        18,
+        30,
+        42,
+        54,
+        66,
+        78,
+        90,
+        102,
+        114,
+        126,
+        138,
+        150,
+        162,
+        174,
+        186,
+        198,
+        210
       ],
       "colsW": [
-        8,
-        24,
-        40,
-        56,
-        72,
-        88,
-        104
+        6,
+        18,
+        30,
+        42,
+        54,
+        66,
+        78,
+        90,
+        102,
+        114
       ],
       "edge": 8,
       "label": "6 in wall snap ties",
-      "nColsL": 13,
-      "nColsW": 7,
+      "nColsL": 18,
+      "nColsW": 10,
       "nRows": 3,
-      "order": 120,
-      "perL": 39,
-      "perW": 21,
+      "order": 168,
+      "perL": 54,
+      "perW": 30,
       "rows": [
         8,
         24,
         40
       ],
       "space": 16,
-      "total": 120
+      "total": 168
     },
     "yards": {
       "floorCuFt": 120,
@@ -2229,23 +2257,27 @@
     },
     "snap": {
       "colsL": [
-        8,
-        24,
-        40,
-        56
+        6,
+        18,
+        30,
+        42,
+        54,
+        66
       ],
       "colsW": [
-        8,
-        32
+        6,
+        18,
+        30,
+        42
       ],
       "edge": 8,
       "label": "6 in wall snap ties",
-      "nColsL": 4,
-      "nColsW": 2,
+      "nColsL": 6,
+      "nColsW": 4,
       "nRows": 6,
-      "order": 72,
-      "perL": 24,
-      "perW": 12,
+      "order": 120,
+      "perL": 36,
+      "perW": 24,
       "rows": [
         8,
         24,
@@ -2255,7 +2287,7 @@
         88
       ],
       "space": 16,
-      "total": 72
+      "total": 120
     },
     "yards": {
       "floorCuFt": 24,
