@@ -151,7 +151,7 @@ test("default old job headline numbers", () => {
   assert.equal(r.orderYd, 5.75);
   assert.equal(r.totalSticks, 35);
   assert.equal(r.snap.order, 96);
-  assert.equal(r.plyN, 16);
+  assert.equal(r.plyN, 14);
   assert.equal(r.cons.contact, 432);
   assert.equal(r.boardsToBuy, 4);
 });
@@ -169,12 +169,12 @@ test("clockwise pinwheel cuts a 6x6 inside box with a 6.5 in wall", () => {
   for(const f of inside){
     assert.equal(f.qty, 2);
     assert.equal(f.width, 71.25);
-    assert.deepEqual(f.pieces.map(p => p.w), [24, 47.25]);
+    assert.deepEqual(f.pieces.map(p => p.w), [48, 23.25]);
   }
   for(const f of outside){
     assert.equal(f.qty, 2);
     assert.equal(f.width, 85.75);
-    assert.deepEqual(f.pieces.map(p => p.w), [6.5, 24, 48, 7.25]);
+    assert.deepEqual(f.pieces.map(p => p.w), [6.5, 48, 24, 7.25]);
     assert.equal(f.pieces[0].holes, false);
     assert.equal(f.pieces[3].holes, false);
   }
@@ -186,16 +186,18 @@ test("reusable drilled sheets for a 6x6 inside, 6 in wall", () => {
   const r = calculate(job({ floorL: 8, floorW: 8, wallL: 6, wallW: 6, wallH: 8, wallT: 6, buyPlywood: "1" }));
   const inside = r.panels.faces.find(f => f.id === "inL");
   const outside = r.panels.faces.find(f => f.id === "outL");
-  assert.deepEqual(inside.pieces.map(p => p.w), [24, 47.25]);
+  assert.deepEqual(inside.pieces.map(p => p.w), [48, 23.25]);
   assert.equal(inside.width, 71.25);
-  assert.deepEqual(outside.pieces.map(p => p.w), [6.5, 24, 47, 7.25]);
+  assert.deepEqual(outside.pieces.map(p => p.w), [6.5, 48, 23, 7.25]);
   assert.equal(outside.width, 84.75);
   assert.equal(outside.pieces[0].holes, false);
   assert.equal(outside.pieces[3].holes, false);
-  assert.equal(outside.pieces[2].holes, true);
+  assert.equal(outside.pieces[1].holes, true);
+  assert.deepEqual(r.snap.colsL, [8, 24, 40, 56]);
+  assert.equal(r.snap.nRows, 6);
   assert.equal(r.snap.order, 96);
-  assert.equal(r.plyN, 16);
-  assert.equal(r.plyBuy.fullSheets, 0);
-  assert.equal(r.plyBuy.ripSheets, 16);
+  assert.equal(r.plyN, 14);
+  assert.equal(r.plyBuy.fullSheets, 8);
+  assert.equal(r.plyBuy.ripSheets, 6);
   assert.deepEqual(r.panels.strips.map(s => [s.w, s.role, s.n]), [[7.25, "lap", 4], [6.5, "butt", 4]]);
 });
