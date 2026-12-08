@@ -101,36 +101,38 @@
         },
         {
           "fillers": [
-            6,
+            6.5,
             24,
-            6.75
+            47,
+            7.25
           ],
           "fullRows": 1,
           "group": "outside",
           "id": "outL",
           "leftoverH": 0,
-          "nFull": 1,
+          "nFull": 0,
           "name": "Outside length walls",
           "qty": 2,
           "width": 84.75
         },
         {
           "fillers": [
-            6,
+            6.5,
             24,
-            6.75
+            47,
+            7.25
           ],
           "fullRows": 1,
           "group": "outside",
           "id": "outW",
           "leftoverH": 0,
-          "nFull": 1,
+          "nFull": 0,
           "name": "Outside width walls",
           "qty": 2,
           "width": 84.75
         }
       ],
-      "fillerNote": "Reusable sheets, drilled once. Holes are on an 8 in grid from the sheet edge (a 4 ft sheet: 8, 16, 24, 32, 40; a 2 ft piece: 8, 16), with half holes on edges that land on the grid. Rows follow the tie spacing. Ties use every other column, measured from the inside corner where the first full sheet starts, so inside and outside holes line up; the other holes are spares. Inside width is the interior minus 0.75 in, ripped at the lapped corner. Outside keeps the full sheets and adds undrilled corner strips (6 in butt, 6.75 in lap). A length that is not full sheets leaves that remainder as a corner filler so the full sheets stay on the grid. Corner strips, reusable, no tie holes: 4 × 6.75 in lap + 4 × 6 in butt. Pieces: 4 @ 48 in + 4 @ 47.25 in + 8 @ 24 in + 4 @ 6.75 in + 4 @ 6 in.",
+      "fillerNote": "Each board is drilled from its own edge at the tie edge distance, then the tie spacing. Corner pieces are not drilled and are not in the tie count. Inside width is the interior minus 0.75 in, ripped at the lapped corner. Outside face is the outside dimension plus 0.75 in: 6.5 in butt corner + field sheets + 7.25 in lap corner. The field sheets fill what is left, with one rip next to a corner when that length is not an even run of full sheets. Corner strips, reusable, no tie holes: 4 × 7.25 in lap + 4 × 6.5 in butt. Pieces: 4 @ 47.25 in + 4 @ 47 in + 8 @ 24 in + 4 @ 7.25 in + 4 @ 6.5 in.",
       "fullRows": 1,
       "leftoverH": 0,
       "panelH": 96,
@@ -138,12 +140,12 @@
     },
     "plywood": {
       "buyPlywood": true,
-      "fullSheets": 4,
+      "fullSheets": 0,
       "plyBuy0": 14,
       "plyIn": 6,
       "plyN": 16,
       "plyOut": 7,
-      "ripSheets": 12,
+      "ripSheets": 16,
       "sheets": 16,
       "stripSheets": 0
     },
@@ -733,34 +735,38 @@
         },
         {
           "fillers": [
-            6,
-            6.75
+            6.5,
+            24,
+            23,
+            7.25
           ],
           "fullRows": 1,
           "group": "outside",
           "id": "outL",
           "leftoverH": 0,
-          "nFull": 2,
+          "nFull": 1,
           "name": "Outside length walls",
           "qty": 2,
           "width": 108.75
         },
         {
           "fillers": [
-            6,
-            6.75
+            6.5,
+            24,
+            23,
+            7.25
           ],
           "fullRows": 1,
           "group": "outside",
           "id": "outW",
           "leftoverH": 0,
-          "nFull": 2,
+          "nFull": 1,
           "name": "Outside width walls",
           "qty": 2,
           "width": 108.75
         }
       ],
-      "fillerNote": "Reusable sheets, drilled once. Holes are on an 8 in grid from the sheet edge (a 4 ft sheet: 8, 16, 24, 32, 40; a 2 ft piece: 8, 16), with half holes on edges that land on the grid. Rows follow the tie spacing. Ties use every other column, measured from the inside corner where the first full sheet starts, so inside and outside holes line up; the other holes are spares. Inside width is the interior minus 0.75 in, ripped at the lapped corner. Outside keeps the full sheets and adds undrilled corner strips (6 in butt, 6.75 in lap). A length that is not full sheets leaves that remainder as a corner filler so the full sheets stay on the grid. Corner strips, reusable, no tie holes: 4 × 6.75 in lap + 4 × 6 in butt. Pieces: 12 @ 48 in + 4 @ 47.25 in + 4 @ 6.75 in + 4 @ 6 in.",
+      "fillerNote": "Each board is drilled from its own edge at the tie edge distance, then the tie spacing. Corner pieces are not drilled and are not in the tie count. Inside width is the interior minus 0.75 in, ripped at the lapped corner. Outside face is the outside dimension plus 0.75 in: 6.5 in butt corner + field sheets + 7.25 in lap corner. The field sheets fill what is left, with one rip next to a corner when that length is not an even run of full sheets. Corner strips, reusable, no tie holes: 4 × 7.25 in lap + 4 × 6.5 in butt. Pieces: 8 @ 48 in + 4 @ 47.25 in + 4 @ 24 in + 4 @ 23 in + 4 @ 7.25 in + 4 @ 6.5 in.",
       "fullRows": 1,
       "leftoverH": 0,
       "panelH": 96,
@@ -768,12 +774,12 @@
     },
     "plywood": {
       "buyPlywood": false,
-      "fullSheets": 12,
+      "fullSheets": 8,
       "plyBuy0": 18,
       "plyIn": 8,
       "plyN": 0,
       "plyOut": 9,
-      "ripSheets": 6,
+      "ripSheets": 10,
       "sheets": 18,
       "stripSheets": 0
     },
@@ -997,25 +1003,26 @@
         },
         {
           "fillers": [
-            8,
-            12,
-            8.75
+            6.5,
+            24,
+            39,
+            7.25
           ],
           "fullRows": 1,
           "group": "outside",
           "id": "outL",
           "leftoverH": 24,
-          "nFull": 2,
+          "nFull": 1,
           "name": "Outside length walls",
           "qty": 2,
           "width": 124.75
         },
         {
           "fillers": [
-            8,
+            6.5,
             24,
-            12,
-            8.75
+            15,
+            7.25
           ],
           "fullRows": 1,
           "group": "outside",
@@ -1027,7 +1034,7 @@
           "width": 100.75
         }
       ],
-      "fillerNote": "Reusable sheets, drilled once. Holes are on an 8 in grid from the sheet edge (a 4 ft sheet: 8, 16, 24, 32, 40; a 2 ft piece: 8, 16), with half holes on edges that land on the grid. Rows follow the tie spacing. Ties use every other column, measured from the inside corner where the first full sheet starts, so inside and outside holes line up; the other holes are spares. Inside width is the interior minus 0.75 in, ripped at the lapped corner. Outside keeps the full sheets and adds undrilled corner strips (8 in butt, 8.75 in lap). A length that is not full sheets leaves that remainder as a corner filler so the full sheets stay on the grid. Corner strips, reusable, no tie holes: 4 × 8.75 in lap + 4 × 8 in butt. Pieces: 12 @ 48 in + 4 @ 24 in + 4 @ 12 in + 4 @ 11.25 in + 4 @ 8.75 in + 4 @ 8 in.",
+      "fillerNote": "Each board is drilled from its own edge at the tie edge distance, then the tie spacing. Corner pieces are not drilled and are not in the tie count. Inside width is the interior minus 0.75 in, ripped at the lapped corner. Outside face is the outside dimension plus 0.75 in: 6.5 in butt corner + field sheets + 7.25 in lap corner. The field sheets fill what is left, with one rip next to a corner when that length is not an even run of full sheets. Corner strips, reusable, no tie holes: 4 × 7.25 in lap + 4 × 6.5 in butt. Pieces: 10 @ 48 in + 2 @ 39 in + 6 @ 24 in + 2 @ 15 in + 4 @ 11.25 in + 4 @ 7.25 in + 4 @ 6.5 in.",
       "fullRows": 1,
       "leftoverH": 24,
       "panelH": 96,
@@ -1035,12 +1042,12 @@
     },
     "plywood": {
       "buyPlywood": false,
-      "fullSheets": 12,
+      "fullSheets": 10,
       "plyBuy0": 23,
       "plyIn": 10,
       "plyN": 0,
       "plyOut": 12,
-      "ripSheets": 6,
+      "ripSheets": 8,
       "sheets": 24,
       "stripSheets": 6
     },
@@ -1266,36 +1273,38 @@
         },
         {
           "fillers": [
-            6,
+            6.5,
             24,
-            6.75
+            47,
+            7.25
           ],
           "fullRows": 1,
           "group": "outside",
           "id": "outL",
           "leftoverH": 0,
-          "nFull": 1,
+          "nFull": 0,
           "name": "Outside length walls",
           "qty": 2,
           "width": 84.75
         },
         {
           "fillers": [
-            6,
+            6.5,
             24,
-            6.75
+            47,
+            7.25
           ],
           "fullRows": 1,
           "group": "outside",
           "id": "outW",
           "leftoverH": 0,
-          "nFull": 1,
+          "nFull": 0,
           "name": "Outside width walls",
           "qty": 2,
           "width": 84.75
         }
       ],
-      "fillerNote": "Reusable sheets, drilled once. Holes are on an 8 in grid from the sheet edge (a 4 ft sheet: 8, 16, 24, 32, 40; a 2 ft piece: 8, 16), with half holes on edges that land on the grid. Rows follow the tie spacing. Ties use every other column, measured from the inside corner where the first full sheet starts, so inside and outside holes line up; the other holes are spares. Inside width is the interior minus 0.75 in, ripped at the lapped corner. Outside keeps the full sheets and adds undrilled corner strips (6 in butt, 6.75 in lap). A length that is not full sheets leaves that remainder as a corner filler so the full sheets stay on the grid. Corner strips, reusable, no tie holes: 4 × 6.75 in lap + 4 × 6 in butt. Pieces: 4 @ 48 in + 4 @ 47.25 in + 8 @ 24 in + 4 @ 6.75 in + 4 @ 6 in.",
+      "fillerNote": "Each board is drilled from its own edge at the tie edge distance, then the tie spacing. Corner pieces are not drilled and are not in the tie count. Inside width is the interior minus 0.75 in, ripped at the lapped corner. Outside face is the outside dimension plus 0.75 in: 6.5 in butt corner + field sheets + 7.25 in lap corner. The field sheets fill what is left, with one rip next to a corner when that length is not an even run of full sheets. Corner strips, reusable, no tie holes: 4 × 7.25 in lap + 4 × 6.5 in butt. Pieces: 4 @ 47.25 in + 4 @ 47 in + 8 @ 24 in + 4 @ 7.25 in + 4 @ 6.5 in.",
       "fullRows": 1,
       "leftoverH": 0,
       "panelH": 96,
@@ -1303,12 +1312,12 @@
     },
     "plywood": {
       "buyPlywood": true,
-      "fullSheets": 4,
+      "fullSheets": 0,
       "plyBuy0": 14,
       "plyIn": 6,
       "plyN": 16,
       "plyOut": 7,
-      "ripSheets": 12,
+      "ripSheets": 16,
       "sheets": 16,
       "stripSheets": 0
     },
@@ -1538,9 +1547,10 @@
         },
         {
           "fillers": [
-            8,
+            6.5,
             24,
-            8.75
+            3,
+            7.25
           ],
           "fullRows": 1,
           "group": "outside",
@@ -1553,9 +1563,10 @@
         },
         {
           "fillers": [
-            8,
+            6.5,
             24,
-            8.75
+            3,
+            7.25
           ],
           "fullRows": 1,
           "group": "outside",
@@ -1567,7 +1578,7 @@
           "width": 88.75
         }
       ],
-      "fillerNote": "Reusable sheets, drilled once. Holes are on an 8 in grid from the sheet edge (a 4 ft sheet: 8, 16, 24, 32, 40; a 2 ft piece: 8, 16), with half holes on edges that land on the grid. Rows follow the tie spacing. Ties use every other column, measured from the inside corner where the first full sheet starts, so inside and outside holes line up; the other holes are spares. Inside width is the interior minus 0.75 in, ripped at the lapped corner. Outside keeps the full sheets and adds undrilled corner strips (8 in butt, 8.75 in lap). A length that is not full sheets leaves that remainder as a corner filler so the full sheets stay on the grid. Corner strips, reusable, no tie holes: 4 × 8.75 in lap + 4 × 8 in butt. Pieces: 12 @ 48 in + 4 @ 47.25 in + 8 @ 24 in + 4 @ 8.75 in + 4 @ 8 in.",
+      "fillerNote": "Each board is drilled from its own edge at the tie edge distance, then the tie spacing. Corner pieces are not drilled and are not in the tie count. Inside width is the interior minus 0.75 in, ripped at the lapped corner. Outside face is the outside dimension plus 0.75 in: 6.5 in butt corner + field sheets + 7.25 in lap corner. The field sheets fill what is left, with one rip next to a corner when that length is not an even run of full sheets. Corner strips, reusable, no tie holes: 4 × 7.25 in lap + 4 × 6.5 in butt. Pieces: 12 @ 48 in + 4 @ 47.25 in + 8 @ 24 in + 4 @ 7.25 in + 4 @ 6.5 in + 4 @ 3 in.",
       "fullRows": 1,
       "leftoverH": 12,
       "panelH": 96,
@@ -1828,36 +1839,38 @@
         },
         {
           "fillers": [
-            6,
-            24,
-            6.75
+            6.5,
+            48,
+            71,
+            7.25
           ],
           "fullRows": 1,
           "group": "outside",
           "id": "outL",
           "leftoverH": 0,
-          "nFull": 2,
+          "nFull": 1,
           "name": "Outside length walls",
           "qty": 2,
           "width": 228.75
         },
         {
           "fillers": [
-            6,
-            24,
-            6.75
+            6.5,
+            48,
+            71,
+            7.25
           ],
           "fullRows": 1,
           "group": "outside",
           "id": "outW",
           "leftoverH": 0,
-          "nFull": 1,
+          "nFull": 0,
           "name": "Outside width walls",
           "qty": 2,
           "width": 132.75
         }
       ],
-      "fillerNote": "Reusable sheets, drilled once. Holes are on an 8 in grid from the sheet edge (a 4 ft sheet: 8, 16, 24, 32, 40; a 2 ft piece: 8, 16), with half holes on edges that land on the grid. Rows follow the tie spacing. Ties use every other column, measured from the inside corner where the first full sheet starts, so inside and outside holes line up; the other holes are spares. Inside width is the interior minus 0.75 in, ripped at the lapped corner. Outside keeps the full sheets and adds undrilled corner strips (6 in butt, 6.75 in lap). A length that is not full sheets leaves that remainder as a corner filler so the full sheets stay on the grid. Corner strips, reusable, no tie holes: 4 × 6.75 in lap + 4 × 6 in butt. Pieces: 12 @ 96 in + 4 @ 24 in + 4 @ 23.25 in + 4 @ 6.75 in + 4 @ 6 in.",
+      "fillerNote": "Each board is drilled from its own edge at the tie edge distance, then the tie spacing. Corner pieces are not drilled and are not in the tie count. Inside width is the interior minus 0.75 in, ripped at the lapped corner. Outside face is the outside dimension plus 0.75 in: 6.5 in butt corner + field sheets + 7.25 in lap corner. The field sheets fill what is left, with one rip next to a corner when that length is not an even run of full sheets. Corner strips, reusable, no tie holes: 4 × 7.25 in lap + 4 × 6.5 in butt. Pieces: 8 @ 96 in + 4 @ 71 in + 4 @ 48 in + 4 @ 23.25 in + 4 @ 7.25 in + 4 @ 6.5 in.",
       "fullRows": 1,
       "leftoverH": 0,
       "panelH": 48,
@@ -1865,13 +1878,13 @@
     },
     "plywood": {
       "buyPlywood": false,
-      "fullSheets": 12,
+      "fullSheets": 8,
       "plyBuy0": 15,
       "plyIn": 7,
       "plyN": 0,
       "plyOut": 8,
-      "ripSheets": 3,
-      "sheets": 15,
+      "ripSheets": 8,
+      "sheets": 16,
       "stripSheets": 0
     },
     "rebar": {
@@ -2105,35 +2118,38 @@
         },
         {
           "fillers": [
-            6,
+            6.5,
             24,
-            6.75
+            47,
+            7.25
           ],
           "fullRows": 1,
           "group": "outside",
           "id": "outL",
           "leftoverH": 0,
-          "nFull": 1,
+          "nFull": 0,
           "name": "Outside length walls",
           "qty": 2,
           "width": 84.75
         },
         {
           "fillers": [
-            6,
-            6.75
+            6.5,
+            24,
+            23,
+            7.25
           ],
           "fullRows": 1,
           "group": "outside",
           "id": "outW",
           "leftoverH": 0,
-          "nFull": 1,
+          "nFull": 0,
           "name": "Outside width walls",
           "qty": 2,
           "width": 60.75
         }
       ],
-      "fillerNote": "Reusable sheets, drilled once. Holes are on an 8 in grid from the sheet edge (a 4 ft sheet: 8, 16, 24, 32, 40; a 2 ft piece: 8, 16), with half holes on edges that land on the grid. Rows follow the tie spacing. Ties use every other column, measured from the inside corner where the first full sheet starts, so inside and outside holes line up; the other holes are spares. Inside width is the interior minus 0.75 in, ripped at the lapped corner. Outside keeps the full sheets and adds undrilled corner strips (6 in butt, 6.75 in lap). A length that is not full sheets leaves that remainder as a corner filler so the full sheets stay on the grid. Corner strips, reusable, no tie holes: 4 × 6.75 in lap + 4 × 6 in butt. Pieces: 4 @ 48 in + 4 @ 47.25 in + 4 @ 24 in + 4 @ 6.75 in + 4 @ 6 in.",
+      "fillerNote": "Each board is drilled from its own edge at the tie edge distance, then the tie spacing. Corner pieces are not drilled and are not in the tie count. Inside width is the interior minus 0.75 in, ripped at the lapped corner. Outside face is the outside dimension plus 0.75 in: 6.5 in butt corner + field sheets + 7.25 in lap corner. The field sheets fill what is left, with one rip next to a corner when that length is not an even run of full sheets. Corner strips, reusable, no tie holes: 4 × 7.25 in lap + 4 × 6.5 in butt. Pieces: 4 @ 47.25 in + 2 @ 47 in + 6 @ 24 in + 2 @ 23 in + 4 @ 7.25 in + 4 @ 6.5 in.",
       "fullRows": 1,
       "leftoverH": 0,
       "panelH": 96,
@@ -2141,12 +2157,12 @@
     },
     "plywood": {
       "buyPlywood": false,
-      "fullSheets": 4,
+      "fullSheets": 0,
       "plyBuy0": 12,
       "plyIn": 5,
       "plyN": 0,
       "plyOut": 6,
-      "ripSheets": 8,
+      "ripSheets": 12,
       "sheets": 12,
       "stripSheets": 0
     },
