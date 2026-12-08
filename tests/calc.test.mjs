@@ -159,3 +159,25 @@ test("default old job headline numbers", () => {
 test("snapshot file covers every case", () => {
   assert.equal(Object.keys(saved || {}).length, Object.keys(CASES).length);
 });
+
+test("clockwise pinwheel cuts a 6x6 inside box with a 6.5 in wall", () => {
+  const r = calculate(job({ floorL: 8, floorW: 8, wallL: 6, wallW: 6, wallH: 8, wallT: 6.5 }));
+  const inside = r.panels.faces.filter(f => f.group === "inside");
+  const outside = r.panels.faces.filter(f => f.group === "outside");
+  assert.equal(inside.length, 2);
+  assert.equal(outside.length, 2);
+  for(const f of inside){
+    assert.equal(f.qty, 2);
+    assert.equal(f.width, 71.25);
+    assert.equal(f.nFull, 0);
+    assert.deepEqual(f.fillers, [47.25, 24]);
+  }
+  for(const f of outside){
+    assert.equal(f.qty, 2);
+    assert.equal(f.width, 85.75);
+    assert.equal(f.nFull, 1);
+    assert.deepEqual(f.fillers, [37.75]);
+  }
+  assert.equal(r.snap.formL, 72);
+  assert.equal(r.snap.order, 96);
+});

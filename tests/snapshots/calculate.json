@@ -73,8 +73,8 @@
       "faces": [
         {
           "fillers": [
-            36,
-            36
+            47.25,
+            24
           ],
           "fullRows": 1,
           "group": "inside",
@@ -83,12 +83,12 @@
           "nFull": 0,
           "name": "Inside length walls",
           "qty": 2,
-          "width": 72
+          "width": 71.25
         },
         {
           "fillers": [
-            36,
-            36
+            47.25,
+            24
           ],
           "fullRows": 1,
           "group": "inside",
@@ -97,36 +97,36 @@
           "nFull": 0,
           "name": "Inside width walls",
           "qty": 2,
-          "width": 72
+          "width": 71.25
         },
         {
           "fillers": [
-            37.5
+            36.75
           ],
           "fullRows": 1,
           "group": "outside",
-          "id": "outOverlap",
+          "id": "outL",
           "leftoverH": 0,
           "nFull": 1,
-          "name": "Outside length walls (overlap the ends)",
+          "name": "Outside length walls",
           "qty": 2,
-          "width": 85.5
+          "width": 84.75
         },
         {
           "fillers": [
-            36
+            36.75
           ],
           "fullRows": 1,
           "group": "outside",
-          "id": "outButt",
+          "id": "outW",
           "leftoverH": 0,
           "nFull": 1,
           "name": "Outside width walls",
           "qty": 2,
-          "width": 84
+          "width": 84.75
         }
       ],
-      "fillerNote": "Using 10 @ 36 in + 2 @ 37.5 in fillers (2 distinct widths instead of 3). Same-width fillers can be reused across faces.",
+      "fillerNote": "Clockwise pinwheel. Each inside face is the interior dimension minus 0.75 in plywood; each outside face is the outside dimension plus 0.75 in. The thickness is ripped off one 48 in sheet, and 24 in pieces stay full. Pieces: 4 @ 48 in + 4 @ 47.25 in + 4 @ 36.75 in + 4 @ 24 in.",
       "fullRows": 1,
       "leftoverH": 0,
       "panelH": 96,
@@ -135,7 +135,7 @@
     "plywood": {
       "buyPlywood": true,
       "fullSheets": 4,
-      "plyBuy0": 16,
+      "plyBuy0": 14,
       "plyIn": 6,
       "plyN": 16,
       "plyOut": 7,
@@ -341,23 +341,21 @@
           "width": 0
         },
         {
-          "fillers": [
-            1.5
-          ],
+          "fillers": [],
           "fullRows": 0,
           "group": "outside",
-          "id": "outOverlap",
+          "id": "outL",
           "leftoverH": 0,
           "nFull": 0,
-          "name": "Outside length walls (overlap the ends)",
+          "name": "Outside length walls",
           "qty": 2,
-          "width": 1.5
+          "width": 0
         },
         {
           "fillers": [],
           "fullRows": 0,
           "group": "outside",
-          "id": "outButt",
+          "id": "outW",
           "leftoverH": 0,
           "nFull": 0,
           "name": "Outside width walls",
@@ -365,7 +363,7 @@
           "width": 0
         }
       ],
-      "fillerNote": "Filler rips: 2 @ 1.5 in (1 distinct width).",
+      "fillerNote": "No wall form sheets.",
       "fullRows": 0,
       "leftoverH": 0,
       "panelH": 96,
@@ -538,23 +536,21 @@
           "width": 0
         },
         {
-          "fillers": [
-            1.5
-          ],
+          "fillers": [],
           "fullRows": 0,
           "group": "outside",
-          "id": "outOverlap",
+          "id": "outL",
           "leftoverH": 0,
           "nFull": 0,
-          "name": "Outside length walls (overlap the ends)",
+          "name": "Outside length walls",
           "qty": 2,
-          "width": 1.5
+          "width": 0
         },
         {
           "fillers": [],
           "fullRows": 0,
           "group": "outside",
-          "id": "outButt",
+          "id": "outW",
           "leftoverH": 0,
           "nFull": 0,
           "name": "Outside width walls",
@@ -562,7 +558,7 @@
           "width": 0
         }
       ],
-      "fillerNote": "Filler rips: 2 @ 1.5 in (1 distinct width).",
+      "fillerNote": "No wall form sheets.",
       "fullRows": 0,
       "leftoverH": 0,
       "panelH": 96,
@@ -706,55 +702,59 @@
     "panels": {
       "faces": [
         {
-          "fillers": [],
+          "fillers": [
+            47.25
+          ],
           "fullRows": 1,
           "group": "inside",
           "id": "inL",
           "leftoverH": 0,
-          "nFull": 2,
+          "nFull": 1,
           "name": "Inside length walls",
           "qty": 2,
-          "width": 96
+          "width": 95.25
         },
         {
-          "fillers": [],
+          "fillers": [
+            47.25
+          ],
           "fullRows": 1,
           "group": "inside",
           "id": "inW",
           "leftoverH": 0,
-          "nFull": 2,
+          "nFull": 1,
           "name": "Inside width walls",
           "qty": 2,
-          "width": 96
+          "width": 95.25
         },
         {
           "fillers": [
-            13.5
+            12.75
           ],
           "fullRows": 1,
           "group": "outside",
-          "id": "outOverlap",
+          "id": "outL",
           "leftoverH": 0,
           "nFull": 2,
-          "name": "Outside length walls (overlap the ends)",
+          "name": "Outside length walls",
           "qty": 2,
-          "width": 109.5
+          "width": 108.75
         },
         {
           "fillers": [
-            12
+            12.75
           ],
           "fullRows": 1,
           "group": "outside",
-          "id": "outButt",
+          "id": "outW",
           "leftoverH": 0,
           "nFull": 2,
           "name": "Outside width walls",
           "qty": 2,
-          "width": 108
+          "width": 108.75
         }
       ],
-      "fillerNote": "Filler rips: 2 @ 12 in + 2 @ 13.5 in (2 distinct widths).",
+      "fillerNote": "Clockwise pinwheel. Each inside face is the interior dimension minus 0.75 in plywood; each outside face is the outside dimension plus 0.75 in. The thickness is ripped off one 48 in sheet, and 24 in pieces stay full. Pieces: 12 @ 48 in + 4 @ 47.25 in + 4 @ 12.75 in.",
       "fullRows": 1,
       "leftoverH": 0,
       "panelH": 96,
@@ -762,12 +762,12 @@
     },
     "plywood": {
       "buyPlywood": false,
-      "fullSheets": 16,
+      "fullSheets": 12,
       "plyBuy0": 18,
       "plyIn": 8,
       "plyN": 0,
       "plyOut": 9,
-      "ripSheets": 2,
+      "ripSheets": 6,
       "sheets": 18,
       "stripSheets": 0
     },
@@ -964,60 +964,61 @@
       "faces": [
         {
           "fillers": [
-            36,
-            36,
-            36
+            47.25,
+            12
           ],
           "fullRows": 1,
           "group": "inside",
           "id": "inL",
           "leftoverH": 24,
-          "nFull": 0,
+          "nFull": 1,
           "name": "Inside length walls",
           "qty": 2,
-          "width": 108
+          "width": 107.25
         },
         {
           "fillers": [
-            36
+            47.25,
+            24,
+            12
           ],
           "fullRows": 1,
           "group": "inside",
           "id": "inW",
           "leftoverH": 24,
-          "nFull": 1,
+          "nFull": 0,
           "name": "Inside width walls",
           "qty": 2,
-          "width": 84
+          "width": 83.25
         },
         {
           "fillers": [
-            29.5
+            28.75
           ],
           "fullRows": 1,
           "group": "outside",
-          "id": "outOverlap",
+          "id": "outL",
           "leftoverH": 24,
           "nFull": 2,
-          "name": "Outside length walls (overlap the ends)",
+          "name": "Outside length walls",
           "qty": 2,
-          "width": 125.5
+          "width": 124.75
         },
         {
           "fillers": [
-            4
+            4.75
           ],
           "fullRows": 1,
           "group": "outside",
-          "id": "outButt",
+          "id": "outW",
           "leftoverH": 24,
           "nFull": 2,
           "name": "Outside width walls",
           "qty": 2,
-          "width": 100
+          "width": 100.75
         }
       ],
-      "fillerNote": "Using 2 @ 4 in + 2 @ 29.5 in + 8 @ 36 in fillers (3 distinct widths instead of 4). Same-width fillers can be reused across faces.",
+      "fillerNote": "Clockwise pinwheel. Each inside face is the interior dimension minus 0.75 in plywood; each outside face is the outside dimension plus 0.75 in. The thickness is ripped off one 48 in sheet, and 24 in pieces stay full. Pieces: 10 @ 48 in + 4 @ 47.25 in + 2 @ 28.75 in + 2 @ 24 in + 4 @ 12 in + 2 @ 4.75 in.",
       "fullRows": 1,
       "leftoverH": 24,
       "panelH": 96,
@@ -1026,13 +1027,13 @@
     "plywood": {
       "buyPlywood": false,
       "fullSheets": 10,
-      "plyBuy0": 25,
+      "plyBuy0": 23,
       "plyIn": 10,
       "plyN": 0,
       "plyOut": 12,
-      "ripSheets": 10,
-      "sheets": 27,
-      "stripSheets": 7
+      "ripSheets": 8,
+      "sheets": 24,
+      "stripSheets": 6
     },
     "rebar": {
       "altNote": "Mixing types on the same stick does not reduce the count below 55 (packing each type separately uses the same number). Offcuts shorter than the next bar are leftover.",
@@ -1228,8 +1229,8 @@
       "faces": [
         {
           "fillers": [
-            36,
-            36
+            47.25,
+            24
           ],
           "fullRows": 1,
           "group": "inside",
@@ -1238,12 +1239,12 @@
           "nFull": 0,
           "name": "Inside length walls",
           "qty": 2,
-          "width": 72
+          "width": 71.25
         },
         {
           "fillers": [
-            36,
-            36
+            47.25,
+            24
           ],
           "fullRows": 1,
           "group": "inside",
@@ -1252,36 +1253,36 @@
           "nFull": 0,
           "name": "Inside width walls",
           "qty": 2,
-          "width": 72
+          "width": 71.25
         },
         {
           "fillers": [
-            37.5
+            36.75
           ],
           "fullRows": 1,
           "group": "outside",
-          "id": "outOverlap",
+          "id": "outL",
           "leftoverH": 0,
           "nFull": 1,
-          "name": "Outside length walls (overlap the ends)",
+          "name": "Outside length walls",
           "qty": 2,
-          "width": 85.5
+          "width": 84.75
         },
         {
           "fillers": [
-            36
+            36.75
           ],
           "fullRows": 1,
           "group": "outside",
-          "id": "outButt",
+          "id": "outW",
           "leftoverH": 0,
           "nFull": 1,
           "name": "Outside width walls",
           "qty": 2,
-          "width": 84
+          "width": 84.75
         }
       ],
-      "fillerNote": "Using 10 @ 36 in + 2 @ 37.5 in fillers (2 distinct widths instead of 3). Same-width fillers can be reused across faces.",
+      "fillerNote": "Clockwise pinwheel. Each inside face is the interior dimension minus 0.75 in plywood; each outside face is the outside dimension plus 0.75 in. The thickness is ripped off one 48 in sheet, and 24 in pieces stay full. Pieces: 4 @ 48 in + 4 @ 47.25 in + 4 @ 36.75 in + 4 @ 24 in.",
       "fullRows": 1,
       "leftoverH": 0,
       "panelH": 96,
@@ -1290,7 +1291,7 @@
     "plywood": {
       "buyPlywood": true,
       "fullSheets": 4,
-      "plyBuy0": 16,
+      "plyBuy0": 14,
       "plyIn": 6,
       "plyN": 16,
       "plyOut": 7,
@@ -1496,58 +1497,60 @@
       "faces": [
         {
           "fillers": [
+            47.25,
             24
           ],
           "fullRows": 1,
           "group": "inside",
           "id": "inL",
           "leftoverH": 12,
-          "nFull": 3,
+          "nFull": 2,
           "name": "Inside length walls",
           "qty": 2,
-          "width": 168
+          "width": 167.25
         },
         {
           "fillers": [
+            47.25,
             24
           ],
           "fullRows": 1,
           "group": "inside",
           "id": "inW",
           "leftoverH": 12,
-          "nFull": 1,
+          "nFull": 0,
           "name": "Inside width walls",
           "qty": 2,
-          "width": 72
+          "width": 71.25
         },
         {
           "fillers": [
-            41.5
+            40.75
           ],
           "fullRows": 1,
           "group": "outside",
-          "id": "outOverlap",
+          "id": "outL",
           "leftoverH": 12,
           "nFull": 3,
-          "name": "Outside length walls (overlap the ends)",
+          "name": "Outside length walls",
           "qty": 2,
-          "width": 185.5
+          "width": 184.75
         },
         {
           "fillers": [
-            40
+            40.75
           ],
           "fullRows": 1,
           "group": "outside",
-          "id": "outButt",
+          "id": "outW",
           "leftoverH": 12,
           "nFull": 1,
           "name": "Outside width walls",
           "qty": 2,
-          "width": 88
+          "width": 88.75
         }
       ],
-      "fillerNote": "Filler rips: 4 @ 24 in + 2 @ 40 in + 2 @ 41.5 in (3 distinct widths).",
+      "fillerNote": "Clockwise pinwheel. Each inside face is the interior dimension minus 0.75 in plywood; each outside face is the outside dimension plus 0.75 in. The thickness is ripped off one 48 in sheet, and 24 in pieces stay full. Pieces: 12 @ 48 in + 4 @ 47.25 in + 4 @ 40.75 in + 4 @ 24 in.",
       "fullRows": 1,
       "leftoverH": 12,
       "panelH": 96,
@@ -1555,12 +1558,12 @@
     },
     "plywood": {
       "buyPlywood": false,
-      "fullSheets": 16,
+      "fullSheets": 12,
       "plyBuy0": 25,
       "plyIn": 12,
       "plyN": 0,
       "plyOut": 13,
-      "ripSheets": 8,
+      "ripSheets": 12,
       "sheets": 28,
       "stripSheets": 4
     },
@@ -1782,62 +1785,60 @@
       "faces": [
         {
           "fillers": [
-            12,
-            12
+            95.25,
+            24
           ],
           "fullRows": 1,
           "group": "inside",
           "id": "inL",
           "leftoverH": 0,
-          "nFull": 2,
+          "nFull": 1,
           "name": "Inside length walls",
           "qty": 2,
-          "width": 216
+          "width": 215.25
         },
         {
           "fillers": [
-            12,
-            12
+            95.25,
+            24
           ],
           "fullRows": 1,
           "group": "inside",
           "id": "inW",
           "leftoverH": 0,
-          "nFull": 1,
+          "nFull": 0,
           "name": "Inside width walls",
           "qty": 2,
-          "width": 120
+          "width": 119.25
         },
         {
           "fillers": [
-            37.5
+            36.75
           ],
           "fullRows": 1,
           "group": "outside",
-          "id": "outOverlap",
+          "id": "outL",
           "leftoverH": 0,
           "nFull": 2,
-          "name": "Outside length walls (overlap the ends)",
+          "name": "Outside length walls",
           "qty": 2,
-          "width": 229.5
+          "width": 228.75
         },
         {
           "fillers": [
-            12,
-            12,
-            12
+            36.75
           ],
           "fullRows": 1,
           "group": "outside",
-          "id": "outButt",
+          "id": "outW",
           "leftoverH": 0,
           "nFull": 1,
           "name": "Outside width walls",
           "qty": 2,
-          "width": 132
+          "width": 132.75
         }
       ],
-      "fillerNote": "Using 14 @ 12 in + 2 @ 37.5 in fillers (2 distinct widths instead of 3). Same-width fillers can be reused across faces.",
+      "fillerNote": "Clockwise pinwheel. Each inside face is the interior dimension minus 0.75 in plywood; each outside face is the outside dimension plus 0.75 in. The thickness is ripped off one 96 in sheet, and 48 in pieces stay full. Pieces: 8 @ 96 in + 4 @ 95.25 in + 4 @ 36.75 in + 4 @ 24 in.",
       "fullRows": 1,
       "leftoverH": 0,
       "panelH": 48,
@@ -1845,13 +1846,13 @@
     },
     "plywood": {
       "buyPlywood": false,
-      "fullSheets": 12,
+      "fullSheets": 8,
       "plyBuy0": 15,
       "plyIn": 7,
       "plyN": 0,
       "plyOut": 8,
-      "ripSheets": 3,
-      "sheets": 15,
+      "ripSheets": 8,
+      "sheets": 16,
       "stripSheets": 0
     },
     "rebar": {
@@ -2058,57 +2059,59 @@
       "faces": [
         {
           "fillers": [
-            12,
-            12
+            47.25,
+            24
           ],
           "fullRows": 1,
           "group": "inside",
           "id": "inL",
           "leftoverH": 0,
-          "nFull": 1,
+          "nFull": 0,
           "name": "Inside length walls",
           "qty": 2,
-          "width": 72
+          "width": 71.25
         },
         {
-          "fillers": [],
+          "fillers": [
+            47.25
+          ],
           "fullRows": 1,
           "group": "inside",
           "id": "inW",
           "leftoverH": 0,
-          "nFull": 1,
+          "nFull": 0,
           "name": "Inside width walls",
           "qty": 2,
-          "width": 48
+          "width": 47.25
         },
         {
           "fillers": [
-            37.5
+            36.75
           ],
           "fullRows": 1,
           "group": "outside",
-          "id": "outOverlap",
+          "id": "outL",
           "leftoverH": 0,
           "nFull": 1,
-          "name": "Outside length walls (overlap the ends)",
+          "name": "Outside length walls",
           "qty": 2,
-          "width": 85.5
+          "width": 84.75
         },
         {
           "fillers": [
-            12
+            12.75
           ],
           "fullRows": 1,
           "group": "outside",
-          "id": "outButt",
+          "id": "outW",
           "leftoverH": 0,
           "nFull": 1,
           "name": "Outside width walls",
           "qty": 2,
-          "width": 60
+          "width": 60.75
         }
       ],
-      "fillerNote": "Using 6 @ 12 in + 2 @ 37.5 in fillers (2 distinct widths instead of 3). Same-width fillers can be reused across faces.",
+      "fillerNote": "Clockwise pinwheel. Each inside face is the interior dimension minus 0.75 in plywood; each outside face is the outside dimension plus 0.75 in. The thickness is ripped off one 48 in sheet, and 24 in pieces stay full. Pieces: 4 @ 48 in + 4 @ 47.25 in + 2 @ 36.75 in + 2 @ 24 in + 2 @ 12.75 in.",
       "fullRows": 1,
       "leftoverH": 0,
       "panelH": 96,
@@ -2116,12 +2119,12 @@
     },
     "plywood": {
       "buyPlywood": false,
-      "fullSheets": 8,
+      "fullSheets": 4,
       "plyBuy0": 12,
       "plyIn": 5,
       "plyN": 0,
       "plyOut": 6,
-      "ripSheets": 4,
+      "ripSheets": 8,
       "sheets": 12,
       "stripSheets": 0
     },
