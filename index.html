@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#0f2a3d">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta name="app-version" content="14">
+<meta name="app-version" content="15">
 <link rel="apple-touch-icon" id="ati">
 <link rel="manifest" id="mf">
 <style>
@@ -54,6 +54,7 @@ input:not([type=checkbox]):not([type=radio]):focus,select:focus{outline:none;bor
 .svgs figure{margin:0;background:#0f2a3d;border-radius:12px;padding:6px 6px 8px;text-align:center}
 .svgs figcaption{font-size:.75rem;font-weight:700;opacity:.9;margin-top:2px}
 .svgs svg{width:100%;height:auto;display:block}
+#plyLayout svg{width:100%;max-width:7.5in;height:auto;display:block;background:#fff;border-radius:12px}
 .sheetlegend{display:flex;flex-wrap:wrap;gap:6px 12px;margin:2px 0 8px;font-size:.8rem;font-weight:700}
 .sheetlegend i{display:inline-block;width:22px;height:14px;border:1px solid #223;border-radius:2px;margin-right:5px;vertical-align:-2px}
 .clist{margin:8px 0 4px}
@@ -134,7 +135,7 @@ body.print-open #printOverlay{display:block}
 <h1>Concrete Structure Calc</h1>
 <p class="sub">Floor slab + 4 walls · box / vault</p>
 
-<section class="jobsize" id="jobSize" data-rev="14">
+<section class="jobsize" id="jobSize" data-rev="15">
   <h2>Job size</h2>
   <div class="pair">
     <div><label>Floor length <small>feet</small></label><input id="floorL" type="number" inputmode="decimal" step="any" min="0" value="0"></div>
@@ -157,6 +158,7 @@ body.print-open #printOverlay{display:block}
   <label class="chk" id="buyPlywoodTopLabel"><input id="buyPlywoodTop" type="checkbox"> <span>Buying new plywood <small>Adds plywood sheets to the order</small></span></label>
   <div class="btns">
     <button type="button" id="printDrawBtn">Print drawing</button>
+    <button type="button" id="printPlyBtn">Print plywood</button>
     <button type="button" class="sec" id="printMatBtn">Print materials list</button>
     <button type="button" class="sec" id="printCutsBtn">Print cut list</button>
     <button type="button" class="sec" id="printOfficeBtn">Office materials list</button>
@@ -202,13 +204,16 @@ body.print-open #printOverlay{display:block}
   <div class="note" id="floorFormNote"></div>
 
   <h2 style="margin-top:16px">Wall form panel layout <span>reused with snap ties</span></h2>
-  <p class="sub" style="margin:0 0 8px;font-size:.88rem">Clockwise pinwheel, inside and outside. Each inside face is the interior dimension minus the plywood thickness: it runs tight into one corner and the next face laps it. Each outside face is the outside dimension plus the plywood thickness: it laps one corner and butts the other. A square uses the same cuts on all four faces; a rectangle differs only by length and width. Inside, full 4 ft sheets and full 2 ft pieces stay whole, and the plywood thickness is ripped off one 4 ft sheet. Outside is full sheets plus one ripped filler. Height equals wall height; a stacked row is added if the wall is taller than the panel. Panels are reused unless you turn on “Buying new plywood.”</p>
+  <p class="sub" style="margin:0 0 8px;font-size:.88rem">Clockwise pinwheel. Each inside face is the interior dimension minus the plywood thickness, ripped at the lapped corner. Outside faces use the same full 4 ft and 2 ft sheets, starting on the same inside-corner line, plus a butt strip the thickness of the wall and a lap strip of wall thickness plus plywood. Sheets are drilled once: holes on an 8 in grid from the sheet edge, rows at the tie spacing. Ties use every other column; the rest are spares. Corner strips are not drilled and can be ripped from one sheet. If a wall is not a combination of full sheets, the leftover is a corner filler and the full sheets stay on the grid.</p>
   <div class="faces" id="faceSvgs"></div>
   <div id="faceTable"></div>
   <div id="plyBuyWrap"></div>
+  <h2 style="margin-top:16px">Plywood layout <span>holes line up through the wall</span></h2>
+  <div class="btns" style="margin:0 0 8px"><button type="button" id="printPlyBtn2">Print plywood layout</button></div>
+  <div id="plyLayout"></div>
 
   <h2 style="margin-top:16px">Snap ties</h2>
-  <p class="sub" style="margin:0 0 8px;font-size:.88rem">8 in from the form edge, then every 16 in across and up (editable below). On a 4×8 sheet stood vertical that is 3 columns (8, 24, 40 in) × 6 rows (8, 24, 40, 56, 72, 88 in). The 16 in spacing carries straight across sheet seams. The grid stays on the interior face; the clockwise plywood lap does not move it. Counts use each wall’s actual interior form length and wall height, not a whole-sheet assumption. Ties go through both faces and are counted once per position. Tie size follows wall thickness.</p>
+  <p class="sub" style="margin:0 0 8px;font-size:.88rem">Used ties only: 8 in from the inside corner where the first sheet starts, then every 16 in across and up (editable below). Each sheet is also drilled on the in-between 8 in lines; those holes are spares, and edges that land on the grid are half holes. On a 4×8 stood vertical the tie columns are 8, 24, 40 in and the rows are 8, 24, 40, 56, 72, 88 in. Inside and outside sheets share that corner, so the holes line up. The count uses each wall’s interior length and height, not a whole-sheet assumption. Ties go through both faces and are counted once per position. Tie size follows wall thickness.</p>
   <div id="tieWrap"></div>
 </section>
 
@@ -359,8 +364,8 @@ body.print-open #printOverlay{display:block}
   Walls sit on the floor; wall concrete is the walls only. Wall length and width in Job size are the inside dimensions. Outside size = inside + 2 × wall thickness. Verticals are laid out along each wall's interior face length, with a bar at each end near the corners: verticals per wall = CEILING(interior length in inches ÷ spacing) + 1, figured separately for the two length walls and the two width walls. An optional override sets the same count on every wall. Actual spacing is the interior face divided by (count − 1). Horizontals are (courses per wall) × 4; corner bars are not deducted.
   Floor bars per direction = CEILING((span − 2 × clearance) ÷ spacing) + 1. When both directions use the same bar length, leftover stick length is shared.
   Concrete order = (total yd³ × (1 + waste)) rounded up to the next ¼ yd³.
-  Floor slab-edge forms are a butt-joint 2x6 box: two sides = slab length + 2 × lumber thickness (they overlap the ends), two sides = slab width. Auto stock mixes common even lengths (8–16 ft) with a cutting-stock search to use the least lumber; you can force a single length. A saw kerf is included between cuts on the same board. A 2×6 is 1½ × 5½ in. Wall form panels are reused with snap ties and are not bought unless you turn on “Buying new plywood.” Wall forms lap clockwise: each inside face is the interior dimension minus plywood thickness, and each outside face is the outside dimension plus plywood thickness. Inside cuts keep full 4 ft sheets and full 2 ft pieces, with the plywood thickness ripped off one 4 ft sheet. Outside cuts are full sheets plus one ripped filler. Snap ties start at the edge distance (default 8 in) from each wall’s interior form face ends, bottom, and top, then run at the spacing (default 16 in) across and up. The tie grid stays on the interior face. The grid is continuous across 4×8 sheet seams; counts use the wall’s actual interior form length and height, not a whole-sheet assumption. Ties go through both faces and are counted once per position. Total ties = rows × columns on each wall, summed over four walls, plus optional spare. Tie size follows wall thickness (e.g. 6 in wall snap ties). Confirm spacing and tie size with the crew and the job specs.
-  Horizontal straight run = outside wall length − 2 × side cover; cut = straight run + the 90° bend leg, figured separately for length walls and width walls. Vertical bar length = wall height + extra length (default 6 in) unless you override it. Rebar sticks are packed across every bar (floor both ways, verticals, and both horizontal wall types) to use the fewest stock lengths, including mixing types on one stick; a kerf/allowance (default 0, for a shear or cutter) can be added between cuts. The order list uses that optimized stick count and shows any savings versus cutting each type separately. Inside panel pieces keep full 4 ft sheets and full 2 ft pieces, with the plywood thickness ripped off one 4 ft sheet; outside faces are full sheets plus one filler. Course heights are evenly spaced between side cover at the floor and at the top of the wall. Snap ties start 8 in from the interior form edge and then run every 16 in across and up, staying at least 8 in from the top and ends. The grid is continuous across 4×8 sheet seams; counts use each wall’s actual interior form length and height. Ties pass through both faces and are counted once per position.
+  Floor slab-edge forms are a butt-joint 2x6 box: two sides = slab length + 2 × lumber thickness (they overlap the ends), two sides = slab width. Auto stock mixes common even lengths (8–16 ft) with a cutting-stock search to use the least lumber; you can force a single length. A saw kerf is included between cuts on the same board. A 2×6 is 1½ × 5½ in. Wall form panels are reused with snap ties and are not bought unless you turn on “Buying new plywood.” Wall forms lap clockwise: each inside face is the interior dimension minus plywood thickness, ripped at the lapped corner, and each outside face is the same full sheets plus a butt strip of the wall thickness and a lap strip of wall thickness plus plywood. Full 4 ft and 2 ft sheets are drilled on an 8 in grid from the edge (half holes where the edge is on that grid). The first full sheet on both faces starts at the same inside corner so the holes line up. Ties use every other column; the other holes are spares. Corner strips are not drilled. Snap ties start at the edge distance (default 8 in) from that inside corner, bottom, and top, then run at the spacing (default 16 in). The count is used ties only. The grid is continuous across 4×8 sheet seams; counts use the wall’s actual interior form length and height, not a whole-sheet assumption. Ties go through both faces and are counted once per position. Total ties = rows × columns on each wall, summed over four walls, plus optional spare. Tie size follows wall thickness (e.g. 6 in wall snap ties). Confirm spacing and tie size with the crew and the job specs.
+  Horizontal straight run = outside wall length − 2 × side cover; cut = straight run + the 90° bend leg, figured separately for length walls and width walls. Vertical bar length = wall height + extra length (default 6 in) unless you override it. Rebar sticks are packed across every bar (floor both ways, verticals, and both horizontal wall types) to use the fewest stock lengths, including mixing types on one stick; a kerf/allowance (default 0, for a shear or cutter) can be added between cuts. The order list uses that optimized stick count and shows any savings versus cutting each type separately. Inside pieces keep full 4 ft and 2 ft sheets on an 8 in hole grid, with one corner rip at the lap. Outside faces add undrilled corner strips. Leftover length that is not a full sheet becomes a corner filler so the full sheets stay on the grid. Course heights are evenly spaced between side cover at the floor and at the top of the wall. Snap ties start 8 in from the interior form edge and then run every 16 in across and up, staying at least 8 in from the top and ends. The grid is continuous across 4×8 sheet seams; counts use each wall’s actual interior form length and height. Ties pass through both faces and are counted once per position.
   Alternating clockwise / counterclockwise hooks stagger the laps. The 40-bar-diameter lap check is common practice only — confirm cover, lap, and spacing with the job specs or the engineer. Bar size defaults to #4.
 </p>
 </div><!-- #appMain -->
@@ -740,7 +745,14 @@ function faceFillers(f){
   if(f.fillers && f.fillers.length) return f.fillers;
   return f.fill > 1e-9 ? [f.fill] : [];
 }
+function pieceLabel(p){
+  if(!p) return "";
+  if(p.stock === "strip") return round2(p.w) + " in " + (p.role === "lap" ? "lap strip" : "butt strip");
+  if(p.stock === "full" || p.stock === "half") return round2(p.w) + " in full";
+  return round2(p.w) + " in";
+}
 function layoutLabel(f, panelW){
+  if(f.pieces && f.pieces.length) return f.pieces.map(pieceLabel).join(" + ");
   const pcs = [];
   for(let i = 0; i < (f.nFull || 0); i++) pcs.push(panelW);
   faceFillers(f).forEach(w => pcs.push(w));
@@ -859,43 +871,71 @@ function repeatPieces(n, w){
   for(let i = 0; i < n; i++) out.push(w);
   return out;
 }
-function insidePinwheelPieces(interiorIn, panelW, plyT){
+function fieldPair(D, panelW, plyT){
   const sheet = panelW;
   const half = panelW / 2;
   const t = plyT > 0 ? plyT : 0;
-  if(!(interiorIn > 1e-6)) return [];
-  const face = interiorIn - t;
-  if(!(sheet > 0) || !(face > 1e-6)) return [];
-  const nSheet = Math.floor((interiorIn + 1e-12) / sheet);
-  const rem = interiorIn - nSheet * sheet;
+  const inside = [];
+  const outside = [];
+  if(!(D > 1e-6) || !(sheet > 0)) return {inside, outside};
+  const nSheet = Math.floor((D + 1e-12) / sheet);
+  const rem = D - nSheet * sheet;
   const nHalf = half > 1e-6 ? Math.floor((rem + 1e-12) / half) : 0;
   let filler = rem - nHalf * half;
   if(filler < 1e-6) filler = 0;
-  if(!(t > 1e-6)) return repeatPieces(nSheet, sheet).concat(repeatPieces(nHalf, half), filler > 1e-6 ? [filler] : []);
-  if(nSheet >= 1 && sheet - t > 1e-6) return repeatPieces(nSheet - 1, sheet).concat([sheet - t], repeatPieces(nHalf, half), filler > 1e-6 ? [filler] : []);
-  if(filler > t + 1e-6) return repeatPieces(nHalf, half).concat([filler - t]);
-  if(nHalf >= 1 && half - t + filler > 1e-6) return repeatPieces(nHalf - 1, half).concat([half - t + filler]);
-  return [face];
+  function pushBoth(w, stock){
+    inside.push({w: w, role: "field", stock: stock, holes: true});
+    outside.push({w: w, role: "field", stock: stock, holes: true});
+  }
+  function pushFull(n){ for(let i = 0; i < n; i++) pushBoth(sheet, "full"); }
+  function pushHalf(n){ for(let i = 0; i < n; i++) pushBoth(half, "half"); }
+  if(filler > 1e-6){
+    pushFull(nSheet);
+    pushHalf(nHalf);
+    const rip = filler - t;
+    if(rip > 1e-6) inside.push({w: rip, role: "field", stock: "filler", holes: true});
+    outside.push({w: filler, role: "field", stock: "filler", holes: true});
+  } else if(nSheet >= 1 && t > 1e-6 && sheet - t > 1e-6){
+    pushFull(nSheet - 1);
+    pushHalf(nHalf);
+    inside.push({w: sheet - t, role: "field", stock: "rip", holes: true});
+    outside.push({w: sheet, role: "field", stock: "full", holes: true});
+  } else if(nHalf >= 1 && t > 1e-6 && half - t > 1e-6){
+    pushHalf(nHalf - 1);
+    inside.push({w: half - t, role: "field", stock: "rip", holes: true});
+    outside.push({w: half, role: "field", stock: "half", holes: true});
+  } else if(t > 1e-6 && D - t > 1e-6){
+    inside.push({w: D - t, role: "field", stock: "filler", holes: true});
+    outside.push({w: D, role: "field", stock: "filler", holes: true});
+  } else {
+    pushFull(nSheet);
+    pushHalf(nHalf);
+  }
+  return {inside, outside};
 }
-function outsidePinwheelPieces(outsideIn, panelW, plyT){
-  if(!(outsideIn > 1e-6)) return [];
+function outsideWithStrips(field, wallT, plyT){
   const t = plyT > 0 ? plyT : 0;
-  const c = faceCover(outsideIn + t, panelW);
-  return repeatPieces(c.nFull, panelW).concat(c.fill > 1e-6 ? [c.fill] : []);
+  const T = wallT > 0 ? wallT : 0;
+  const pcs = [];
+  if(T > 1e-6) pcs.push({w: T, role: "butt", stock: "strip", holes: false});
+  field.forEach(p => pcs.push(p));
+  if(T + t > 1e-6) pcs.push({w: T + t, role: "lap", stock: "strip", holes: false});
+  return pcs;
 }
 function assignFacePieces(f, pcs, panelW){
   let nFull = 0;
   const fillers = [];
-  pcs.forEach(w => {
-    if(panelW > 0 && Math.abs(w - panelW) < 1e-6) nFull++;
-    else if(w > 1e-6) fillers.push(w);
+  pcs.forEach(p => {
+    if(p.stock === "full") nFull++;
+    else if(p.w > 1e-6) fillers.push(p.w);
   });
+  f.pieces = pcs;
   f.nFull = nFull;
   f.fillers = fillers;
   f.fill = fillers.length === 1 ? fillers[0] : (fillers[0] || 0);
   f.naiveFull = nFull;
   f.naiveFill = f.fill;
-  f.width = pcs.reduce((s, w) => s + w, 0);
+  f.width = pcs.reduce((s, p) => s + p.w, 0);
 }
 function panelLayout(opts){
   const inL = opts.inL, inW = opts.inW, wallH = opts.wallH, wallT = opts.wallT;
@@ -914,26 +954,38 @@ function panelLayout(opts){
     {id: "outL", group: "outside", name: "Outside length walls", caption: "Outside length (E/W)", where: "E/W exterior, outside length + plywood thickness", qty: 2, span: outerL * 12, kind: "outside"},
     {id: "outW", group: "outside", name: "Outside width walls", caption: "Outside width (N/S)", where: "N/S exterior, outside width + plywood thickness", qty: 2, span: outerW * 12, kind: "outside"}
   ];
+  const lenPair = fieldPair(inL * 12, panelW, plyT);
+  const widPair = fieldPair(inW * 12, panelW, plyT);
+  const byId = {
+    inL: lenPair.inside,
+    inW: widPair.inside,
+    outL: outsideWithStrips(lenPair.outside, wallT, plyT),
+    outW: outsideWithStrips(widPair.outside, wallT, plyT)
+  };
   faces.forEach(f => {
-    const pcs = f.kind === "inside" ? insidePinwheelPieces(f.span, panelW, plyT) : outsidePinwheelPieces(f.span, panelW, plyT);
-    assignFacePieces(f, pcs, panelW);
+    assignFacePieces(f, (f.span > 1e-6 && byId[f.id]) ? byId[f.id] : [], panelW);
     f.fullRows = fullRows;
     f.leftoverH = leftoverH > 1e-9 ? leftoverH : 0;
   });
   const fillerCounts = new Map();
+  const stripMap = new Map();
   faces.forEach(f => {
-    for(let i = 0; i < f.nFull; i++){
-      const k = round2(panelW);
+    (f.pieces || []).forEach(p => {
+      const k = round2(p.w);
       fillerCounts.set(k, (fillerCounts.get(k) || 0) + f.qty);
-    }
-    faceFillers(f).forEach(w => {
-      const k = round2(w);
-      fillerCounts.set(k, (fillerCounts.get(k) || 0) + f.qty);
+      if(p.stock === "strip"){
+        const sk = k + ":" + p.role;
+        if(!stripMap.has(sk)) stripMap.set(sk, {w: k, role: p.role, n: 0});
+        stripMap.get(sk).n += f.qty;
+      }
     });
   });
+  const strips = [...stripMap.values()].sort((a, b) => b.w - a.w);
   const pieceList = [...fillerCounts.entries()].sort((a,b) => b[0] - a[0]).map(([w,n]) => n + " @ " + w + " in").join(" + ");
+  const stripTxt = strips.map(s => s.n + " × " + s.w + " in " + (s.role === "lap" ? "lap" : "butt")).join(" + ");
   const fillerNote = pieceList
-    ? ("Clockwise pinwheel. Each inside face is the interior dimension minus " + round2(plyT) + " in plywood; each outside face is the outside dimension plus " + round2(plyT) + " in. The thickness is ripped off one " + round2(panelW) + " in sheet, and " + round2(panelW / 2) + " in pieces stay full. Pieces: " + pieceList + ".")
+    ? ("Reusable sheets, drilled once. Holes are on an 8 in grid from the sheet edge (a 4 ft sheet: 8, 16, 24, 32, 40; a 2 ft piece: 8, 16), with half holes on edges that land on the grid. Rows follow the tie spacing. Ties use every other column, measured from the inside corner where the first full sheet starts, so inside and outside holes line up; the other holes are spares. Inside width is the interior minus " + round2(plyT) + " in, ripped at the lapped corner. Outside keeps the full sheets and adds undrilled corner strips (" + round2(wallT) + " in butt, " + round2(wallT + (plyT > 0 ? plyT : 0)) + " in lap). A length that is not full sheets leaves that remainder as a corner filler so the full sheets stay on the grid. " +
+      (stripTxt ? ("Corner strips, reusable, no tie holes: " + stripTxt + ". ") : "") + "Pieces: " + pieceList + ".")
     : "No wall form sheets.";
   const distinct = [];
   faces.forEach(f => {
@@ -946,7 +998,7 @@ function panelLayout(opts){
       if(found.group === "outside") found.caption = "Outside faces";
     } else distinct.push(Object.assign({}, f));
   });
-  return {faces, distinct, panelW, panelH, wallHin, fullRows, leftoverH: leftoverH > 1e-9 ? leftoverH : 0, orient, plyT, outerL, outerW, fillerCounts, fillerNote};
+  return {faces, distinct, panelW, panelH, wallHin, fullRows, leftoverH: leftoverH > 1e-9 ? leftoverH : 0, orient, plyT, outerL, outerW, fillerCounts, fillerNote, strips, hole: 8};
 }
 function packRectWidths(widths, sheetW, kerf){
   return firstFitDecreasing(widths, sheetW, kerf);
@@ -1015,8 +1067,8 @@ function snapTieLayout(opts){
   const total = 2 * perL + 2 * perW;
   const order = spare > 0 ? Math.ceil(total * (1 + spare / 100) - 1e-12) : total;
   const label = round2(wallT) + " in wall snap ties";
-  const note = "Laid out on each wall’s interior form face. The grid starts " + round2(edge) + " in from the interior ends, bottom, and top, then every " + round2(space) +
-    " in, and stays at least " + round2(edge) + " in from those interior ends. Outside plywood laps one corner clockwise by the plywood thickness and butts the other; that lap does not move this grid. Ties go through both faces and are counted once per position, not per face. Sheets stand vertical (4 × 8 ft typ.); the spacing carries straight across sheet seams, but the count uses this wall’s actual interior form length and height, not a whole-sheet assumption.";
+  const note = "Used ties only, measured from the inside corner where the first full sheet starts (the clockwise butt corner). The grid starts " + round2(edge) + " in from that corner, the bottom, and the top, then every " + round2(space) +
+    " in, and stays at least " + round2(edge) + " in from the interior ends. Sheets are also drilled on the 8 in grid between those columns; those holes are spares, and a tie that lands on a sheet edge uses the half hole. Inside and outside share the corner, so the holes line up through the wall. Corner strips are not drilled. Ties go through both faces and are counted once per position, not per face. The count uses this wall’s actual interior length and height, not a whole-sheet assumption.";
   return {
     rows, colsL, colsW, formL, formW, clL: formL, clW: formW, perL, perW, total, order, spare, label,
     nRows: rows.length, nColsL: colsL.length, nColsW: colsW.length,
@@ -1478,22 +1530,31 @@ const SHEET_CUTS = [
 ];
 function buildSheetLegend(faces, panelW){
   const seen = new Map();
-  function add(w){
+  function add(w, strip){
     const k = round2(w);
-    if(!(k > 0.05) || seen.has(k)) return;
-    const full = Math.abs(k - round2(panelW)) < 0.051;
-    const stock = full || Math.abs(k - round2(panelW / 2)) < 0.051;
-    seen.set(k, {w: k, full: full, stock: stock});
+    if(!(k > 0.05)) return;
+    if(seen.has(k)){
+      if(strip) seen.get(k).strip = true;
+      return;
+    }
+    const full = !strip && Math.abs(k - round2(panelW)) < 0.051;
+    const stock = !strip && (full || Math.abs(k - round2(panelW / 2)) < 0.051);
+    seen.set(k, {w: k, full: full, stock: stock, strip: !!strip});
   }
   (faces || []).forEach(function(f){
-    if((f.nFull || 0) > 0) add(panelW);
-    faceFillers(f).forEach(add);
+    if(f.pieces && f.pieces.length){
+      f.pieces.forEach(function(p){ add(p.w, p.stock === "strip"); });
+      return;
+    }
+    if((f.nFull || 0) > 0) add(panelW, false);
+    faceFillers(f).forEach(function(w){ add(w, false); });
   });
-  const items = [...seen.values()].sort(function(a, b){ return (b.full - a.full) || (b.w - a.w); });
+  const items = [...seen.values()].sort(function(a, b){ return (b.full - a.full) || (a.strip - b.strip) || (b.w - a.w); });
   let fi = 0;
   return items.map(function(item){
     const paint = item.full ? SHEET_FULL : SHEET_CUTS[fi++ % SHEET_CUTS.length];
-    return {w: item.w, full: item.full, label: item.w + " in" + (item.stock ? " full" : ""), fill: paint.fill, line: paint.line, hatch: paint.hatch};
+    const label = item.w + " in" + (item.strip ? " strip" : (item.stock ? " full" : ""));
+    return {w: item.w, full: item.full, strip: !!item.strip, label: label, fill: paint.fill, line: paint.line, hatch: paint.hatch};
   });
 }
 function sheetPaint(legend, width){
@@ -1544,14 +1605,17 @@ function svgFace(f, wallHin, panelW, legend){
   const pal = legend || buildSheetLegend([f], panelW);
   let s = "<defs>" + pal.map(function(p){ return sheetPattern(uid + "-" + String(p.w).replace(".", "_"), p, 6); }).join("") + "</defs>";
   s += `<rect x="${x0}" y="${y0}" width="${W}" height="${H}" fill="#0f2a3d" stroke="#8fb4cc" stroke-width="1.2"/>`;
-  const cols = [];
-  for(let i = 0; i < f.nFull; i++) cols.push({w: panelW, full: true});
-  faceFillers(f).forEach(w => cols.push({w: w, full: false}));
+  const cols = (f.pieces && f.pieces.length) ? f.pieces.map(function(p){ return {w: p.w, full: p.stock === "full"}; }) : (function(){
+    const list = [];
+    for(let i = 0; i < f.nFull; i++) list.push({w: panelW, full: true});
+    faceFillers(f).forEach(w => list.push({w: w, full: false}));
+    return list;
+  })();
   let acc = 0;
   cols.forEach(c => {
     const cw = c.w * scale;
     const cx = x0 + acc * scale;
-    const paint = sheetPaint(pal, c.full ? panelW : c.w);
+    const paint = sheetPaint(pal, c.w);
     const pid = uid + "-" + String(paint.w).replace(".", "_");
     const fill = "url(#" + pid + ")";
     if(split){
@@ -1564,7 +1628,7 @@ function svgFace(f, wallHin, panelW, legend){
     const midX = cx + cw / 2;
     const midY = y0 + (split ? leftover * scale + (H - leftover * scale) / 2 : H / 2);
     const stock = Math.abs(c.w - panelW) < 0.051 || Math.abs(c.w - panelW / 2) < 0.051;
-    const lab = round2(c.w) + " in" + (stock ? " full" : "");
+    const lab = cw < 22 ? String(round2(c.w)) : (round2(c.w) + " in" + (stock ? " full" : ""));
     s += `<text x="${midX.toFixed(1)}" y="${midY.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" fill="#102033" font-size="${cw < 26 ? 8 : 10}" font-weight="700">${lab}</text>`;
     acc += c.w;
   });
@@ -1841,6 +1905,7 @@ function render(r){
       $("faceSvgs").innerHTML = "";
       $("faceTable").innerHTML = "<div class=\"note\">Enter wall length and width above.</div>";
       if($("plyBuyWrap")) $("plyBuyWrap").innerHTML = "";
+      if($("plyLayout")) $("plyLayout").innerHTML = "";
       return;
     }
     const legend = buildSheetLegend(r.panels.faces, r.panels.panelW);
@@ -1860,9 +1925,14 @@ function render(r){
       const pack = (r.plyBuy.ripPack || []).map((b,i) => "Sheet rip " + (i+1) + ": " + b.cuts.map(c => round2(c) + " in").join(" + ") + ", drop " + round2(b.drop) + " in").join("<br>");
       $("plyBuyWrap").innerHTML = `<div class="note"><b>Buying new plywood:</b> ${r.plyBuy.sheets} sheets (${r.plyBuy.fullSheets} full-size + ${r.plyBuy.ripSheets} for rips` +
         (r.plyBuy.stripSheets ? " + " + r.plyBuy.stripSheets + " for leftover-height strips" : "") +
-        "). With a " + round2(r.kerf) + " in kerf, two 24 in rips do not share a 48 in sheet. Ignoring kerf would be " + r.plyBuy0.sheets + " sheets. The old area method was " + (r.plyIn + r.plyOut) + ".</div>" +
+        "). Corner strips have no tie holes and are packed onto ripped sheets with the other rips. With a " + round2(r.kerf) + " in kerf, two 24 in pieces do not share a 48 in sheet. Ignoring kerf would be " + r.plyBuy0.sheets + " sheets. The old area method was " + (r.plyIn + r.plyOut) + ".</div>" +
         (pack ? `<div class="plan">${pack.replace(/<br>/g, "\n")}</div>` : "");
     } else if($("plyBuyWrap")) $("plyBuyWrap").innerHTML = "";
+    if($("plyLayout")){
+      $("plyLayout").innerHTML = drawFaces
+        ? buildPlyLayoutSvg(r, readForm())
+        : "";
+    }
   }
   });
   safe("ties", function(){
@@ -2192,16 +2262,168 @@ function buildPrintOffice(r){
   }
   return h;
 }
+function buildPlyLayoutSvg(r, p){
+  const SHEET_W = 7.5, SHEET_H = 10, HOLE = 8;
+  const panels = r.panels || {};
+  const faces = panels.faces || [];
+  const sn = r.snap || {};
+  function faceById(id){ return faces.find(function(f){ return f.id === id; }); }
+  function samePieces(a, b){
+    const pa = (a && a.pieces) || [], pb = (b && b.pieces) || [];
+    if(pa.length !== pb.length) return false;
+    for(let i = 0; i < pa.length; i++){
+      if(Math.abs(pa[i].w - pb[i].w) > 0.02 || pa[i].role !== pb[i].role) return false;
+    }
+    return true;
+  }
+  const inLF = faceById("inL"), inWF = faceById("inW"), outLF = faceById("outL"), outWF = faceById("outW");
+  const square = !!(inLF && inWF && outLF && outWF && samePieces(inLF, inWF) && samePieces(outLF, outWF));
+  const groups = [];
+  if(square) groups.push({title: "All 4 walls", inside: inLF, outside: outLF, cols: sn.colsL || []});
+  else {
+    if(inLF && outLF) groups.push({title: "Length walls (E/W) ×2", inside: inLF, outside: outLF, cols: sn.colsL || []});
+    if(inWF && outWF) groups.push({title: "Width walls (N/S) ×2", inside: inWF, outside: outWF, cols: sn.colsW || []});
+  }
+  const wallHin = panels.wallHin > 0 ? panels.wallHin : 1;
+  const rows = (sn.rows && sn.rows.length) ? sn.rows : [8, 24, 40, 56, 72, 88];
+  const legend = buildSheetLegend(faces, panels.panelW || 48);
+  const parts = [];
+  function pid(st){ return "plyl-" + String(st.w).replace(/\./g, "_"); }
+  function marks(cx, cy, rad, used, side){
+    const fill = used ? "#111" : "#fff";
+    if(side === "left" || side === "right"){
+      const sweep = side === "left" ? "1" : "0";
+      return '<path d="M ' + cx.toFixed(3) + " " + (cy - rad).toFixed(3) + " A " + rad.toFixed(3) + " " + rad.toFixed(3) + " 0 0 " + sweep + " " + cx.toFixed(3) + " " + (cy + rad).toFixed(3) + ' Z" fill="' + fill + '" stroke="#111" stroke-width="0.01"/>';
+    }
+    return '<circle cx="' + cx.toFixed(3) + '" cy="' + cy.toFixed(3) + '" r="' + rad.toFixed(3) + '" fill="' + fill + '" stroke="#111" stroke-width="0.01"/>';
+  }
+  parts.push('<rect class="sheet" x="0" y="0" width="' + SHEET_W + '" height="' + SHEET_H + '"/>');
+  parts.push('<text class="title" font-size="0.16" font-weight="700" x="0.12" y="0.22">Plywood layout' + (r.job ? " · " + esc(r.job) : "") + "</text>");
+  parts.push('<text class="sub" font-size="0.078" x="0.12" y="0.40">Inside ' + esc(archInches((r.inL || 0) * 12)) + " × " + esc(archInches((r.inW || 0) * 12)) + " · " + esc(archInches(r.wallT || 0)) + " wall · height " + esc(sqft(r.wallH || 0)) + " ft · 0 is the inside corner · filled hole = used tie, open = spare, half = sheet edge</text>");
+  parts.push("<defs>" + legend.map(function(st){ return sheetPattern(pid(st), st, 0.1); }).join("") + "</defs>");
+  const top = 0.50, rowGap = 0.16;
+  const n = Math.max(groups.length, 1);
+  const chrome = 0.55 + 0.34 + 2.05;
+  const maxElev = Math.max((SHEET_H - chrome - rowGap * (n - 1) - top) / n, 0.8);
+  let lowest = top;
+  groups.forEach(function(g, gi){
+    const y0 = top + gi * (maxElev + rowGap);
+    parts.push('<text class="sub" font-size="0.09" font-weight="700" x="0.12" y="' + (y0 + 0.02).toFixed(3) + '">' + esc(g.title) + " · clockwise lap to the right</text>");
+    const pair = [g.inside, g.outside].filter(Boolean);
+    const sumW = pair.reduce(function(s, f){ return s + Math.max(f.width || 0, 1); }, 0);
+    const gap = 0.32;
+    const drawTop = y0 + 0.16;
+    const kUse = Math.min((SHEET_W - 0.28 - gap * Math.max(pair.length - 1, 0)) / sumW, Math.max((maxElev - 0.58) / wallHin, 0.01));
+    const used = {};
+    (g.cols || []).forEach(function(c){ used[round2(c)] = true; });
+    let x = 0.14;
+    pair.forEach(function(face){
+      const pcs = face.pieces || [];
+      let sMin = 0, probe = 0;
+      pcs.forEach(function(p){
+        const start = p.role === "butt" ? -p.w : probe;
+        if(start < sMin) sMin = start;
+        if(p.role !== "butt") probe += p.w;
+      });
+      const px0 = x;
+      const pyTop = drawTop;
+      const pyBot = pyTop + wallHin * kUse;
+      function Xf(s){ return px0 + (s - sMin) * kUse; }
+      parts.push('<text class="sub" font-size="0.072" font-weight="700" x="' + px0.toFixed(3) + '" y="' + (pyTop - 0.05).toFixed(3) + '">' + esc((face.group === "inside" ? "Inside" : "Outside") + " " + round2(face.width) + " in") + "</text>");
+      let sCursor = 0;
+      const bounds = [];
+      const rad = Math.min(0.042, Math.max(0.018, kUse * 1.05));
+      pcs.forEach(function(p){
+        const start = p.role === "butt" ? -p.w : sCursor;
+        const st = sheetPaint(legend, p.w);
+        const rx = Xf(start), rw = Math.max(p.w * kUse, 0.008), rh = wallHin * kUse;
+        parts.push('<rect class="ply" style="fill:url(#' + pid(st) + ')" x="' + rx.toFixed(3) + '" y="' + pyTop.toFixed(3) + '" width="' + rw.toFixed(3) + '" height="' + rh.toFixed(3) + '"/>');
+        if(rw > 0.42){
+          parts.push('<text font-size="0.062" x="' + (rx + rw / 2).toFixed(3) + '" y="' + (pyTop + Math.min(rh * 0.5, 0.22)).toFixed(3) + '" text-anchor="middle">' + esc(pieceLabel(p)) + "</text>");
+        }
+        if(p.holes){
+          const locals = [{local: 0, half: "left"}];
+          for(let hx = HOLE; hx < p.w - 0.05; hx += HOLE) locals.push({local: hx, half: ""});
+          if(Math.abs(p.w / HOLE - Math.round(p.w / HOLE)) < 0.02) locals.push({local: p.w, half: "right"});
+          locals.forEach(function(h){
+            const global = start + h.local;
+            const isUsed = !!used[round2(global)];
+            rows.forEach(function(row){
+              if(row < 0.4 || row > wallHin - 0.2) return;
+              parts.push(marks(Xf(global), pyBot - row * kUse, rad, isUsed, h.half));
+            });
+          });
+        }
+        bounds.push(round2(start), round2(start + p.w));
+        if(p.role !== "butt") sCursor += p.w;
+      });
+      const uniq = [];
+      bounds.forEach(function(b){ if(!uniq.some(function(u){ return Math.abs(u - b) < 0.02; })) uniq.push(b); });
+      uniq.sort(function(a, b){ return a - b; });
+      const dimY = pyBot + 0.14;
+      if(uniq.length >= 2){
+        parts.push('<line class="dimln" x1="' + Xf(uniq[0]).toFixed(3) + '" y1="' + dimY.toFixed(3) + '" x2="' + Xf(uniq[uniq.length - 1]).toFixed(3) + '" y2="' + dimY.toFixed(3) + '"/>');
+        uniq.forEach(function(b, i){
+          const tx = Xf(b);
+          const prev = i ? Xf(uniq[i - 1]) : -9;
+          const show = Math.abs(b) < 0.02 || i === 0 || i === uniq.length - 1 || tx - prev > 0.32;
+          parts.push('<line class="dimln" x1="' + tx.toFixed(3) + '" y1="' + (dimY - 0.035).toFixed(3) + '" x2="' + tx.toFixed(3) + '" y2="' + (dimY + 0.035).toFixed(3) + '"/>');
+          if(show) parts.push('<text font-size="0.058" x="' + tx.toFixed(3) + '" y="' + (dimY + 0.13).toFixed(3) + '" text-anchor="middle">' + (Math.abs(b) < 0.02 ? "0" : String(round2(b))) + "</text>");
+        });
+      }
+      x += Math.max(face.width || 1, 1) * kUse + gap;
+      lowest = Math.max(lowest, pyBot + 0.32);
+    });
+  });
+  let lx = 0.12;
+  const ly = lowest + 0.06;
+  const templateTop = ly + 0.28;
+  legend.forEach(function(st){
+    parts.push('<rect class="ply" style="fill:url(#' + pid(st) + ')" x="' + lx.toFixed(3) + '" y="' + ly.toFixed(3) + '" width="0.2" height="0.11"/>');
+    parts.push('<text font-size="0.065" x="' + (lx + 0.24).toFixed(3) + '" y="' + (ly + 0.09).toFixed(3) + '">' + esc(st.label) + "</text>");
+    lx += 0.28 + st.label.length * 0.048;
+  });
+  function template(title, sheetW, x, y, w, h){
+    parts.push('<text class="sub" font-size="0.075" font-weight="700" x="' + x.toFixed(3) + '" y="' + y.toFixed(3) + '">' + esc(title) + "</text>");
+    const rx = x, ry = y + 0.08, rw = w, rh = h - 0.28;
+    parts.push('<rect class="ply" style="fill:#f7fafc" x="' + rx.toFixed(3) + '" y="' + ry.toFixed(3) + '" width="' + rw.toFixed(3) + '" height="' + rh.toFixed(3) + '"/>');
+    const locals = [{local: 0, half: "left"}];
+    for(let hx = HOLE; hx < sheetW - 0.05; hx += HOLE) locals.push({local: hx, half: ""});
+    locals.push({local: sheetW, half: "right"});
+    const rad = Math.min(0.038, rh / (rows.length * 2.6));
+    function Xp(local){ return rx + (local / sheetW) * rw; }
+    rows.forEach(function(row, i){
+      const cy = ry + ((i + 0.5) / rows.length) * rh;
+      locals.forEach(function(h){
+        const onTie = Math.abs(((h.local - HOLE) / 16) - Math.round((h.local - HOLE) / 16)) < 0.02 && h.local > 0.05;
+        parts.push(marks(Xp(h.local), cy, rad, onTie, h.half));
+      });
+      parts.push('<text font-size="0.05" x="' + (rx - 0.03).toFixed(3) + '" y="' + (cy + 0.018).toFixed(3) + '" text-anchor="end">' + row + "</text>");
+    });
+    locals.forEach(function(h){
+      if(h.local < 0.05) return;
+      parts.push('<text font-size="0.048" x="' + Xp(h.local).toFixed(3) + '" y="' + (ry + rh + 0.1).toFixed(3) + '" text-anchor="middle">' + h.local + "</text>");
+    });
+  }
+  template("4 ft sheet · drill from the edge", 48, 0.42, templateTop, 3.2, 1.95);
+  template("2 ft piece · drill from the edge", 24, 4.2, templateTop, 1.9, 1.95);
+  parts.push('<text font-size="0.062" x="0.12" y="' + (templateTop + 2.08).toFixed(3) + '">Elevations are to scale. The templates are the reusable pattern, not wall scale. Ties are the filled holes; open holes are spares.</text>');
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="7.5in" height="10in" viewBox="0 0 7.5 10" role="img" aria-label="Plywood layout drawing">' +
+    "<style>.sheet{fill:#fff}.ply{stroke:#111;stroke-width:0.012}.dimln{stroke:#222;stroke-width:0.008;fill:none}text{font-family:-apple-system,Helvetica,sans-serif;fill:#111}</style>" +
+    parts.join("") + "</svg>";
+}
 /* ===== Print ===== */
 function openPrint(kind){
   const p = readForm();
-  if(kind === "drawing"){
+  if(kind === "drawing" || kind === "plywood"){
     if(!planCanDraw(p)){
       showToast("Enter floor and wall sizes above");
       return;
     }
     document.body.classList.add("drawing-print");
-    $("printSheet").innerHTML = '<div class="plan-fit">' + buildPlanSvg(calculate(p), p) + "</div>";
+    const r = calculate(p);
+    const svg = kind === "plywood" ? buildPlyLayoutSvg(r, p) : buildPlanSvg(r, p);
+    $("printSheet").innerHTML = '<div class="plan-fit">' + svg + "</div>";
   } else {
     document.body.classList.remove("drawing-print");
     const r = calculate(p);
@@ -2260,6 +2482,7 @@ function archInches(inches){
   return (neg ? "-" : "") + s;
 }
 function sheetPieces(f, panelW){
+  if(f.pieces && f.pieces.length) return f.pieces.map(function(p){ return p.w; });
   const pcs = [];
   for(let i = 0; i < (f.nFull || 0); i++) pcs.push(panelW);
   faceFillers(f).forEach(function(w){ if(w > 0.05) pcs.push(w); });
@@ -2292,7 +2515,7 @@ function buildPlanSvg(r, p){
   const maxY = Math.max(slabL + 2 * formT, wallY + outerL + ply);
   const modelW = Math.max(maxX - minX, 1);
   const modelH = Math.max(maxY - minY, 1);
-  const titleH = 0.58, footH = 1.08, dimL = 0.52, dimR = 0.66, dimB = 0.86, dimT = 0.12;
+  const titleH = 0.58, footH = 1.45, dimL = 0.52, dimR = 0.66, dimB = 0.86, dimT = 0.12;
   const availW = SHEET_W - dimL - dimR;
   const availH = SHEET_H - titleH - footH - dimB - dimT;
   const SCALES = [
@@ -2384,14 +2607,12 @@ function buildPlanSvg(r, p){
     parts.push('<line class="tie" x1="' + X(x).toFixed(3) + '" y1="' + Y(y1).toFixed(3) + '" x2="' + X(x).toFixed(3) + '" y2="' + Y(y2).toFixed(3) + '"/>');
   }
   (sn.colsL || []).forEach(function(c){
-    const y = inY + c;
-    tieH(y, wallX - ply, inX + ply);
-    tieH(y, inX + inWi - ply, wallX + outerW + ply);
+    tieH(inY + inLi - c, wallX - ply, inX + ply);
+    tieH(inY + c, inX + inWi - ply, wallX + outerW + ply);
   });
   (sn.colsW || []).forEach(function(c){
-    const x = inX + c;
-    tieV(x, wallY - ply, inY + ply);
-    tieV(x, inY + inLi - ply, wallY + outerL + ply);
+    tieV(inX + c, wallY - ply, inY + ply);
+    tieV(inX + inWi - c, inY + inLi - ply, wallY + outerL + ply);
   });
 
   function dimH(x1, x2, yLine, label){
@@ -2499,6 +2720,9 @@ function planCanDraw(p){
   return num(p.floorL) > 0 && num(p.floorW) > 0 && num(p.wallL) > 0 && num(p.wallW) > 0;
 }
 $("printDrawBtn").onclick = function(){ openPrint("drawing"); };
+function printPlywood(){ openPrint("plywood"); }
+if($("printPlyBtn")) $("printPlyBtn").onclick = printPlywood;
+if($("printPlyBtn2")) $("printPlyBtn2").onclick = printPlywood;
 $("printMatBtn").onclick = function(){ openPrint("materials"); };
 $("printCutsBtn").onclick = function(){ openPrint("cuts"); };
 $("printOfficeBtn").onclick = function(){ openPrint("office"); };
@@ -2544,7 +2768,7 @@ bindBuyPlywood($("buyPlywoodTop"));
   x.strokeRect(44, 44, 104, 104); x.strokeRect(62, 62, 68, 68);
   const icon = c.toDataURL("image/png");
   $("ati").href = icon;
-  const start = location.href.split("?")[0] + "?v=14";
+  const start = location.href.split("?")[0] + "?v=15";
   const m = {name: "Concrete Calc", short_name: "Concrete Calc", start_url: start, display: "standalone", background_color: "#0f2a3d", theme_color: "#0f2a3d", icons: [{src: icon, sizes: "192x192", type: "image/png"}]};
   $("mf").href = "data:application/manifest+json," + encodeURIComponent(JSON.stringify(m));
 })();

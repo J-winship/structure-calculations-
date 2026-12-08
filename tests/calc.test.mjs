@@ -169,15 +169,31 @@ test("clockwise pinwheel cuts a 6x6 inside box with a 6.5 in wall", () => {
   for(const f of inside){
     assert.equal(f.qty, 2);
     assert.equal(f.width, 71.25);
-    assert.equal(f.nFull, 0);
-    assert.deepEqual(f.fillers, [47.25, 24]);
+    assert.deepEqual(f.pieces.map(p => p.w), [24, 47.25]);
   }
   for(const f of outside){
     assert.equal(f.qty, 2);
     assert.equal(f.width, 85.75);
-    assert.equal(f.nFull, 1);
-    assert.deepEqual(f.fillers, [37.75]);
+    assert.deepEqual(f.pieces.map(p => p.w), [6.5, 24, 48, 7.25]);
   }
   assert.equal(r.snap.formL, 72);
   assert.equal(r.snap.order, 96);
+});
+
+test("reusable drilled sheets for a 6x6 inside, 6 in wall", () => {
+  const r = calculate(job({ floorL: 8, floorW: 8, wallL: 6, wallW: 6, wallH: 8, wallT: 6, buyPlywood: "1" }));
+  const inside = r.panels.faces.find(f => f.id === "inL");
+  const outside = r.panels.faces.find(f => f.id === "outL");
+  assert.deepEqual(inside.pieces.map(p => p.w), [24, 47.25]);
+  assert.equal(inside.width, 71.25);
+  assert.deepEqual(outside.pieces.map(p => p.w), [6, 24, 48, 6.75]);
+  assert.equal(outside.width, 84.75);
+  assert.equal(outside.pieces[0].holes, false);
+  assert.equal(outside.pieces[3].holes, false);
+  assert.equal(outside.pieces[2].holes, true);
+  assert.equal(r.snap.order, 96);
+  assert.equal(r.plyN, 16);
+  assert.equal(r.plyBuy.fullSheets, 4);
+  assert.equal(r.plyBuy.ripSheets, 12);
+  assert.deepEqual(r.panels.strips.map(s => [s.w, s.role, s.n]), [[6.75, "lap", 4], [6, "butt", 4]]);
 });
